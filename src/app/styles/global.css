@@ -64,24 +64,30 @@
 
   body {
     @apply bg-background text-foreground font-sans text-body antialiased;
+
     line-height: 1.5;
   }
 
   h1 {
     @apply font-heading font-medium text-h1;
   }
+
   h2 {
     @apply font-heading font-medium text-h2;
   }
+
   h3 {
     @apply font-heading font-medium text-h3;
   }
+
   h4 {
     @apply font-sans font-medium text-h4; /* Roboto Medium, не Jost */
   }
+
   p {
     @apply font-sans text-body;
   }
+
   small,
   .caption {
     @apply font-sans text-caption text-muted-foreground;
@@ -145,7 +151,6 @@
   --color-tag-home: var(--color-tag-home);
   --color-tag-health: var(--color-tag-health);
   --color-tag-plus: var(--color-tag-plus);
-
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -176,13 +181,11 @@
   --input: #e4e8df;
   --ring: #508826;
   --radius: 0.625rem;
-
   --chart-1: oklch(87% 0 0deg);
   --chart-2: oklch(55.6% 0 0deg);
   --chart-3: oklch(43.9% 0 0deg);
   --chart-4: oklch(37.1% 0 0deg);
   --chart-5: oklch(26.9% 0 0deg);
-
   --sidebar: #f9faf7;
   --sidebar-foreground: #253017;
   --sidebar-primary: #508826;
@@ -197,7 +200,6 @@
   --color-toggle: #b2b9a9;
   --color-alarm: #e0796e;
   --color-success: #508826;
-
   --color-tag-business: #eee7f7;
   --color-tag-creativity: #f7e7f2;
   --color-tag-languages: #ebe5c5;
