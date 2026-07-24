@@ -1,20 +1,15 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
+@import '@fontsource/jost/500.css';   /* Jost Medium — H1, H2, H3 */
+@import '@fontsource/roboto/400.css'; /* Roboto Regular — Body, Caption */
+@import '@fontsource/roboto/500.css'; /* Roboto Medium — H4 */
 
 /* ─── Настройка темы Tailwind v4 ────────────────────────── */
 @theme {
-  /* Цвета (создадут классы text-primary, bg-bg-secondary и т.д.) */
-  --color-primary: #6366f1;
-  --color-primary-hover: #4f46e5;
-  --color-bg: #fff;
-  --color-bg-secondary: #f9fafb;
-  --color-text: #111827;
-  --color-text-secondary: #6b7280;
-  --color-border: #e5e7eb;
-  --color-error: #ef4444;
-  --color-success: #22c55e;
+  /* Шрифты */
+  --font-sans: 'Roboto', sans-serif;
+  --font-heading: 'Jost', sans-serif;
 
   /* Отступы (создадут классы p-space-md, m-space-lg и т.д.) */
   --spacing-space-xs: 4px;
@@ -24,10 +19,22 @@
   --spacing-space-xl: 32px;
   --spacing-space-2xl: 48px;
 
-  /* Шрифты (создадут класс font-sans) */
-  --font-sans: system-ui, -apple-system, sans-serif;
+  /* Типографическая шкала: text-h1 ... text-caption
+     (пара "размер + line-height" — Tailwind v4 генерирует оба свойства сразу) */
+  --text-h1: 2rem;              /* 32px */
+  --text-h1--line-height: 2.5rem;
+  --text-h2: 1.5rem;            /* 24px */
+  --text-h2--line-height: 2rem;
+  --text-h3: 1.25rem;           /* 20px */
+  --text-h3--line-height: 1.5rem;
+  --text-h4: 1rem;              /* 16px */
+  --text-h4--line-height: 1.5rem;
+  --text-body: 1rem;            /* 16px */
+  --text-body--line-height: 1.5rem;
+  --text-caption: 0.75rem;      /* 12px */
+  --text-caption--line-height: 1rem;
 
-  /* Размеры текста (создадут классы text-size-sm, text-size-xl и т.д.) */
+  /* Дополнительные размеры (text-size-sm, text-size-xl и т.д.) */
   --text-size-sm: 0.875rem;
   --text-size-base: 1rem;
   --text-size-lg: 1.125rem;
@@ -44,37 +51,40 @@
   --shadow-shadow-md: 0 4px 6px rgb(0 0 0 / 7%);
 }
 
-/* ─── Тёмная тема (Tailwind v4 автоматически переключит переменные) ─── */
+/* ─── Тёмная тема ──────────────────────────────────────────
+   Пока не задана в макете — переопределения будут добавлены
+   позже, когда появится тёмная версия дизайна.
+──────────────────────────────────────────────────────────── */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @layer base {
-  [data-theme='dark'] {
-    --color-bg: #0f172a;
-    --color-bg-secondary: #1e293b;
-    --color-text: #f1f5f9;
-    --color-text-secondary: #94a3b8;
-    --color-border: #334155;
-  }
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
-  }
-  html {
-    @apply font-sans;
-  }
-}
 
-/* ─── Сброс и базовые стили (Preflight уже делает большую часть) ───── */
-@layer base {
   body {
-    font-family: var(--font-sans);
-    font-size: var(--text-size-base);
-    color: var(--color-text);
-    background-color: var(--color-bg);
+    @apply bg-background text-foreground font-sans text-body antialiased;
     line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
+  }
+
+  h1 {
+    @apply font-heading font-medium text-h1;
+  }
+  h2 {
+    @apply font-heading font-medium text-h2;
+  }
+  h3 {
+    @apply font-heading font-medium text-h3;
+  }
+  h4 {
+    @apply font-sans font-medium text-h4; /* Roboto Medium, не Jost */
+  }
+  p {
+    @apply font-sans text-body;
+  }
+  small,
+  .caption {
+    @apply font-sans text-caption text-muted-foreground;
   }
 
   a {
@@ -82,7 +92,6 @@
     text-decoration: none;
   }
 
-  /* Reset для кнопок, так как Tailwind Preflight сбрасывает не всё */
   button {
     cursor: pointer;
     background: none;
@@ -91,8 +100,6 @@
 }
 
 @theme inline {
-  --font-heading: var(--font-sans);
-  --font-sans: 'Geist Variable', sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -110,6 +117,7 @@
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -124,6 +132,20 @@
   --color-card: var(--card);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
+
+  /* Доп. токены из макета */
+  --color-disabled-text: var(--color-disabled-text);
+  --color-toggle: var(--color-toggle);
+  --color-alarm: var(--color-alarm);
+  --color-success: var(--color-success);
+  --color-tag-business: var(--color-tag-business);
+  --color-tag-creativity: var(--color-tag-creativity);
+  --color-tag-languages: var(--color-tag-languages);
+  --color-tag-education: var(--color-tag-education);
+  --color-tag-home: var(--color-tag-home);
+  --color-tag-health: var(--color-tag-health);
+  --color-tag-plus: var(--color-tag-plus);
+
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -134,70 +156,59 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
+  --background: #f9faf7;
+  --foreground: #253017;
+  --card: #fff;
+  --card-foreground: #253017;
+  --popover: #fff;
+  --popover-foreground: #253017;
+  --primary: #abd27a;
+  --primary-foreground: #253017;
+  --secondary: #deebc5;
+  --secondary-foreground: #253017;
+  --muted: #e4e8df;
+  --muted-foreground: #69735d;
+  --accent: #abd27a;
+  --accent-foreground: #253017;
+  --destructive: #bf3920;
+  --destructive-foreground: #fff;
+  --border: #abd27a;
+  --input: #e4e8df;
+  --ring: #508826;
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+
+  --chart-1: oklch(87% 0 0deg);
+  --chart-2: oklch(55.6% 0 0deg);
+  --chart-3: oklch(43.9% 0 0deg);
+  --chart-4: oklch(37.1% 0 0deg);
+  --chart-5: oklch(26.9% 0 0deg);
+
+  --sidebar: #f9faf7;
+  --sidebar-foreground: #253017;
+  --sidebar-primary: #508826;
+  --sidebar-primary-foreground: #fff;
+  --sidebar-accent: #deebc5;
+  --sidebar-accent-foreground: #253017;
+  --sidebar-border: #e4e8df;
+  --sidebar-ring: #508826;
+
+  /* Доп. цвета из макета */
+  --color-disabled-text: #9ca197;
+  --color-toggle: #b2b9a9;
+  --color-alarm: #e0796e;
+  --color-success: #508826;
+
+  --color-tag-business: #eee7f7;
+  --color-tag-creativity: #f7e7f2;
+  --color-tag-languages: #ebe5c5;
+  --color-tag-education: #e7f2f6;
+  --color-tag-home: #f7ebe5;
+  --color-tag-health: #e9f7e7;
+  --color-tag-plus: #e8ecf7;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  /* Переопределения для тёмной темы — добавить, когда появится
+     тёмная версия макета. Сейчас .dark визуально ничем не
+     отличается от :root, как и в первом файле. */
 }
