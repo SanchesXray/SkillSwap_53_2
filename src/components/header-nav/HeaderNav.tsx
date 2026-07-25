@@ -282,24 +282,51 @@ function ListItem({
   icon,
   ...props
 }: React.ComponentPropsWithoutRef<"li"> & { href: string, icon: string }) {
-  return (
-    <li {...props}>
-      <NavigationMenuLink render={<Link to={href}>
-        <div className="grid grid-cols-[2.5rem_1fr] gap-x-2 gap-y-2 text-sm">
-          {icon && (
-            <img src={icon} alt="" className="col-start-1 row-start-1 size-10 shrink-0" aria-hidden="true" />
-          )}
-          <div className="col-start-2 row-start-1 self-center leading-none font-normal">
-            {title}
-          </div>
+  // return (
+  //   <li {...props}>
+  //     <NavigationMenuLink render={<Link to={href} className="hover:bg-white">
+  //       <div className="grid grid-cols-[2.5rem_1fr] gap-x-2 gap-y-2 text-sm">
+  //         {icon && (
+  //           <img src={icon} alt="" className="col-start-1 row-start-1 size-10 shrink-0" aria-hidden="true" />
+  //         )}
+  //         <div className="col-start-2 row-start-1 self-center leading-none font-normal">
+  //           {title}
+  //         </div>
 
-          {children && (
-            <div className="col-start-2 row-start-2 line-clamp-2 text-muted-foreground">
-              {children}
-            </div>
-          )}
+  //         {children && (
+  //           <div className="col-start-2 row-start-2 line-clamp-2 text-muted-foreground ">
+  //             {children}
+  //           </div>
+  //         )}
+  //       </div>
+  //     </Link>} />
+  //   </li>
+  // )
+
+  return (
+    <li {...props} className="grid grid-cols-[2.5rem_1fr] gap-x-2 gap-y-2 text-sm">
+      <NavigationMenuLink
+        className="col-span-2 grid grid-cols-[2.5rem_1fr] items-center gap-x-2 hover:bg-white"
+        render={
+          <Link to={href}>
+            {icon && (
+              <img
+                src={icon}
+                alt=""
+                className="size-10 shrink-0"
+                aria-hidden="true"
+              />
+            )}
+            <span className="leading-none font-normal">{title}</span>
+          </Link>
+        }
+      />
+
+      {children && (
+        <div className="col-start-2 line-clamp-2 text-muted-foreground">
+          {children}
         </div>
-      </Link>} />
+      )}
     </li>
   )
 }
