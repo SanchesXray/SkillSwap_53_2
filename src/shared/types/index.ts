@@ -44,16 +44,16 @@ export interface AuthUser {
 }
 
 // ─── Category and SubCategory ────────────────────────────────────────────────
-interface SubCategory {
-  id: string,
+export interface SubCategory {
+  id: number
   label: string
+  categoryId: number
 }
 
 export interface Category {
-  id: string,
-  label: string;
-  icon: string;
-  color: string;
-  subCategoryList: SubCategory[]
+  id: number
+  label: string
+  icon: string
+  color: string
 }
 
