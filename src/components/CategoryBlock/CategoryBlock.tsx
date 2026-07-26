@@ -1,9 +1,7 @@
 import { Category } from '@/shared/types'
-import { FC, useEffect } from 'react'
-import { useAppDispatch } from '@/store/hooks'
+import { FC } from 'react'
 import { useAppSelector } from '@/store/hooks'
 import {
-  getSubCategories,
   selectSubCategoriesByCategoryId,
 } from '@/entities/subCategories/model/subCategoriesSlice'
 
@@ -12,11 +10,6 @@ type categoryBlockProps = {
 }
 
 export const CategoryBlock: FC<categoryBlockProps> = ({ category }) => {
-  const dispatch = useAppDispatch()
-  useEffect(() => {
-    dispatch(getSubCategories())
-  },[dispatch])
-
   const subCategoryList = useAppSelector((state) =>
     selectSubCategoriesByCategoryId(state, category.id),
   )
