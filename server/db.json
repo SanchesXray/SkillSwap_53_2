@@ -1,0 +1,4379 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/9857519",
+      "name": "Elvie Roberts",
+      "location": "Sophiefurt, Россия",
+      "age": "48 лет",
+      "gender": "Женский",
+      "skillCanTeach": {
+        "id": 19,
+        "name": "Домашние растения",
+        "category": "Дом и уют"
+      },
+      "images": [
+        "https://picsum.photos/seed/user1_1/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 36,
+          "name": "Йога и медитация",
+          "category": "Здоровье и лайфстайл"
+        }
+      ],
+      "likeCount": 259,
+      "dateRegistration": "2025-08-16T13:36:58.017Z",
+      "aboutMe": "Inventore vesper vomica subvenio demulceo patria allatus tergo caste curtus sono curto consequuntur sonitus optio.",
+      "favouriteSkills": [
+        {
+          "id": 17,
+          "name": "Домашние финансы",
+          "category": "Дом и уют"
+        }
+      ],
+      "login": "elvie_roberts90",
+      "password": "Ie_6grRG"
+    },
+    {
+      "id": 2,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/32224182",
+      "name": "Joshua Muller",
+      "location": "North Richland Hills, Россия",
+      "age": "35 лет",
+      "gender": "Мужской",
+      "skillCanTeach": {
+        "id": 16,
+        "name": "Уборка и организация",
+        "category": "Дом и уют"
+      },
+      "images": [
+        "https://picsum.photos/seed/user2_1/400/300",
+        "https://picsum.photos/seed/user2_2/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 14,
+          "name": "Японский",
+          "category": "Иностранные языки"
+        },
+        {
+          "id": 10,
+          "name": "Французский",
+          "category": "Иностранные языки"
+        }
+      ],
+      "likeCount": 240,
+      "dateRegistration": "2025-11-06T04:40:08.710Z",
+      "aboutMe": "Solium corona argumentum ocer cur adaugeo inventore triduana vitium quos conturbo adeo apud timidus illo.",
+      "favouriteSkills": [
+        {
+          "id": 25,
+          "name": "Музыка и звук",
+          "category": "Творчество и искусство"
+        },
+        {
+          "id": 39,
+          "name": "Осознанность",
+          "category": "Здоровье и лайфстайл"
+        },
+        {
+          "id": 28,
+          "name": "Арт-терапия",
+          "category": "Творчество и искусство"
+        }
+      ],
+      "login": "joshua.muller",
+      "password": "OXazyl1M"
+    },
+    {
+      "id": 3,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/44073448",
+      "name": "Derick Quitzon",
+      "location": "Rio Rancho, Россия",
+      "age": "39 лет",
+      "gender": "Мужской",
+      "skillCanTeach": {
+        "id": 7,
+        "name": "Проектное управление",
+        "category": "Бизнес и карьера"
+      },
+      "images": [
+        "https://picsum.photos/seed/user3_1/400/300",
+        "https://picsum.photos/seed/user3_2/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 40,
+          "name": "Физические тренировки",
+          "category": "Здоровье и лайфстайл"
+        }
+      ],
+      "likeCount": 57,
+      "dateRegistration": "2026-06-27T00:25:17.090Z",
+      "aboutMe": "Super abduco sono aqua thymbra bibo tendo rerum depono corporis audentia.",
+      "favouriteSkills": [
+        {
+          "id": 23,
+          "name": "Фотография",
+          "category": "Творчество и искусство"
+        }
+      ],
+      "login": "derick_quitzon23",
+      "password": "Hd4JKwkR"
+    },
+    {
+      "id": 4,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/75696397",
+      "name": "Tillman Sporer",
+      "location": "Cambridge, Россия",
+      "age": "27 лет",
+      "gender": "Женский",
+      "skillCanTeach": {
+        "id": 14,
+        "name": "Японский",
+        "category": "Иностранные языки"
+      },
+      "images": [
+        "https://picsum.photos/seed/user4_1/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 8,
+          "name": "Предпринимательство",
+          "category": "Бизнес и карьера"
+        }
+      ],
+      "likeCount": 216,
+      "dateRegistration": "2026-02-25T09:23:50.589Z",
+      "aboutMe": "Averto officiis despecto cuius adinventitias coniuratio aqua vigilo cena.",
+      "favouriteSkills": [
+        {
+          "id": 19,
+          "name": "Домашние растения",
+          "category": "Дом и уют"
+        },
+        {
+          "id": 28,
+          "name": "Арт-терапия",
+          "category": "Творчество и искусство"
+        }
+      ],
+      "login": "tillman_sporer",
+      "password": "thYmW88K"
+    },
+    {
+      "id": 5,
+      "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/69.jpg",
+      "name": "Jairo Jakubowski",
+      "location": "East Richard, Россия",
+      "age": "38 года",
+      "gender": "Женский",
+      "skillCanTeach": {
+        "id": 16,
+        "name": "Уборка и организация",
+        "category": "Дом и уют"
+      },
+      "images": [
+        "https://picsum.photos/seed/user5_1/400/300",
+        "https://picsum.photos/seed/user5_2/400/300",
+        "https://picsum.photos/seed/user5_3/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 31,
+          "name": "Навыки обучения",
+          "category": "Образование и развитие"
+        },
+        {
+          "id": 13,
+          "name": "Китайский",
+          "category": "Иностранные языки"
+        },
+        {
+          "id": 12,
+          "name": "Немецкий",
+          "category": "Иностранные языки"
+        }
+      ],
+      "likeCount": 291,
+      "dateRegistration": "2025-04-26T21:17:36.566Z",
+      "aboutMe": "Fuga custodia beatae turpis vilicus tantillus demens.",
+      "favouriteSkills": [
+        {
+          "id": 40,
+          "name": "Физические тренировки",
+          "category": "Здоровье и лайфстайл"
+        },
+        {
+          "id": 20,
+          "name": "Ремонт",
+          "category": "Дом и уют"
+        },
+        {
+          "id": 3,
+          "name": "Продажи и переговоры",
+          "category": "Бизнес и карьера"
+        }
+      ],
+      "login": "jairo.jakubowski",
+      "password": "0jIVTQig"
+    },
+    {
+      "id": 6,
+      "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/32.jpg",
+      "name": "Zander Fahey",
+      "location": "Port Chris, Россия",
+      "age": "49 год",
+      "gender": "Женский",
+      "skillCanTeach": {
+        "id": 26,
+        "name": "Актёрское мастерство",
+        "category": "Творчество и искусство"
+      },
+      "images": [
+        "https://picsum.photos/seed/user6_1/400/300",
+        "https://picsum.photos/seed/user6_2/400/300",
+        "https://picsum.photos/seed/user6_3/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 4,
+          "name": "Личный бренд",
+          "category": "Бизнес и карьера"
+        }
+      ],
+      "likeCount": 239,
+      "dateRegistration": "2025-10-20T23:03:36.386Z",
+      "aboutMe": "Corporis pecco tempus argentum urbanus placeat confugo tumultus desino patruus thema corroboro ulterius appositus.",
+      "favouriteSkills": [
+        {
+          "id": 7,
+          "name": "Проектное управление",
+          "category": "Бизнес и карьера"
+        }
+      ],
+      "login": "zander.fahey8",
+      "password": "K7O8Q6e2"
+    },
+    {
+      "id": 7,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/57622411",
+      "name": "Andrea Bergnaum",
+      "location": "Port Haylie, Россия",
+      "age": "25 год",
+      "gender": "Женский",
+      "skillCanTeach": {
+        "id": 41,
+        "name": "Сон и восстановление",
+        "category": "Здоровье и лайфстайл"
+      },
+      "images": [
+        "https://picsum.photos/seed/user7_1/400/300",
+        "https://picsum.photos/seed/user7_2/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 39,
+          "name": "Осознанность",
+          "category": "Здоровье и лайфстайл"
+        },
+        {
+          "id": 19,
+          "name": "Домашние растения",
+          "category": "Дом и уют"
+        }
+      ],
+      "likeCount": 192,
+      "dateRegistration": "2025-11-19T21:49:44.673Z",
+      "aboutMe": "Videlicet deduco clibanus terror atavus.",
+      "favouriteSkills": [
+        {
+          "id": 2,
+          "name": "Маркетинг и реклама",
+          "category": "Бизнес и карьера"
+        },
+        {
+          "id": 28,
+          "name": "Арт-терапия",
+          "category": "Творчество и искусство"
+        },
+        {
+          "id": 37,
+          "name": "Питание и ЗОЖ",
+          "category": "Здоровье и лайфстайл"
+        }
+      ],
+      "login": "andrea_bergnaum",
+      "password": "huw0ijIM"
+    },
+    {
+      "id": 8,
+      "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/48.jpg",
+      "name": "Mabelle Luettgen",
+      "location": "Schummfield, Россия",
+      "age": "24 год",
+      "gender": "Мужской",
+      "skillCanTeach": {
+        "id": 17,
+        "name": "Домашние финансы",
+        "category": "Дом и уют"
+      },
+      "images": [
+        "https://picsum.photos/seed/user8_1/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 32,
+          "name": "Когнитивные техники",
+          "category": "Образование и развитие"
+        },
+        {
+          "id": 36,
+          "name": "Йога и медитация",
+          "category": "Здоровье и лайфстайл"
+        },
+        {
+          "id": 41,
+          "name": "Сон и восстановление",
+          "category": "Здоровье и лайфстайл"
+        }
+      ],
+      "likeCount": 134,
+      "dateRegistration": "2025-02-27T21:39:55.824Z",
+      "aboutMe": "Tripudio vere voluptate tego sed via.",
+      "favouriteSkills": [
+        {
+          "id": 39,
+          "name": "Осознанность",
+          "category": "Здоровье и лайфстайл"
+        },
+        {
+          "id": 30,
+          "name": "Личностное развитие",
+          "category": "Образование и развитие"
+        }
+      ],
+      "login": "mabelle.luettgen9",
+      "password": "UMR9JCLw"
+    },
+    {
+      "id": 9,
+      "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/6.jpg",
+      "name": "Connie Gerlach",
+      "location": "Port Gerardo, Россия",
+      "age": "18 год",
+      "gender": "Мужской",
+      "skillCanTeach": {
+        "id": 35,
+        "name": "Коучинг",
+        "category": "Образование и развитие"
+      },
+      "images": [
+        "https://picsum.photos/seed/user9_1/400/300",
+        "https://picsum.photos/seed/user9_2/400/300",
+        "https://picsum.photos/seed/user9_3/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 25,
+          "name": "Музыка и звук",
+          "category": "Творчество и искусство"
+        },
+        {
+          "id": 1,
+          "name": "Управление командой",
+          "category": "Бизнес и карьера"
+        }
+      ],
+      "likeCount": 211,
+      "dateRegistration": "2024-07-31T19:06:48.856Z",
+      "aboutMe": "Laborum damno quisquam vergo summisse apud curatio solum angustus inventore.",
+      "favouriteSkills": [
+        {
+          "id": 26,
+          "name": "Актёрское мастерство",
+          "category": "Творчество и искусство"
+        },
+        {
+          "id": 39,
+          "name": "Осознанность",
+          "category": "Здоровье и лайфстайл"
+        },
+        {
+          "id": 35,
+          "name": "Коучинг",
+          "category": "Образование и развитие"
+        }
+      ],
+      "login": "connie_gerlach",
+      "password": "7Qpd7_9i"
+    },
+    {
+      "id": 10,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/84037853",
+      "name": "Ryann Raynor",
+      "location": "Aliso Viejo, Россия",
+      "age": "42 год",
+      "gender": "Женский",
+      "skillCanTeach": {
+        "id": 21,
+        "name": "Хранение вещей",
+        "category": "Дом и уют"
+      },
+      "images": [
+        "https://picsum.photos/seed/user10_1/400/300",
+        "https://picsum.photos/seed/user10_2/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 38,
+          "name": "Ментальное здоровье",
+          "category": "Здоровье и лайфстайл"
+        },
+        {
+          "id": 28,
+          "name": "Арт-терапия",
+          "category": "Творчество и искусство"
+        },
+        {
+          "id": 34,
+          "name": "Навыки преподавания",
+          "category": "Образование и развитие"
+        }
+      ],
+      "likeCount": 177,
+      "dateRegistration": "2025-04-27T16:34:53.370Z",
+      "aboutMe": "Absens amplus vulnero theca vel appono decumbo.",
+      "favouriteSkills": [
+        {
+          "id": 35,
+          "name": "Коучинг",
+          "category": "Образование и развитие"
+        }
+      ],
+      "login": "ryann_raynor99",
+      "password": "TexZiyG8"
+    },
+    {
+      "id": 11,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/13660578",
+      "name": "Clay O'Hara",
+      "location": "Marlonville, Россия",
+      "age": "48 лет",
+      "gender": "Мужской",
+      "skillCanTeach": {
+        "id": 42,
+        "name": "Баланс жизни и работы",
+        "category": "Здоровье и лайфстайл"
+      },
+      "images": [
+        "https://picsum.photos/seed/user11_1/400/300",
+        "https://picsum.photos/seed/user11_2/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 31,
+          "name": "Навыки обучения",
+          "category": "Образование и развитие"
+        },
+        {
+          "id": 16,
+          "name": "Уборка и организация",
+          "category": "Дом и уют"
+        },
+        {
+          "id": 13,
+          "name": "Китайский",
+          "category": "Иностранные языки"
+        }
+      ],
+      "likeCount": 177,
+      "dateRegistration": "2025-02-10T02:22:12.550Z",
+      "aboutMe": "Approbo eius neque ultra torqueo pecco.",
+      "favouriteSkills": [
+        {
+          "id": 8,
+          "name": "Предпринимательство",
+          "category": "Бизнес и карьера"
+        },
+        {
+          "id": 10,
+          "name": "Французский",
+          "category": "Иностранные языки"
+        }
+      ],
+      "login": "clay_ohara27",
+      "password": "6OuyDIqC"
+    },
+    {
+      "id": 12,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/7769813",
+      "name": "Anne Tromp",
+      "location": "South Priscillastead, Россия",
+      "age": "37 лет",
+      "gender": "Мужской",
+      "skillCanTeach": {
+        "id": 42,
+        "name": "Баланс жизни и работы",
+        "category": "Здоровье и лайфстайл"
+      },
+      "images": [
+        "https://picsum.photos/seed/user12_1/400/300",
+        "https://picsum.photos/seed/user12_2/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 35,
+          "name": "Коучинг",
+          "category": "Образование и развитие"
+        },
+        {
+          "id": 2,
+          "name": "Маркетинг и реклама",
+          "category": "Бизнес и карьера"
+        }
+      ],
+      "likeCount": 251,
+      "dateRegistration": "2024-07-26T16:07:55.778Z",
+      "aboutMe": "Appositus congregatio earum traho terminatio arceo suppellex doloribus soleo ventosus tui victus concedo.",
+      "favouriteSkills": [
+        {
+          "id": 32,
+          "name": "Когнитивные техники",
+          "category": "Образование и развитие"
+        }
+      ],
+      "login": "anne.tromp68",
+      "password": "afgbB1Ej"
+    },
+    {
+      "id": 13,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/49014691",
+      "name": "Ann Buckridge",
+      "location": "Cerritos, Россия",
+      "age": "35 года",
+      "gender": "Мужской",
+      "skillCanTeach": {
+        "id": 10,
+        "name": "Французский",
+        "category": "Иностранные языки"
+      },
+      "images": [
+        "https://picsum.photos/seed/user13_1/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 34,
+          "name": "Навыки преподавания",
+          "category": "Образование и развитие"
+        },
+        {
+          "id": 5,
+          "name": "Резюме и собеседование",
+          "category": "Бизнес и карьера"
+        },
+        {
+          "id": 11,
+          "name": "Испанский",
+          "category": "Иностранные языки"
+        }
+      ],
+      "likeCount": 245,
+      "dateRegistration": "2026-07-03T02:40:53.180Z",
+      "aboutMe": "Tantum depulso adfero tametsi accusator arguo.",
+      "favouriteSkills": [
+        {
+          "id": 17,
+          "name": "Домашние финансы",
+          "category": "Дом и уют"
+        },
+        {
+          "id": 3,
+          "name": "Продажи и переговоры",
+          "category": "Бизнес и карьера"
+        },
+        {
+          "id": 27,
+          "name": "Креативное письмо",
+          "category": "Творчество и искусство"
+        }
+      ],
+      "login": "ann_buckridge18",
+      "password": "FtoPFnIY"
+    },
+    {
+      "id": 14,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/1666748",
+      "name": "Camden Romaguera",
+      "location": "West Katieport, Россия",
+      "age": "24 лет",
+      "gender": "Мужской",
+      "skillCanTeach": {
+        "id": 12,
+        "name": "Немецкий",
+        "category": "Иностранные языки"
+      },
+      "images": [
+        "https://picsum.photos/seed/user14_1/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 13,
+          "name": "Китайский",
+          "category": "Иностранные языки"
+        }
+      ],
+      "likeCount": 96,
+      "dateRegistration": "2026-07-03T15:01:34.395Z",
+      "aboutMe": "Aveho creo canto alius velut.",
+      "favouriteSkills": [
+        {
+          "id": 5,
+          "name": "Резюме и собеседование",
+          "category": "Бизнес и карьера"
+        },
+        {
+          "id": 34,
+          "name": "Навыки преподавания",
+          "category": "Образование и развитие"
+        },
+        {
+          "id": 24,
+          "name": "Видеомонтаж",
+          "category": "Творчество и искусство"
+        }
+      ],
+      "login": "camden_romaguera79",
+      "password": "7oux7yrn"
+    },
+    {
+      "id": 15,
+      "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/17.jpg",
+      "name": "Mercedes Klein",
+      "location": "Lake Geraldine, Россия",
+      "age": "30 года",
+      "gender": "Мужской",
+      "skillCanTeach": {
+        "id": 28,
+        "name": "Арт-терапия",
+        "category": "Творчество и искусство"
+      },
+      "images": [
+        "https://picsum.photos/seed/user15_1/400/300",
+        "https://picsum.photos/seed/user15_2/400/300",
+        "https://picsum.photos/seed/user15_3/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 5,
+          "name": "Резюме и собеседование",
+          "category": "Бизнес и карьера"
+        }
+      ],
+      "likeCount": 155,
+      "dateRegistration": "2025-02-02T22:01:15.496Z",
+      "aboutMe": "Tabgo sophismata alias mollitia cito paulatim valde clam comprehendo demum careo debitis aestas crux depopulo.",
+      "favouriteSkills": [
+        {
+          "id": 26,
+          "name": "Актёрское мастерство",
+          "category": "Творчество и искусство"
+        },
+        {
+          "id": 18,
+          "name": "Приготовление еды",
+          "category": "Дом и уют"
+        },
+        {
+          "id": 3,
+          "name": "Продажи и переговоры",
+          "category": "Бизнес и карьера"
+        }
+      ],
+      "login": "mercedes_klein46",
+      "password": "Eff58gD6"
+    },
+    {
+      "id": 16,
+      "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/51.jpg",
+      "name": "Alexandria Upton",
+      "location": "Port Gilbert, Россия",
+      "age": "19 года",
+      "gender": "Женский",
+      "skillCanTeach": {
+        "id": 28,
+        "name": "Арт-терапия",
+        "category": "Творчество и искусство"
+      },
+      "images": [
+        "https://picsum.photos/seed/user16_1/400/300",
+        "https://picsum.photos/seed/user16_2/400/300",
+        "https://picsum.photos/seed/user16_3/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 24,
+          "name": "Видеомонтаж",
+          "category": "Творчество и искусство"
+        },
+        {
+          "id": 37,
+          "name": "Питание и ЗОЖ",
+          "category": "Здоровье и лайфстайл"
+        }
+      ],
+      "likeCount": 39,
+      "dateRegistration": "2025-12-10T20:47:15.829Z",
+      "aboutMe": "Et admiratio terebro viscus spargo.",
+      "favouriteSkills": [
+        {
+          "id": 12,
+          "name": "Немецкий",
+          "category": "Иностранные языки"
+        },
+        {
+          "id": 13,
+          "name": "Китайский",
+          "category": "Иностранные языки"
+        }
+      ],
+      "login": "alexandria.upton69",
+      "password": "nPyGllCg"
+    },
+    {
+      "id": 17,
+      "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/66.jpg",
+      "name": "Leona Weimann",
+      "location": "Welchside, Россия",
+      "age": "53 лет",
+      "gender": "Мужской",
+      "skillCanTeach": {
+        "id": 42,
+        "name": "Баланс жизни и работы",
+        "category": "Здоровье и лайфстайл"
+      },
+      "images": [
+        "https://picsum.photos/seed/user17_1/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 19,
+          "name": "Домашние растения",
+          "category": "Дом и уют"
+        },
+        {
+          "id": 41,
+          "name": "Сон и восстановление",
+          "category": "Здоровье и лайфстайл"
+        }
+      ],
+      "likeCount": 119,
+      "dateRegistration": "2025-07-14T19:40:37.075Z",
+      "aboutMe": "Molestias comprehendo terreo vulnero adicio tenuis acer adhaero umquam totam.",
+      "favouriteSkills": [
+        {
+          "id": 27,
+          "name": "Креативное письмо",
+          "category": "Творчество и искусство"
+        }
+      ],
+      "login": "leona_weimann",
+      "password": "lCYLi0U0"
+    },
+    {
+      "id": 18,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/61896348",
+      "name": "Lavern Bogisich",
+      "location": "Harveyside, Россия",
+      "age": "19 лет",
+      "gender": "Мужской",
+      "skillCanTeach": {
+        "id": 10,
+        "name": "Французский",
+        "category": "Иностранные языки"
+      },
+      "images": [
+        "https://picsum.photos/seed/user18_1/400/300",
+        "https://picsum.photos/seed/user18_2/400/300",
+        "https://picsum.photos/seed/user18_3/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 28,
+          "name": "Арт-терапия",
+          "category": "Творчество и искусство"
+        }
+      ],
+      "likeCount": 12,
+      "dateRegistration": "2026-06-16T11:55:28.228Z",
+      "aboutMe": "Defluo caste damnatio deporto somniculosus sed colligo creator numquam cinis cavus vos uredo attonbitus.",
+      "favouriteSkills": [
+        {
+          "id": 11,
+          "name": "Испанский",
+          "category": "Иностранные языки"
+        },
+        {
+          "id": 26,
+          "name": "Актёрское мастерство",
+          "category": "Творчество и искусство"
+        }
+      ],
+      "login": "lavern_bogisich12",
+      "password": "dL75_EWD"
+    },
+    {
+      "id": 19,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/75314865",
+      "name": "Nina Zemlak",
+      "location": "Port Henristead, Россия",
+      "age": "58 лет",
+      "gender": "Мужской",
+      "skillCanTeach": {
+        "id": 31,
+        "name": "Навыки обучения",
+        "category": "Образование и развитие"
+      },
+      "images": [
+        "https://picsum.photos/seed/user19_1/400/300",
+        "https://picsum.photos/seed/user19_2/400/300",
+        "https://picsum.photos/seed/user19_3/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 3,
+          "name": "Продажи и переговоры",
+          "category": "Бизнес и карьера"
+        },
+        {
+          "id": 42,
+          "name": "Баланс жизни и работы",
+          "category": "Здоровье и лайфстайл"
+        }
+      ],
+      "likeCount": 57,
+      "dateRegistration": "2026-05-21T01:23:41.371Z",
+      "aboutMe": "Alienus trucido textor ver paens coniuratio considero cibo vomica caecus ullus valens circumvenio stultus.",
+      "favouriteSkills": [
+        {
+          "id": 21,
+          "name": "Хранение вещей",
+          "category": "Дом и уют"
+        },
+        {
+          "id": 40,
+          "name": "Физические тренировки",
+          "category": "Здоровье и лайфстайл"
+        }
+      ],
+      "login": "nina.zemlak28",
+      "password": "pcp3wuYM"
+    },
+    {
+      "id": 20,
+      "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/58.jpg",
+      "name": "Homer Jenkins",
+      "location": "Corwinfort, Россия",
+      "age": "29 года",
+      "gender": "Мужской",
+      "skillCanTeach": {
+        "id": 40,
+        "name": "Физические тренировки",
+        "category": "Здоровье и лайфстайл"
+      },
+      "images": [
+        "https://picsum.photos/seed/user20_1/400/300",
+        "https://picsum.photos/seed/user20_2/400/300",
+        "https://picsum.photos/seed/user20_3/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 12,
+          "name": "Немецкий",
+          "category": "Иностранные языки"
+        },
+        {
+          "id": 1,
+          "name": "Управление командой",
+          "category": "Бизнес и карьера"
+        },
+        {
+          "id": 6,
+          "name": "Тайм-менеджмент",
+          "category": "Бизнес и карьера"
+        }
+      ],
+      "likeCount": 96,
+      "dateRegistration": "2025-11-29T03:18:58.525Z",
+      "aboutMe": "Vito arbustum vespillo carus sublime ceno teneo magnam peccatus audeo alias deorsum synagoga optio depulso.",
+      "favouriteSkills": [
+        {
+          "id": 23,
+          "name": "Фотография",
+          "category": "Творчество и искусство"
+        }
+      ],
+      "login": "homer_jenkins24",
+      "password": "rSgT1K5j"
+    },
+    {
+      "id": 21,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/36912164",
+      "name": "Maurice Schuster",
+      "location": "New Lina, Россия",
+      "age": "38 лет",
+      "gender": "Мужской",
+      "skillCanTeach": {
+        "id": 33,
+        "name": "Скорочтение",
+        "category": "Образование и развитие"
+      },
+      "images": [
+        "https://picsum.photos/seed/user21_1/400/300",
+        "https://picsum.photos/seed/user21_2/400/300",
+        "https://picsum.photos/seed/user21_3/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 17,
+          "name": "Домашние финансы",
+          "category": "Дом и уют"
+        },
+        {
+          "id": 7,
+          "name": "Проектное управление",
+          "category": "Бизнес и карьера"
+        }
+      ],
+      "likeCount": 187,
+      "dateRegistration": "2026-04-03T03:52:50.933Z",
+      "aboutMe": "Advoco suppellex creator sollicito tepidus tamdiu ulterius.",
+      "favouriteSkills": [
+        {
+          "id": 11,
+          "name": "Испанский",
+          "category": "Иностранные языки"
+        },
+        {
+          "id": 12,
+          "name": "Немецкий",
+          "category": "Иностранные языки"
+        },
+        {
+          "id": 34,
+          "name": "Навыки преподавания",
+          "category": "Образование и развитие"
+        }
+      ],
+      "login": "maurice_schuster",
+      "password": "CZAK9Mk4"
+    },
+    {
+      "id": 22,
+      "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/89.jpg",
+      "name": "Sharon Ledner",
+      "location": "East Deborah, Россия",
+      "age": "56 лет",
+      "gender": "Женский",
+      "skillCanTeach": {
+        "id": 1,
+        "name": "Управление командой",
+        "category": "Бизнес и карьера"
+      },
+      "images": [
+        "https://picsum.photos/seed/user22_1/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 29,
+          "name": "Декор и DIY",
+          "category": "Творчество и искусство"
+        },
+        {
+          "id": 40,
+          "name": "Физические тренировки",
+          "category": "Здоровье и лайфстайл"
+        }
+      ],
+      "likeCount": 221,
+      "dateRegistration": "2024-07-27T05:16:41.424Z",
+      "aboutMe": "Audax iusto caute summa pax.",
+      "favouriteSkills": [
+        {
+          "id": 23,
+          "name": "Фотография",
+          "category": "Творчество и искусство"
+        }
+      ],
+      "login": "sharon.ledner",
+      "password": "CeXZD0Sg"
+    },
+    {
+      "id": 23,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/73439447",
+      "name": "Kailyn Donnelly",
+      "location": "Colton, Россия",
+      "age": "63 года",
+      "gender": "Мужской",
+      "skillCanTeach": {
+        "id": 25,
+        "name": "Музыка и звук",
+        "category": "Творчество и искусство"
+      },
+      "images": [
+        "https://picsum.photos/seed/user23_1/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 21,
+          "name": "Хранение вещей",
+          "category": "Дом и уют"
+        }
+      ],
+      "likeCount": 85,
+      "dateRegistration": "2026-03-22T22:10:32.935Z",
+      "aboutMe": "Credo debitis succurro vulgus ait vesper tripudio tabella valde aer abundans nemo censura.",
+      "favouriteSkills": [
+        {
+          "id": 37,
+          "name": "Питание и ЗОЖ",
+          "category": "Здоровье и лайфстайл"
+        }
+      ],
+      "login": "kailyn_donnelly74",
+      "password": "rf6r29zl"
+    },
+    {
+      "id": 24,
+      "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/87.jpg",
+      "name": "Jaylen Collins",
+      "location": "Port Tremayne, Россия",
+      "age": "41 лет",
+      "gender": "Женский",
+      "skillCanTeach": {
+        "id": 25,
+        "name": "Музыка и звук",
+        "category": "Творчество и искусство"
+      },
+      "images": [
+        "https://picsum.photos/seed/user24_1/400/300",
+        "https://picsum.photos/seed/user24_2/400/300",
+        "https://picsum.photos/seed/user24_3/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 15,
+          "name": "Подготовка к экзаменам (IELTS, TOEFL)",
+          "category": "Иностранные языки"
+        }
+      ],
+      "likeCount": 137,
+      "dateRegistration": "2025-06-27T08:04:25.426Z",
+      "aboutMe": "Termes utroque amor turbo earum.",
+      "favouriteSkills": [
+        {
+          "id": 15,
+          "name": "Подготовка к экзаменам (IELTS, TOEFL)",
+          "category": "Иностранные языки"
+        },
+        {
+          "id": 14,
+          "name": "Японский",
+          "category": "Иностранные языки"
+        }
+      ],
+      "login": "jaylen.collins63",
+      "password": "Yq2UPAV2"
+    },
+    {
+      "id": 25,
+      "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/84.jpg",
+      "name": "Olivia Rosenbaum",
+      "location": "West Josiah, Россия",
+      "age": "25 год",
+      "gender": "Мужской",
+      "skillCanTeach": {
+        "id": 35,
+        "name": "Коучинг",
+        "category": "Образование и развитие"
+      },
+      "images": [
+        "https://picsum.photos/seed/user25_1/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 31,
+          "name": "Навыки обучения",
+          "category": "Образование и развитие"
+        },
+        {
+          "id": 10,
+          "name": "Французский",
+          "category": "Иностранные языки"
+        },
+        {
+          "id": 21,
+          "name": "Хранение вещей",
+          "category": "Дом и уют"
+        }
+      ],
+      "likeCount": 72,
+      "dateRegistration": "2026-06-12T22:50:33.683Z",
+      "aboutMe": "Asperiores universe stillicidium volaticus voluptate aeger amiculum bestia repudiandae ad advoco cruciamentum apostolus totus.",
+      "favouriteSkills": [
+        {
+          "id": 25,
+          "name": "Музыка и звук",
+          "category": "Творчество и искусство"
+        }
+      ],
+      "login": "olivia.rosenbaum37",
+      "password": "wndJ2SfW"
+    },
+    {
+      "id": 26,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/48154304",
+      "name": "Patti Reichert",
+      "location": "Dickiside, Россия",
+      "age": "62 год",
+      "gender": "Женский",
+      "skillCanTeach": {
+        "id": 22,
+        "name": "Рисование и иллюстрация",
+        "category": "Творчество и искусство"
+      },
+      "images": [
+        "https://picsum.photos/seed/user26_1/400/300",
+        "https://picsum.photos/seed/user26_2/400/300",
+        "https://picsum.photos/seed/user26_3/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 5,
+          "name": "Резюме и собеседование",
+          "category": "Бизнес и карьера"
+        },
+        {
+          "id": 32,
+          "name": "Когнитивные техники",
+          "category": "Образование и развитие"
+        }
+      ],
+      "likeCount": 185,
+      "dateRegistration": "2024-08-12T23:10:29.488Z",
+      "aboutMe": "Caritas coepi versus iure suggero patruus sit degusto doloribus carcer spiculum.",
+      "favouriteSkills": [
+        {
+          "id": 21,
+          "name": "Хранение вещей",
+          "category": "Дом и уют"
+        }
+      ],
+      "login": "patti.reichert83",
+      "password": "mBKT7ypk"
+    },
+    {
+      "id": 27,
+      "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/75.jpg",
+      "name": "Freda Walter",
+      "location": "Hendersonville, Россия",
+      "age": "18 год",
+      "gender": "Женский",
+      "skillCanTeach": {
+        "id": 22,
+        "name": "Рисование и иллюстрация",
+        "category": "Творчество и искусство"
+      },
+      "images": [
+        "https://picsum.photos/seed/user27_1/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 24,
+          "name": "Видеомонтаж",
+          "category": "Творчество и искусство"
+        },
+        {
+          "id": 32,
+          "name": "Когнитивные техники",
+          "category": "Образование и развитие"
+        }
+      ],
+      "likeCount": 117,
+      "dateRegistration": "2024-12-18T02:01:39.305Z",
+      "aboutMe": "Facere cauda torrens adinventitias stipes ultra conforto arguo dolor vero veniam possimus demergo.",
+      "favouriteSkills": [
+        {
+          "id": 17,
+          "name": "Домашние финансы",
+          "category": "Дом и уют"
+        },
+        {
+          "id": 5,
+          "name": "Резюме и собеседование",
+          "category": "Бизнес и карьера"
+        }
+      ],
+      "login": "freda.walter",
+      "password": "vQsvtor_"
+    },
+    {
+      "id": 28,
+      "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/95.jpg",
+      "name": "Nora Romaguera",
+      "location": "New Brunswick, Россия",
+      "age": "40 год",
+      "gender": "Мужской",
+      "skillCanTeach": {
+        "id": 26,
+        "name": "Актёрское мастерство",
+        "category": "Творчество и искусство"
+      },
+      "images": [
+        "https://picsum.photos/seed/user28_1/400/300",
+        "https://picsum.photos/seed/user28_2/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 25,
+          "name": "Музыка и звук",
+          "category": "Творчество и искусство"
+        }
+      ],
+      "likeCount": 109,
+      "dateRegistration": "2025-03-06T23:30:20.240Z",
+      "aboutMe": "Colo aeger culpo voro sit tibi via spero verecundia taedium audentia magni vulgaris.",
+      "favouriteSkills": [
+        {
+          "id": 8,
+          "name": "Предпринимательство",
+          "category": "Бизнес и карьера"
+        },
+        {
+          "id": 24,
+          "name": "Видеомонтаж",
+          "category": "Творчество и искусство"
+        }
+      ],
+      "login": "nora.romaguera",
+      "password": "TmW7jRxE"
+    },
+    {
+      "id": 29,
+      "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/86.jpg",
+      "name": "Edgar Renner",
+      "location": "Fort Jack, Россия",
+      "age": "38 год",
+      "gender": "Мужской",
+      "skillCanTeach": {
+        "id": 3,
+        "name": "Продажи и переговоры",
+        "category": "Бизнес и карьера"
+      },
+      "images": [
+        "https://picsum.photos/seed/user29_1/400/300",
+        "https://picsum.photos/seed/user29_2/400/300",
+        "https://picsum.photos/seed/user29_3/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 37,
+          "name": "Питание и ЗОЖ",
+          "category": "Здоровье и лайфстайл"
+        },
+        {
+          "id": 38,
+          "name": "Ментальное здоровье",
+          "category": "Здоровье и лайфстайл"
+        },
+        {
+          "id": 41,
+          "name": "Сон и восстановление",
+          "category": "Здоровье и лайфстайл"
+        }
+      ],
+      "likeCount": 254,
+      "dateRegistration": "2026-02-07T21:53:14.363Z",
+      "aboutMe": "Avarus benigne curriculum territo curia.",
+      "favouriteSkills": [
+        {
+          "id": 11,
+          "name": "Испанский",
+          "category": "Иностранные языки"
+        },
+        {
+          "id": 30,
+          "name": "Личностное развитие",
+          "category": "Образование и развитие"
+        }
+      ],
+      "login": "edgar_renner88",
+      "password": "DdX0wjvr"
+    },
+    {
+      "id": 30,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/77408172",
+      "name": "Rick O'Kon",
+      "location": "Tommieport, Россия",
+      "age": "33 лет",
+      "gender": "Женский",
+      "skillCanTeach": {
+        "id": 14,
+        "name": "Японский",
+        "category": "Иностранные языки"
+      },
+      "images": [
+        "https://picsum.photos/seed/user30_1/400/300",
+        "https://picsum.photos/seed/user30_2/400/300",
+        "https://picsum.photos/seed/user30_3/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 26,
+          "name": "Актёрское мастерство",
+          "category": "Творчество и искусство"
+        },
+        {
+          "id": 9,
+          "name": "Английский",
+          "category": "Иностранные языки"
+        }
+      ],
+      "likeCount": 176,
+      "dateRegistration": "2024-10-02T12:44:36.358Z",
+      "aboutMe": "Nobis tenus denego vulnero vitiosus asporto commodo tabula arto spiculum amissio aequitas.",
+      "favouriteSkills": [
+        {
+          "id": 10,
+          "name": "Французский",
+          "category": "Иностранные языки"
+        },
+        {
+          "id": 8,
+          "name": "Предпринимательство",
+          "category": "Бизнес и карьера"
+        },
+        {
+          "id": 9,
+          "name": "Английский",
+          "category": "Иностранные языки"
+        }
+      ],
+      "login": "rick_okon",
+      "password": "N6VtKJME"
+    },
+    {
+      "id": 31,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/58812",
+      "name": "Rita McGlynn",
+      "location": "South Mildredberg, Россия",
+      "age": "53 год",
+      "gender": "Мужской",
+      "skillCanTeach": {
+        "id": 16,
+        "name": "Уборка и организация",
+        "category": "Дом и уют"
+      },
+      "images": [
+        "https://picsum.photos/seed/user31_1/400/300",
+        "https://picsum.photos/seed/user31_2/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 22,
+          "name": "Рисование и иллюстрация",
+          "category": "Творчество и искусство"
+        }
+      ],
+      "likeCount": 271,
+      "dateRegistration": "2024-08-06T09:54:32.393Z",
+      "aboutMe": "Minus adstringo adamo dapifer cavus cernuus tamen tabgo patior vociferor trucido addo.",
+      "favouriteSkills": [
+        {
+          "id": 5,
+          "name": "Резюме и собеседование",
+          "category": "Бизнес и карьера"
+        },
+        {
+          "id": 6,
+          "name": "Тайм-менеджмент",
+          "category": "Бизнес и карьера"
+        }
+      ],
+      "login": "rita.mcglynn",
+      "password": "w9NXfrCS"
+    },
+    {
+      "id": 32,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/12380807",
+      "name": "Anabelle Hackett",
+      "location": "Lake Josefinaburgh, Россия",
+      "age": "20 года",
+      "gender": "Женский",
+      "skillCanTeach": {
+        "id": 41,
+        "name": "Сон и восстановление",
+        "category": "Здоровье и лайфстайл"
+      },
+      "images": [
+        "https://picsum.photos/seed/user32_1/400/300",
+        "https://picsum.photos/seed/user32_2/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 3,
+          "name": "Продажи и переговоры",
+          "category": "Бизнес и карьера"
+        },
+        {
+          "id": 23,
+          "name": "Фотография",
+          "category": "Творчество и искусство"
+        }
+      ],
+      "likeCount": 135,
+      "dateRegistration": "2025-07-24T19:35:18.176Z",
+      "aboutMe": "Una iure tamisium uxor repellendus stella volva solutio curo desparatus tergum quaerat cenaculum aeternus.",
+      "favouriteSkills": [
+        {
+          "id": 39,
+          "name": "Осознанность",
+          "category": "Здоровье и лайфстайл"
+        },
+        {
+          "id": 27,
+          "name": "Креативное письмо",
+          "category": "Творчество и искусство"
+        },
+        {
+          "id": 16,
+          "name": "Уборка и организация",
+          "category": "Дом и уют"
+        }
+      ],
+      "login": "anabelle.hackett89",
+      "password": "isN2_Uw5"
+    },
+    {
+      "id": 33,
+      "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/92.jpg",
+      "name": "Jenny Jast",
+      "location": "El Cajon, Россия",
+      "age": "65 лет",
+      "gender": "Мужской",
+      "skillCanTeach": {
+        "id": 30,
+        "name": "Личностное развитие",
+        "category": "Образование и развитие"
+      },
+      "images": [
+        "https://picsum.photos/seed/user33_1/400/300",
+        "https://picsum.photos/seed/user33_2/400/300",
+        "https://picsum.photos/seed/user33_3/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 19,
+          "name": "Домашние растения",
+          "category": "Дом и уют"
+        },
+        {
+          "id": 34,
+          "name": "Навыки преподавания",
+          "category": "Образование и развитие"
+        },
+        {
+          "id": 22,
+          "name": "Рисование и иллюстрация",
+          "category": "Творчество и искусство"
+        }
+      ],
+      "likeCount": 253,
+      "dateRegistration": "2026-03-07T07:37:43.922Z",
+      "aboutMe": "Ut creo aeternus tripudio triumphus vorago amissio tener aureus.",
+      "favouriteSkills": [
+        {
+          "id": 36,
+          "name": "Йога и медитация",
+          "category": "Здоровье и лайфстайл"
+        },
+        {
+          "id": 8,
+          "name": "Предпринимательство",
+          "category": "Бизнес и карьера"
+        }
+      ],
+      "login": "jenny.jast67",
+      "password": "DlnqcNns"
+    },
+    {
+      "id": 34,
+      "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/12.jpg",
+      "name": "Horace Stracke",
+      "location": "Sauercester, Россия",
+      "age": "45 год",
+      "gender": "Мужской",
+      "skillCanTeach": {
+        "id": 29,
+        "name": "Декор и DIY",
+        "category": "Творчество и искусство"
+      },
+      "images": [
+        "https://picsum.photos/seed/user34_1/400/300",
+        "https://picsum.photos/seed/user34_2/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 12,
+          "name": "Немецкий",
+          "category": "Иностранные языки"
+        }
+      ],
+      "likeCount": 161,
+      "dateRegistration": "2026-02-18T08:45:24.705Z",
+      "aboutMe": "Terra depono depulso deficio venustas claustrum cavus dapifer.",
+      "favouriteSkills": [
+        {
+          "id": 4,
+          "name": "Личный бренд",
+          "category": "Бизнес и карьера"
+        },
+        {
+          "id": 6,
+          "name": "Тайм-менеджмент",
+          "category": "Бизнес и карьера"
+        },
+        {
+          "id": 28,
+          "name": "Арт-терапия",
+          "category": "Творчество и искусство"
+        }
+      ],
+      "login": "horace.stracke11",
+      "password": "wXRXMB49"
+    },
+    {
+      "id": 35,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/28056747",
+      "name": "Reba Marvin",
+      "location": "North Cletustown, Россия",
+      "age": "38 года",
+      "gender": "Женский",
+      "skillCanTeach": {
+        "id": 34,
+        "name": "Навыки преподавания",
+        "category": "Образование и развитие"
+      },
+      "images": [
+        "https://picsum.photos/seed/user35_1/400/300",
+        "https://picsum.photos/seed/user35_2/400/300",
+        "https://picsum.photos/seed/user35_3/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 19,
+          "name": "Домашние растения",
+          "category": "Дом и уют"
+        },
+        {
+          "id": 10,
+          "name": "Французский",
+          "category": "Иностранные языки"
+        },
+        {
+          "id": 26,
+          "name": "Актёрское мастерство",
+          "category": "Творчество и искусство"
+        }
+      ],
+      "likeCount": 156,
+      "dateRegistration": "2025-06-06T21:33:02.293Z",
+      "aboutMe": "Crudelis sui tergiversatio varius depraedor temperantia carmen patruus ait teres atque vivo pecus optio.",
+      "favouriteSkills": [
+        {
+          "id": 12,
+          "name": "Немецкий",
+          "category": "Иностранные языки"
+        }
+      ],
+      "login": "reba_marvin36",
+      "password": "Hv4XP2MI"
+    },
+    {
+      "id": 36,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/66519698",
+      "name": "Ashleigh Shields",
+      "location": "Hubertstad, Россия",
+      "age": "35 года",
+      "gender": "Женский",
+      "skillCanTeach": {
+        "id": 2,
+        "name": "Маркетинг и реклама",
+        "category": "Бизнес и карьера"
+      },
+      "images": [
+        "https://picsum.photos/seed/user36_1/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 26,
+          "name": "Актёрское мастерство",
+          "category": "Творчество и искусство"
+        }
+      ],
+      "likeCount": 61,
+      "dateRegistration": "2024-12-12T04:10:20.454Z",
+      "aboutMe": "Commodi totidem deinde amoveo thymbra uberrime adsuesco capto vel vivo synagoga desolo summa pel.",
+      "favouriteSkills": [
+        {
+          "id": 40,
+          "name": "Физические тренировки",
+          "category": "Здоровье и лайфстайл"
+        },
+        {
+          "id": 22,
+          "name": "Рисование и иллюстрация",
+          "category": "Творчество и искусство"
+        },
+        {
+          "id": 17,
+          "name": "Домашние финансы",
+          "category": "Дом и уют"
+        }
+      ],
+      "login": "ashleigh.shields32",
+      "password": "EdVwY3jh"
+    },
+    {
+      "id": 37,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/26809376",
+      "name": "Jeremy Farrell",
+      "location": "West Venaville, Россия",
+      "age": "25 год",
+      "gender": "Мужской",
+      "skillCanTeach": {
+        "id": 4,
+        "name": "Личный бренд",
+        "category": "Бизнес и карьера"
+      },
+      "images": [
+        "https://picsum.photos/seed/user37_1/400/300",
+        "https://picsum.photos/seed/user37_2/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 28,
+          "name": "Арт-терапия",
+          "category": "Творчество и искусство"
+        },
+        {
+          "id": 35,
+          "name": "Коучинг",
+          "category": "Образование и развитие"
+        }
+      ],
+      "likeCount": 57,
+      "dateRegistration": "2025-10-21T08:02:05.487Z",
+      "aboutMe": "Solum commodi nisi substantia suus acer utroque curvo ocer amissio caste complectus barba vos exercitationem.",
+      "favouriteSkills": [
+        {
+          "id": 41,
+          "name": "Сон и восстановление",
+          "category": "Здоровье и лайфстайл"
+        },
+        {
+          "id": 26,
+          "name": "Актёрское мастерство",
+          "category": "Творчество и искусство"
+        }
+      ],
+      "login": "jeremy_farrell43",
+      "password": "3jR_jFol"
+    },
+    {
+      "id": 38,
+      "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/83.jpg",
+      "name": "Toy Hills",
+      "location": "Haroldview, Россия",
+      "age": "50 года",
+      "gender": "Женский",
+      "skillCanTeach": {
+        "id": 11,
+        "name": "Испанский",
+        "category": "Иностранные языки"
+      },
+      "images": [
+        "https://picsum.photos/seed/user38_1/400/300",
+        "https://picsum.photos/seed/user38_2/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 5,
+          "name": "Резюме и собеседование",
+          "category": "Бизнес и карьера"
+        },
+        {
+          "id": 38,
+          "name": "Ментальное здоровье",
+          "category": "Здоровье и лайфстайл"
+        },
+        {
+          "id": 25,
+          "name": "Музыка и звук",
+          "category": "Творчество и искусство"
+        }
+      ],
+      "likeCount": 101,
+      "dateRegistration": "2025-08-26T22:33:20.846Z",
+      "aboutMe": "Angustus adimpleo defaeco cohors adipiscor valeo addo hic tutamen tremo textilis vero acquiro est decet.",
+      "favouriteSkills": [
+        {
+          "id": 5,
+          "name": "Резюме и собеседование",
+          "category": "Бизнес и карьера"
+        },
+        {
+          "id": 42,
+          "name": "Баланс жизни и работы",
+          "category": "Здоровье и лайфстайл"
+        },
+        {
+          "id": 37,
+          "name": "Питание и ЗОЖ",
+          "category": "Здоровье и лайфстайл"
+        }
+      ],
+      "login": "toy.hills71",
+      "password": "_YxtabX3"
+    },
+    {
+      "id": 39,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/34221334",
+      "name": "Emmie Wiegand",
+      "location": "West Mableport, Россия",
+      "age": "51 лет",
+      "gender": "Мужской",
+      "skillCanTeach": {
+        "id": 16,
+        "name": "Уборка и организация",
+        "category": "Дом и уют"
+      },
+      "images": [
+        "https://picsum.photos/seed/user39_1/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 13,
+          "name": "Китайский",
+          "category": "Иностранные языки"
+        },
+        {
+          "id": 9,
+          "name": "Английский",
+          "category": "Иностранные языки"
+        },
+        {
+          "id": 15,
+          "name": "Подготовка к экзаменам (IELTS, TOEFL)",
+          "category": "Иностранные языки"
+        }
+      ],
+      "likeCount": 129,
+      "dateRegistration": "2026-06-06T15:39:36.844Z",
+      "aboutMe": "Comis aeneus aedificium vilis curis tergiversatio utrum damno tergum viscus vomica minima vigor utpote victus.",
+      "favouriteSkills": [
+        {
+          "id": 3,
+          "name": "Продажи и переговоры",
+          "category": "Бизнес и карьера"
+        }
+      ],
+      "login": "emmie_wiegand41",
+      "password": "CevsN6YK"
+    },
+    {
+      "id": 40,
+      "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/36.jpg",
+      "name": "Camren Spencer",
+      "location": "Keatonview, Россия",
+      "age": "31 лет",
+      "gender": "Мужской",
+      "skillCanTeach": {
+        "id": 42,
+        "name": "Баланс жизни и работы",
+        "category": "Здоровье и лайфстайл"
+      },
+      "images": [
+        "https://picsum.photos/seed/user40_1/400/300",
+        "https://picsum.photos/seed/user40_2/400/300",
+        "https://picsum.photos/seed/user40_3/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 12,
+          "name": "Немецкий",
+          "category": "Иностранные языки"
+        }
+      ],
+      "likeCount": 272,
+      "dateRegistration": "2025-07-17T14:16:26.218Z",
+      "aboutMe": "Vix bis quidem atqui casus bonus clam subseco urbanus decens auditor et.",
+      "favouriteSkills": [
+        {
+          "id": 42,
+          "name": "Баланс жизни и работы",
+          "category": "Здоровье и лайфстайл"
+        },
+        {
+          "id": 1,
+          "name": "Управление командой",
+          "category": "Бизнес и карьера"
+        },
+        {
+          "id": 3,
+          "name": "Продажи и переговоры",
+          "category": "Бизнес и карьера"
+        }
+      ],
+      "login": "camren_spencer98",
+      "password": "2jTrOseN"
+    },
+    {
+      "id": 41,
+      "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/15.jpg",
+      "name": "Diane Christiansen",
+      "location": "Elmerview, Россия",
+      "age": "18 года",
+      "gender": "Мужской",
+      "skillCanTeach": {
+        "id": 32,
+        "name": "Когнитивные техники",
+        "category": "Образование и развитие"
+      },
+      "images": [
+        "https://picsum.photos/seed/user41_1/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 19,
+          "name": "Домашние растения",
+          "category": "Дом и уют"
+        },
+        {
+          "id": 4,
+          "name": "Личный бренд",
+          "category": "Бизнес и карьера"
+        }
+      ],
+      "likeCount": 138,
+      "dateRegistration": "2026-06-12T14:21:32.068Z",
+      "aboutMe": "Vociferor neque cervus vos demo timidus victus varius animus averto tenus qui validus.",
+      "favouriteSkills": [
+        {
+          "id": 27,
+          "name": "Креативное письмо",
+          "category": "Творчество и искусство"
+        },
+        {
+          "id": 33,
+          "name": "Скорочтение",
+          "category": "Образование и развитие"
+        }
+      ],
+      "login": "diane_christiansen10",
+      "password": "ihHR66ku"
+    },
+    {
+      "id": 42,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/73191577",
+      "name": "Kody Welch",
+      "location": "Pensacola, Россия",
+      "age": "49 лет",
+      "gender": "Мужской",
+      "skillCanTeach": {
+        "id": 25,
+        "name": "Музыка и звук",
+        "category": "Творчество и искусство"
+      },
+      "images": [
+        "https://picsum.photos/seed/user42_1/400/300",
+        "https://picsum.photos/seed/user42_2/400/300",
+        "https://picsum.photos/seed/user42_3/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 21,
+          "name": "Хранение вещей",
+          "category": "Дом и уют"
+        },
+        {
+          "id": 18,
+          "name": "Приготовление еды",
+          "category": "Дом и уют"
+        },
+        {
+          "id": 17,
+          "name": "Домашние финансы",
+          "category": "Дом и уют"
+        }
+      ],
+      "likeCount": 49,
+      "dateRegistration": "2024-10-16T18:34:49.525Z",
+      "aboutMe": "Accendo curiositas torqueo voluptas utpote.",
+      "favouriteSkills": [
+        {
+          "id": 4,
+          "name": "Личный бренд",
+          "category": "Бизнес и карьера"
+        },
+        {
+          "id": 18,
+          "name": "Приготовление еды",
+          "category": "Дом и уют"
+        }
+      ],
+      "login": "kody_welch57",
+      "password": "nlnAWoHj"
+    },
+    {
+      "id": 43,
+      "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/89.jpg",
+      "name": "Dianna Schinner",
+      "location": "Khalidfort, Россия",
+      "age": "47 год",
+      "gender": "Мужской",
+      "skillCanTeach": {
+        "id": 39,
+        "name": "Осознанность",
+        "category": "Здоровье и лайфстайл"
+      },
+      "images": [
+        "https://picsum.photos/seed/user43_1/400/300",
+        "https://picsum.photos/seed/user43_2/400/300",
+        "https://picsum.photos/seed/user43_3/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 31,
+          "name": "Навыки обучения",
+          "category": "Образование и развитие"
+        }
+      ],
+      "likeCount": 135,
+      "dateRegistration": "2025-03-25T00:11:04.350Z",
+      "aboutMe": "Adeo amiculum campana adulatio cupressus assentator tantillus depulso auctus infit.",
+      "favouriteSkills": [
+        {
+          "id": 16,
+          "name": "Уборка и организация",
+          "category": "Дом и уют"
+        }
+      ],
+      "login": "dianna.schinner",
+      "password": "XbuwbGYW"
+    },
+    {
+      "id": 44,
+      "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/50.jpg",
+      "name": "Jeramy Mosciski",
+      "location": "Hammeston, Россия",
+      "age": "32 года",
+      "gender": "Женский",
+      "skillCanTeach": {
+        "id": 3,
+        "name": "Продажи и переговоры",
+        "category": "Бизнес и карьера"
+      },
+      "images": [
+        "https://picsum.photos/seed/user44_1/400/300",
+        "https://picsum.photos/seed/user44_2/400/300",
+        "https://picsum.photos/seed/user44_3/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 8,
+          "name": "Предпринимательство",
+          "category": "Бизнес и карьера"
+        },
+        {
+          "id": 36,
+          "name": "Йога и медитация",
+          "category": "Здоровье и лайфстайл"
+        }
+      ],
+      "likeCount": 149,
+      "dateRegistration": "2025-06-04T18:13:39.006Z",
+      "aboutMe": "Depono natus alveus asperiores cohibeo communis molestiae brevis aperio virga derideo ars.",
+      "favouriteSkills": [
+        {
+          "id": 41,
+          "name": "Сон и восстановление",
+          "category": "Здоровье и лайфстайл"
+        }
+      ],
+      "login": "jeramy_mosciski",
+      "password": "_F92EFvf"
+    },
+    {
+      "id": 45,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/45310028",
+      "name": "Derek Herman",
+      "location": "O'Connertown, Россия",
+      "age": "26 лет",
+      "gender": "Мужской",
+      "skillCanTeach": {
+        "id": 11,
+        "name": "Испанский",
+        "category": "Иностранные языки"
+      },
+      "images": [
+        "https://picsum.photos/seed/user45_1/400/300",
+        "https://picsum.photos/seed/user45_2/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 9,
+          "name": "Английский",
+          "category": "Иностранные языки"
+        },
+        {
+          "id": 17,
+          "name": "Домашние финансы",
+          "category": "Дом и уют"
+        }
+      ],
+      "likeCount": 245,
+      "dateRegistration": "2026-01-03T01:01:23.798Z",
+      "aboutMe": "Acsi bis concido tamquam accusantium hic tabella tersus cum tenax.",
+      "favouriteSkills": [
+        {
+          "id": 29,
+          "name": "Декор и DIY",
+          "category": "Творчество и искусство"
+        }
+      ],
+      "login": "derek_herman",
+      "password": "gvGZAZ8N"
+    },
+    {
+      "id": 46,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/69599659",
+      "name": "Dominick VonRueden",
+      "location": "South Maxie, Россия",
+      "age": "27 лет",
+      "gender": "Женский",
+      "skillCanTeach": {
+        "id": 3,
+        "name": "Продажи и переговоры",
+        "category": "Бизнес и карьера"
+      },
+      "images": [
+        "https://picsum.photos/seed/user46_1/400/300",
+        "https://picsum.photos/seed/user46_2/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 7,
+          "name": "Проектное управление",
+          "category": "Бизнес и карьера"
+        }
+      ],
+      "likeCount": 259,
+      "dateRegistration": "2025-03-19T06:44:24.061Z",
+      "aboutMe": "Cur crastinus cito degenero capillus cum adficio cerno amor.",
+      "favouriteSkills": [
+        {
+          "id": 4,
+          "name": "Личный бренд",
+          "category": "Бизнес и карьера"
+        },
+        {
+          "id": 37,
+          "name": "Питание и ЗОЖ",
+          "category": "Здоровье и лайфстайл"
+        }
+      ],
+      "login": "dominick_vonrueden32",
+      "password": "bLF50twc"
+    },
+    {
+      "id": 47,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/95293340",
+      "name": "Edward Beatty",
+      "location": "Yoshikostad, Россия",
+      "age": "28 года",
+      "gender": "Женский",
+      "skillCanTeach": {
+        "id": 11,
+        "name": "Испанский",
+        "category": "Иностранные языки"
+      },
+      "images": [
+        "https://picsum.photos/seed/user47_1/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 10,
+          "name": "Французский",
+          "category": "Иностранные языки"
+        },
+        {
+          "id": 41,
+          "name": "Сон и восстановление",
+          "category": "Здоровье и лайфстайл"
+        }
+      ],
+      "likeCount": 175,
+      "dateRegistration": "2025-02-09T10:52:00.522Z",
+      "aboutMe": "Abduco tondeo carcer cresco creta abeo turbo.",
+      "favouriteSkills": [
+        {
+          "id": 13,
+          "name": "Китайский",
+          "category": "Иностранные языки"
+        },
+        {
+          "id": 21,
+          "name": "Хранение вещей",
+          "category": "Дом и уют"
+        }
+      ],
+      "login": "edward_beatty",
+      "password": "gyIg6B_o"
+    },
+    {
+      "id": 48,
+      "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/78.jpg",
+      "name": "Maximilian Zieme",
+      "location": "East Gayleberg, Россия",
+      "age": "34 лет",
+      "gender": "Мужской",
+      "skillCanTeach": {
+        "id": 21,
+        "name": "Хранение вещей",
+        "category": "Дом и уют"
+      },
+      "images": [
+        "https://picsum.photos/seed/user48_1/400/300",
+        "https://picsum.photos/seed/user48_2/400/300",
+        "https://picsum.photos/seed/user48_3/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 2,
+          "name": "Маркетинг и реклама",
+          "category": "Бизнес и карьера"
+        }
+      ],
+      "likeCount": 264,
+      "dateRegistration": "2025-09-03T00:26:58.189Z",
+      "aboutMe": "Eveniet defessus stabilis cunctatio villa curiositas xiphias tunc tricesimus suggero dedico arx aggero.",
+      "favouriteSkills": [
+        {
+          "id": 8,
+          "name": "Предпринимательство",
+          "category": "Бизнес и карьера"
+        }
+      ],
+      "login": "maximilian_zieme81",
+      "password": "SzUASCYu"
+    },
+    {
+      "id": 49,
+      "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/51.jpg",
+      "name": "Lenna Doyle",
+      "location": "Quitzonshire, Россия",
+      "age": "44 год",
+      "gender": "Женский",
+      "skillCanTeach": {
+        "id": 4,
+        "name": "Личный бренд",
+        "category": "Бизнес и карьера"
+      },
+      "images": [
+        "https://picsum.photos/seed/user49_1/400/300",
+        "https://picsum.photos/seed/user49_2/400/300",
+        "https://picsum.photos/seed/user49_3/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 34,
+          "name": "Навыки преподавания",
+          "category": "Образование и развитие"
+        }
+      ],
+      "likeCount": 278,
+      "dateRegistration": "2024-11-24T09:58:19.020Z",
+      "aboutMe": "Asper peior cultellus appositus audeo bestia succurro tenetur sursum tabula tergum thesis vinco vado quae.",
+      "favouriteSkills": [
+        {
+          "id": 8,
+          "name": "Предпринимательство",
+          "category": "Бизнес и карьера"
+        },
+        {
+          "id": 27,
+          "name": "Креативное письмо",
+          "category": "Творчество и искусство"
+        },
+        {
+          "id": 37,
+          "name": "Питание и ЗОЖ",
+          "category": "Здоровье и лайфстайл"
+        }
+      ],
+      "login": "lenna_doyle80",
+      "password": "Gp7NqARw"
+    },
+    {
+      "id": 50,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/10734945",
+      "name": "Randall Padberg",
+      "location": "Lynn, Россия",
+      "age": "19 года",
+      "gender": "Мужской",
+      "skillCanTeach": {
+        "id": 7,
+        "name": "Проектное управление",
+        "category": "Бизнес и карьера"
+      },
+      "images": [
+        "https://picsum.photos/seed/user50_1/400/300",
+        "https://picsum.photos/seed/user50_2/400/300"
+      ],
+      "subcategoriesWantToLearn": [
+        {
+          "id": 9,
+          "name": "Английский",
+          "category": "Иностранные языки"
+        }
+      ],
+      "likeCount": 62,
+      "dateRegistration": "2026-05-28T03:24:45.004Z",
+      "aboutMe": "Corporis volaticus tenetur angelus acer exercitationem est tibi tum blanditiis concido tondeo.",
+      "favouriteSkills": [
+        {
+          "id": 41,
+          "name": "Сон и восстановление",
+          "category": "Здоровье и лайфстайл"
+        },
+        {
+          "id": 27,
+          "name": "Креативное письмо",
+          "category": "Творчество и искусство"
+        }
+      ],
+      "login": "randall.padberg37",
+      "password": "2ENm9poB"
+    }
+  ],
+  "notifications": [
+    {
+      "id": 1,
+      "userId": 1,
+      "fromUserId": 46,
+      "type": "reject",
+      "message": "Dominick VonRueden отклонил ваш обмен",
+      "details": "Предложите другой вариант",
+      "read": true,
+      "createdAt": "2026-07-25T03:00:47.789Z"
+    },
+    {
+      "id": 2,
+      "userId": 1,
+      "fromUserId": 25,
+      "type": "reject",
+      "message": "Olivia Rosenbaum отклонил ваш обмен",
+      "details": "Предложите другой вариант",
+      "read": false,
+      "createdAt": "2026-07-21T22:47:23.833Z"
+    },
+    {
+      "id": 3,
+      "userId": 1,
+      "fromUserId": 42,
+      "type": "accept",
+      "message": "Kody Welch принял ваш обмен: \"ваш запрос\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2026-07-25T13:51:12.229Z"
+    },
+    {
+      "id": 4,
+      "userId": 1,
+      "fromUserId": 39,
+      "type": "complete",
+      "message": "Emmie Wiegand завершил обмен по Маркетинг и реклама",
+      "details": "Оцените опыт обмена",
+      "read": false,
+      "createdAt": "2026-07-25T04:02:34.060Z"
+    },
+    {
+      "id": 5,
+      "userId": 2,
+      "fromUserId": 7,
+      "type": "reject",
+      "message": "Andrea Bergnaum отклонил ваш обмен",
+      "details": "Предложите другой вариант",
+      "read": false,
+      "createdAt": "2025-08-17T08:27:01.130Z"
+    },
+    {
+      "id": 6,
+      "userId": 2,
+      "fromUserId": 37,
+      "type": "message",
+      "message": "Jeremy Farrell отправил вам сообщение: \"Отличный профиль! Хочешь пообщаться?\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-22T22:12:28.436Z"
+    },
+    {
+      "id": 7,
+      "userId": 2,
+      "fromUserId": 14,
+      "type": "message",
+      "message": "Camden Romaguera отправил вам сообщение: \"Привет! Давай обменяемся опытом?\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2026-07-22T12:16:07.485Z"
+    },
+    {
+      "id": 8,
+      "userId": 2,
+      "fromUserId": 24,
+      "type": "message",
+      "message": "Jaylen Collins отправил вам сообщение: \"Давай созвонимся?\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-25T07:44:14.422Z"
+    },
+    {
+      "id": 9,
+      "userId": 3,
+      "fromUserId": 22,
+      "type": "complete",
+      "message": "Sharon Ledner завершил обмен по Хранение вещей",
+      "details": "Оцените опыт обмена",
+      "read": true,
+      "createdAt": "2026-07-23T23:54:02.747Z"
+    },
+    {
+      "id": 10,
+      "userId": 3,
+      "fromUserId": 45,
+      "type": "offer",
+      "message": "Derek Herman предлагает вам обмен (Навыки преподавания)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-25T03:29:29.435Z"
+    },
+    {
+      "id": 11,
+      "userId": 3,
+      "fromUserId": 23,
+      "type": "offer",
+      "message": "Kailyn Donnelly предлагает вам обмен (Английский)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2026-07-25T02:13:07.677Z"
+    },
+    {
+      "id": 12,
+      "userId": 4,
+      "fromUserId": 42,
+      "type": "accept",
+      "message": "Kody Welch принял ваш обмен: \"обмен навыками\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2026-07-25T06:34:08.322Z"
+    },
+    {
+      "id": 13,
+      "userId": 4,
+      "fromUserId": 7,
+      "type": "offer",
+      "message": "Andrea Bergnaum предлагает вам обмен (Личный бренд)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-05-30T20:38:33.280Z"
+    },
+    {
+      "id": 14,
+      "userId": 4,
+      "fromUserId": 23,
+      "type": "offer",
+      "message": "Kailyn Donnelly предлагает вам обмен (Английский)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-24T16:45:49.708Z"
+    },
+    {
+      "id": 15,
+      "userId": 4,
+      "fromUserId": 45,
+      "type": "reject",
+      "message": "Derek Herman отклонил ваш обмен",
+      "details": "Предложите другой вариант",
+      "read": false,
+      "createdAt": "2026-07-25T05:39:47.892Z"
+    },
+    {
+      "id": 16,
+      "userId": 5,
+      "fromUserId": 22,
+      "type": "message",
+      "message": "Sharon Ledner отправил вам сообщение: \"Мне интересен твой навык\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2025-10-27T14:04:52.109Z"
+    },
+    {
+      "id": 17,
+      "userId": 5,
+      "fromUserId": 41,
+      "type": "complete",
+      "message": "Diane Christiansen завершил обмен по Ментальное здоровье",
+      "details": "Оцените опыт обмена",
+      "read": false,
+      "createdAt": "2026-07-24T11:54:44.669Z"
+    },
+    {
+      "id": 18,
+      "userId": 5,
+      "fromUserId": 6,
+      "type": "accept",
+      "message": "Zander Fahey принял ваш обмен: \"предложение о сотрудничестве\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2026-07-25T13:52:13.521Z"
+    },
+    {
+      "id": 19,
+      "userId": 6,
+      "fromUserId": 23,
+      "type": "message",
+      "message": "Kailyn Donnelly отправил вам сообщение: \"Давай созвонимся?\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2025-10-29T16:19:27.141Z"
+    },
+    {
+      "id": 20,
+      "userId": 6,
+      "fromUserId": 47,
+      "type": "offer",
+      "message": "Edward Beatty предлагает вам обмен (Приготовление еды)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-22T23:29:56.648Z"
+    },
+    {
+      "id": 21,
+      "userId": 6,
+      "fromUserId": 32,
+      "type": "offer",
+      "message": "Anabelle Hackett предлагает вам обмен (Ремонт)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2026-07-25T12:09:22.202Z"
+    },
+    {
+      "id": 22,
+      "userId": 6,
+      "fromUserId": 18,
+      "type": "complete",
+      "message": "Lavern Bogisich завершил обмен по Управление командой",
+      "details": "Оцените опыт обмена",
+      "read": false,
+      "createdAt": "2026-07-24T13:26:54.903Z"
+    },
+    {
+      "id": 23,
+      "userId": 6,
+      "fromUserId": 8,
+      "type": "message",
+      "message": "Mabelle Luettgen отправил вам сообщение: \"Отличный профиль! Хочешь пообщаться?\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2026-07-23T21:05:01.806Z"
+    },
+    {
+      "id": 24,
+      "userId": 7,
+      "fromUserId": 44,
+      "type": "offer",
+      "message": "Jeramy Mosciski предлагает вам обмен (Продажи и переговоры)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-25T01:20:14.634Z"
+    },
+    {
+      "id": 25,
+      "userId": 7,
+      "fromUserId": 47,
+      "type": "offer",
+      "message": "Edward Beatty предлагает вам обмен (Личный бренд)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2025-08-27T03:34:38.868Z"
+    },
+    {
+      "id": 26,
+      "userId": 7,
+      "fromUserId": 32,
+      "type": "message",
+      "message": "Anabelle Hackett отправил вам сообщение: \"Давай созвонимся?\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2026-07-03T23:44:20.258Z"
+    },
+    {
+      "id": 27,
+      "userId": 7,
+      "fromUserId": 41,
+      "type": "reject",
+      "message": "Diane Christiansen отклонил ваш обмен",
+      "details": "Предложите другой вариант",
+      "read": false,
+      "createdAt": "2026-07-22T05:46:18.688Z"
+    },
+    {
+      "id": 28,
+      "userId": 7,
+      "fromUserId": 15,
+      "type": "accept",
+      "message": "Mercedes Klein принял ваш обмен: \"обмен навыками\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-24T19:59:10.214Z"
+    },
+    {
+      "id": 29,
+      "userId": 8,
+      "fromUserId": 10,
+      "type": "complete",
+      "message": "Ryann Raynor завершил обмен по Фотография",
+      "details": "Оцените опыт обмена",
+      "read": true,
+      "createdAt": "2025-08-28T23:18:55.921Z"
+    },
+    {
+      "id": 30,
+      "userId": 8,
+      "fromUserId": 50,
+      "type": "accept",
+      "message": "Randall Padberg принял ваш обмен: \"ваш запрос\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-25T08:52:02.812Z"
+    },
+    {
+      "id": 31,
+      "userId": 8,
+      "fromUserId": 17,
+      "type": "complete",
+      "message": "Leona Weimann завершил обмен по Японский",
+      "details": "Оцените опыт обмена",
+      "read": false,
+      "createdAt": "2026-07-24T08:55:31.882Z"
+    },
+    {
+      "id": 32,
+      "userId": 9,
+      "fromUserId": 12,
+      "type": "offer",
+      "message": "Anne Tromp предлагает вам обмен (Английский)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2025-08-16T19:35:46.791Z"
+    },
+    {
+      "id": 33,
+      "userId": 9,
+      "fromUserId": 1,
+      "type": "reject",
+      "message": "Elvie Roberts отклонил ваш обмен",
+      "details": "Предложите другой вариант",
+      "read": false,
+      "createdAt": "2025-11-29T11:17:58.806Z"
+    },
+    {
+      "id": 34,
+      "userId": 9,
+      "fromUserId": 22,
+      "type": "offer",
+      "message": "Sharon Ledner предлагает вам обмен (Питание и ЗОЖ)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-18T19:01:57.863Z"
+    },
+    {
+      "id": 35,
+      "userId": 9,
+      "fromUserId": 29,
+      "type": "offer",
+      "message": "Edgar Renner предлагает вам обмен (Йога и медитация)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-02-04T15:10:58.538Z"
+    },
+    {
+      "id": 36,
+      "userId": 9,
+      "fromUserId": 36,
+      "type": "accept",
+      "message": "Ashleigh Shields принял ваш обмен: \"предложение о сотрудничестве\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-25T15:14:24.647Z"
+    },
+    {
+      "id": 37,
+      "userId": 10,
+      "fromUserId": 41,
+      "type": "message",
+      "message": "Diane Christiansen отправил вам сообщение: \"Отличный профиль! Хочешь пообщаться?\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-25T14:58:08.124Z"
+    },
+    {
+      "id": 38,
+      "userId": 10,
+      "fromUserId": 33,
+      "type": "message",
+      "message": "Jenny Jast отправил вам сообщение: \"Отличный профиль! Хочешь пообщаться?\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-24T00:09:13.512Z"
+    },
+    {
+      "id": 39,
+      "userId": 10,
+      "fromUserId": 38,
+      "type": "accept",
+      "message": "Toy Hills принял ваш обмен: \"ваш запрос\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-23T17:51:13.116Z"
+    },
+    {
+      "id": 40,
+      "userId": 10,
+      "fromUserId": 1,
+      "type": "accept",
+      "message": "Elvie Roberts принял ваш обмен: \"обмен навыками\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-25T06:00:27.582Z"
+    },
+    {
+      "id": 41,
+      "userId": 11,
+      "fromUserId": 39,
+      "type": "reject",
+      "message": "Emmie Wiegand отклонил ваш обмен",
+      "details": "Предложите другой вариант",
+      "read": true,
+      "createdAt": "2026-07-25T17:09:48.785Z"
+    },
+    {
+      "id": 42,
+      "userId": 11,
+      "fromUserId": 47,
+      "type": "accept",
+      "message": "Edward Beatty принял ваш обмен: \"ваш запрос\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-24T21:34:23.366Z"
+    },
+    {
+      "id": 43,
+      "userId": 11,
+      "fromUserId": 35,
+      "type": "accept",
+      "message": "Reba Marvin принял ваш обмен: \"обмен навыками\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2026-07-20T20:31:36.288Z"
+    },
+    {
+      "id": 44,
+      "userId": 11,
+      "fromUserId": 25,
+      "type": "message",
+      "message": "Olivia Rosenbaum отправил вам сообщение: \"Давай созвонимся?\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-24T01:50:45.331Z"
+    },
+    {
+      "id": 45,
+      "userId": 11,
+      "fromUserId": 41,
+      "type": "reject",
+      "message": "Diane Christiansen отклонил ваш обмен",
+      "details": "Предложите другой вариант",
+      "read": true,
+      "createdAt": "2026-07-25T15:47:50.851Z"
+    },
+    {
+      "id": 46,
+      "userId": 12,
+      "fromUserId": 11,
+      "type": "message",
+      "message": "Clay O'Hara отправил вам сообщение: \"Привет! Давай обменяемся опытом?\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-24T04:06:31.007Z"
+    },
+    {
+      "id": 47,
+      "userId": 12,
+      "fromUserId": 13,
+      "type": "complete",
+      "message": "Ann Buckridge завершил обмен по Физические тренировки",
+      "details": "Оцените опыт обмена",
+      "read": false,
+      "createdAt": "2026-07-20T16:00:22.462Z"
+    },
+    {
+      "id": 48,
+      "userId": 12,
+      "fromUserId": 26,
+      "type": "reject",
+      "message": "Patti Reichert отклонил ваш обмен",
+      "details": "Предложите другой вариант",
+      "read": false,
+      "createdAt": "2026-07-24T20:05:52.473Z"
+    },
+    {
+      "id": 49,
+      "userId": 12,
+      "fromUserId": 32,
+      "type": "message",
+      "message": "Anabelle Hackett отправил вам сообщение: \"Отличный профиль! Хочешь пообщаться?\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-25T09:53:40.333Z"
+    },
+    {
+      "id": 50,
+      "userId": 12,
+      "fromUserId": 42,
+      "type": "message",
+      "message": "Kody Welch отправил вам сообщение: \"Отличный профиль! Хочешь пообщаться?\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2025-12-12T09:23:04.425Z"
+    },
+    {
+      "id": 51,
+      "userId": 13,
+      "fromUserId": 37,
+      "type": "message",
+      "message": "Jeremy Farrell отправил вам сообщение: \"Отличный профиль! Хочешь пообщаться?\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-25T10:34:52.014Z"
+    },
+    {
+      "id": 52,
+      "userId": 13,
+      "fromUserId": 2,
+      "type": "message",
+      "message": "Joshua Muller отправил вам сообщение: \"Мне интересен твой навык\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-25T16:56:28.089Z"
+    },
+    {
+      "id": 53,
+      "userId": 13,
+      "fromUserId": 14,
+      "type": "accept",
+      "message": "Camden Romaguera принял ваш обмен: \"предложение о сотрудничестве\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2026-07-19T07:20:41.884Z"
+    },
+    {
+      "id": 54,
+      "userId": 14,
+      "fromUserId": 16,
+      "type": "offer",
+      "message": "Alexandria Upton предлагает вам обмен (Когнитивные техники)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-24T23:23:20.869Z"
+    },
+    {
+      "id": 55,
+      "userId": 14,
+      "fromUserId": 46,
+      "type": "accept",
+      "message": "Dominick VonRueden принял ваш обмен: \"предложение о сотрудничестве\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-24T11:59:15.512Z"
+    },
+    {
+      "id": 56,
+      "userId": 14,
+      "fromUserId": 7,
+      "type": "accept",
+      "message": "Andrea Bergnaum принял ваш обмен: \"ваш запрос\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2026-07-24T23:06:04.915Z"
+    },
+    {
+      "id": 57,
+      "userId": 14,
+      "fromUserId": 45,
+      "type": "complete",
+      "message": "Derek Herman завершил обмен по Скорочтение",
+      "details": "Оцените опыт обмена",
+      "read": false,
+      "createdAt": "2026-03-05T16:40:44.302Z"
+    },
+    {
+      "id": 58,
+      "userId": 15,
+      "fromUserId": 46,
+      "type": "reject",
+      "message": "Dominick VonRueden отклонил ваш обмен",
+      "details": "Предложите другой вариант",
+      "read": true,
+      "createdAt": "2026-01-16T05:52:42.800Z"
+    },
+    {
+      "id": 59,
+      "userId": 15,
+      "fromUserId": 40,
+      "type": "offer",
+      "message": "Camren Spencer предлагает вам обмен (Домашние финансы)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-24T19:55:40.705Z"
+    },
+    {
+      "id": 60,
+      "userId": 15,
+      "fromUserId": 5,
+      "type": "reject",
+      "message": "Jairo Jakubowski отклонил ваш обмен",
+      "details": "Предложите другой вариант",
+      "read": false,
+      "createdAt": "2026-07-21T08:17:16.756Z"
+    },
+    {
+      "id": 61,
+      "userId": 15,
+      "fromUserId": 44,
+      "type": "accept",
+      "message": "Jeramy Mosciski принял ваш обмен: \"ваш запрос\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-25T10:32:24.805Z"
+    },
+    {
+      "id": 62,
+      "userId": 15,
+      "fromUserId": 6,
+      "type": "offer",
+      "message": "Zander Fahey предлагает вам обмен (Навыки обучения)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-25T11:31:02.484Z"
+    },
+    {
+      "id": 63,
+      "userId": 16,
+      "fromUserId": 18,
+      "type": "message",
+      "message": "Lavern Bogisich отправил вам сообщение: \"Мне интересен твой навык\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-04-08T04:30:32.280Z"
+    },
+    {
+      "id": 64,
+      "userId": 16,
+      "fromUserId": 47,
+      "type": "message",
+      "message": "Edward Beatty отправил вам сообщение: \"Отличный профиль! Хочешь пообщаться?\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-06-24T19:26:11.954Z"
+    },
+    {
+      "id": 65,
+      "userId": 16,
+      "fromUserId": 36,
+      "type": "accept",
+      "message": "Ashleigh Shields принял ваш обмен: \"обмен навыками\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-24T11:54:29.831Z"
+    },
+    {
+      "id": 66,
+      "userId": 16,
+      "fromUserId": 30,
+      "type": "accept",
+      "message": "Rick O'Kon принял ваш обмен: \"ваш запрос\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2025-12-21T14:20:38.427Z"
+    },
+    {
+      "id": 67,
+      "userId": 17,
+      "fromUserId": 9,
+      "type": "reject",
+      "message": "Connie Gerlach отклонил ваш обмен",
+      "details": "Предложите другой вариант",
+      "read": true,
+      "createdAt": "2026-07-20T00:26:39.458Z"
+    },
+    {
+      "id": 68,
+      "userId": 17,
+      "fromUserId": 45,
+      "type": "offer",
+      "message": "Derek Herman предлагает вам обмен (Маркетинг и реклама)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2025-11-14T13:58:23.965Z"
+    },
+    {
+      "id": 69,
+      "userId": 17,
+      "fromUserId": 8,
+      "type": "message",
+      "message": "Mabelle Luettgen отправил вам сообщение: \"Отличный профиль! Хочешь пообщаться?\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-24T05:21:35.310Z"
+    },
+    {
+      "id": 70,
+      "userId": 17,
+      "fromUserId": 35,
+      "type": "message",
+      "message": "Reba Marvin отправил вам сообщение: \"Мне интересен твой навык\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-25T07:24:36.335Z"
+    },
+    {
+      "id": 71,
+      "userId": 18,
+      "fromUserId": 31,
+      "type": "offer",
+      "message": "Rita McGlynn предлагает вам обмен (Ремонт)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2025-08-16T05:30:34.635Z"
+    },
+    {
+      "id": 72,
+      "userId": 18,
+      "fromUserId": 19,
+      "type": "message",
+      "message": "Nina Zemlak отправил вам сообщение: \"Привет! Давай обменяемся опытом?\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-25T01:36:13.223Z"
+    },
+    {
+      "id": 73,
+      "userId": 18,
+      "fromUserId": 29,
+      "type": "complete",
+      "message": "Edgar Renner завершил обмен по Скорочтение",
+      "details": "Оцените опыт обмена",
+      "read": false,
+      "createdAt": "2025-10-23T20:27:12.650Z"
+    },
+    {
+      "id": 74,
+      "userId": 18,
+      "fromUserId": 8,
+      "type": "accept",
+      "message": "Mabelle Luettgen принял ваш обмен: \"предложение о сотрудничестве\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-20T04:25:56.825Z"
+    },
+    {
+      "id": 75,
+      "userId": 19,
+      "fromUserId": 43,
+      "type": "complete",
+      "message": "Dianna Schinner завершил обмен по Предпринимательство",
+      "details": "Оцените опыт обмена",
+      "read": false,
+      "createdAt": "2026-07-24T12:13:23.637Z"
+    },
+    {
+      "id": 76,
+      "userId": 19,
+      "fromUserId": 13,
+      "type": "message",
+      "message": "Ann Buckridge отправил вам сообщение: \"Отличный профиль! Хочешь пообщаться?\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-25T08:31:28.564Z"
+    },
+    {
+      "id": 77,
+      "userId": 19,
+      "fromUserId": 12,
+      "type": "offer",
+      "message": "Anne Tromp предлагает вам обмен (Личностное развитие)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2026-07-25T07:00:39.260Z"
+    },
+    {
+      "id": 78,
+      "userId": 19,
+      "fromUserId": 24,
+      "type": "offer",
+      "message": "Jaylen Collins предлагает вам обмен (Йога и медитация)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-25T09:19:51.497Z"
+    },
+    {
+      "id": 79,
+      "userId": 19,
+      "fromUserId": 31,
+      "type": "message",
+      "message": "Rita McGlynn отправил вам сообщение: \"Привет! Давай обменяемся опытом?\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2026-07-25T10:47:09.526Z"
+    },
+    {
+      "id": 80,
+      "userId": 20,
+      "fromUserId": 7,
+      "type": "accept",
+      "message": "Andrea Bergnaum принял ваш обмен: \"предложение о сотрудничестве\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-23T08:30:31.897Z"
+    },
+    {
+      "id": 81,
+      "userId": 20,
+      "fromUserId": 11,
+      "type": "offer",
+      "message": "Clay O'Hara предлагает вам обмен (Декор и DIY)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-24T20:09:40.926Z"
+    },
+    {
+      "id": 82,
+      "userId": 20,
+      "fromUserId": 12,
+      "type": "accept",
+      "message": "Anne Tromp принял ваш обмен: \"ваш запрос\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-25T05:44:18.724Z"
+    },
+    {
+      "id": 83,
+      "userId": 20,
+      "fromUserId": 23,
+      "type": "reject",
+      "message": "Kailyn Donnelly отклонил ваш обмен",
+      "details": "Предложите другой вариант",
+      "read": false,
+      "createdAt": "2026-07-25T17:27:52.581Z"
+    },
+    {
+      "id": 84,
+      "userId": 21,
+      "fromUserId": 9,
+      "type": "offer",
+      "message": "Connie Gerlach предлагает вам обмен (Музыка и звук)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2025-07-27T21:23:18.278Z"
+    },
+    {
+      "id": 85,
+      "userId": 21,
+      "fromUserId": 44,
+      "type": "offer",
+      "message": "Jeramy Mosciski предлагает вам обмен (Предпринимательство)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-24T15:41:08.504Z"
+    },
+    {
+      "id": 86,
+      "userId": 21,
+      "fromUserId": 30,
+      "type": "complete",
+      "message": "Rick O'Kon завершил обмен по Английский",
+      "details": "Оцените опыт обмена",
+      "read": true,
+      "createdAt": "2026-07-23T08:44:31.671Z"
+    },
+    {
+      "id": 87,
+      "userId": 21,
+      "fromUserId": 18,
+      "type": "message",
+      "message": "Lavern Bogisich отправил вам сообщение: \"Мне интересен твой навык\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-24T07:28:22.794Z"
+    },
+    {
+      "id": 88,
+      "userId": 21,
+      "fromUserId": 25,
+      "type": "reject",
+      "message": "Olivia Rosenbaum отклонил ваш обмен",
+      "details": "Предложите другой вариант",
+      "read": false,
+      "createdAt": "2026-07-25T12:42:03.443Z"
+    },
+    {
+      "id": 89,
+      "userId": 22,
+      "fromUserId": 14,
+      "type": "message",
+      "message": "Camden Romaguera отправил вам сообщение: \"Давай созвонимся?\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2025-12-20T15:05:21.785Z"
+    },
+    {
+      "id": 90,
+      "userId": 22,
+      "fromUserId": 50,
+      "type": "offer",
+      "message": "Randall Padberg предлагает вам обмен (Домашние растения)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-24T18:35:33.653Z"
+    },
+    {
+      "id": 91,
+      "userId": 22,
+      "fromUserId": 48,
+      "type": "offer",
+      "message": "Maximilian Zieme предлагает вам обмен (Личный бренд)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2025-09-21T15:05:08.561Z"
+    },
+    {
+      "id": 92,
+      "userId": 22,
+      "fromUserId": 11,
+      "type": "accept",
+      "message": "Clay O'Hara принял ваш обмен: \"предложение о сотрудничестве\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-20T01:20:50.496Z"
+    },
+    {
+      "id": 93,
+      "userId": 22,
+      "fromUserId": 3,
+      "type": "message",
+      "message": "Derick Quitzon отправил вам сообщение: \"Давай созвонимся?\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-25T11:46:14.790Z"
+    },
+    {
+      "id": 94,
+      "userId": 23,
+      "fromUserId": 38,
+      "type": "reject",
+      "message": "Toy Hills отклонил ваш обмен",
+      "details": "Предложите другой вариант",
+      "read": false,
+      "createdAt": "2026-07-25T05:14:36.520Z"
+    },
+    {
+      "id": 95,
+      "userId": 23,
+      "fromUserId": 13,
+      "type": "message",
+      "message": "Ann Buckridge отправил вам сообщение: \"Привет! Давай обменяемся опытом?\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-24T15:22:39.102Z"
+    },
+    {
+      "id": 96,
+      "userId": 23,
+      "fromUserId": 33,
+      "type": "message",
+      "message": "Jenny Jast отправил вам сообщение: \"Мне интересен твой навык\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-21T00:39:59.179Z"
+    },
+    {
+      "id": 97,
+      "userId": 23,
+      "fromUserId": 15,
+      "type": "accept",
+      "message": "Mercedes Klein принял ваш обмен: \"ваш запрос\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-24T20:30:43.713Z"
+    },
+    {
+      "id": 98,
+      "userId": 24,
+      "fromUserId": 35,
+      "type": "message",
+      "message": "Reba Marvin отправил вам сообщение: \"Мне интересен твой навык\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2026-07-20T02:41:36.254Z"
+    },
+    {
+      "id": 99,
+      "userId": 24,
+      "fromUserId": 18,
+      "type": "accept",
+      "message": "Lavern Bogisich принял ваш обмен: \"предложение о сотрудничестве\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2025-09-08T12:58:12.962Z"
+    },
+    {
+      "id": 100,
+      "userId": 24,
+      "fromUserId": 23,
+      "type": "message",
+      "message": "Kailyn Donnelly отправил вам сообщение: \"Отличный профиль! Хочешь пообщаться?\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-22T18:40:18.259Z"
+    },
+    {
+      "id": 101,
+      "userId": 24,
+      "fromUserId": 21,
+      "type": "message",
+      "message": "Maurice Schuster отправил вам сообщение: \"Давай созвонимся?\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-21T22:57:33.126Z"
+    },
+    {
+      "id": 102,
+      "userId": 24,
+      "fromUserId": 49,
+      "type": "accept",
+      "message": "Lenna Doyle принял ваш обмен: \"ваш запрос\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-24T20:45:55.980Z"
+    },
+    {
+      "id": 103,
+      "userId": 25,
+      "fromUserId": 39,
+      "type": "message",
+      "message": "Emmie Wiegand отправил вам сообщение: \"Мне интересен твой навык\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-25T11:14:33.807Z"
+    },
+    {
+      "id": 104,
+      "userId": 25,
+      "fromUserId": 6,
+      "type": "accept",
+      "message": "Zander Fahey принял ваш обмен: \"обмен навыками\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-24T22:33:47.426Z"
+    },
+    {
+      "id": 105,
+      "userId": 25,
+      "fromUserId": 7,
+      "type": "offer",
+      "message": "Andrea Bergnaum предлагает вам обмен (Коучинг)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2026-02-24T21:04:07.934Z"
+    },
+    {
+      "id": 106,
+      "userId": 25,
+      "fromUserId": 14,
+      "type": "offer",
+      "message": "Camden Romaguera предлагает вам обмен (Китайский)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-25T00:32:27.988Z"
+    },
+    {
+      "id": 107,
+      "userId": 26,
+      "fromUserId": 2,
+      "type": "accept",
+      "message": "Joshua Muller принял ваш обмен: \"предложение о сотрудничестве\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2026-07-24T15:04:06.690Z"
+    },
+    {
+      "id": 108,
+      "userId": 26,
+      "fromUserId": 27,
+      "type": "complete",
+      "message": "Freda Walter завершил обмен по Маркетинг и реклама",
+      "details": "Оцените опыт обмена",
+      "read": false,
+      "createdAt": "2026-07-24T16:13:00.351Z"
+    },
+    {
+      "id": 109,
+      "userId": 26,
+      "fromUserId": 7,
+      "type": "offer",
+      "message": "Andrea Bergnaum предлагает вам обмен (Питание и ЗОЖ)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2026-07-24T19:39:12.276Z"
+    },
+    {
+      "id": 110,
+      "userId": 26,
+      "fromUserId": 15,
+      "type": "complete",
+      "message": "Mercedes Klein завершил обмен по Приготовление еды",
+      "details": "Оцените опыт обмена",
+      "read": false,
+      "createdAt": "2026-04-11T06:53:02.161Z"
+    },
+    {
+      "id": 111,
+      "userId": 27,
+      "fromUserId": 33,
+      "type": "offer",
+      "message": "Jenny Jast предлагает вам обмен (Арт-терапия)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2026-07-25T03:15:43.621Z"
+    },
+    {
+      "id": 112,
+      "userId": 27,
+      "fromUserId": 29,
+      "type": "accept",
+      "message": "Edgar Renner принял ваш обмен: \"обмен навыками\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-23T23:43:02.008Z"
+    },
+    {
+      "id": 113,
+      "userId": 27,
+      "fromUserId": 46,
+      "type": "complete",
+      "message": "Dominick VonRueden завершил обмен по Когнитивные техники",
+      "details": "Оцените опыт обмена",
+      "read": true,
+      "createdAt": "2026-07-25T07:03:15.358Z"
+    },
+    {
+      "id": 114,
+      "userId": 27,
+      "fromUserId": 14,
+      "type": "message",
+      "message": "Camden Romaguera отправил вам сообщение: \"Привет! Давай обменяемся опытом?\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2025-12-26T22:04:41.901Z"
+    },
+    {
+      "id": 115,
+      "userId": 28,
+      "fromUserId": 47,
+      "type": "complete",
+      "message": "Edward Beatty завершил обмен по Французский",
+      "details": "Оцените опыт обмена",
+      "read": false,
+      "createdAt": "2026-07-24T09:56:11.280Z"
+    },
+    {
+      "id": 116,
+      "userId": 28,
+      "fromUserId": 29,
+      "type": "complete",
+      "message": "Edgar Renner завершил обмен по Личный бренд",
+      "details": "Оцените опыт обмена",
+      "read": false,
+      "createdAt": "2026-07-24T04:35:12.939Z"
+    },
+    {
+      "id": 117,
+      "userId": 28,
+      "fromUserId": 22,
+      "type": "accept",
+      "message": "Sharon Ledner принял ваш обмен: \"ваш запрос\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2026-05-29T21:35:09.042Z"
+    },
+    {
+      "id": 118,
+      "userId": 28,
+      "fromUserId": 6,
+      "type": "reject",
+      "message": "Zander Fahey отклонил ваш обмен",
+      "details": "Предложите другой вариант",
+      "read": false,
+      "createdAt": "2026-07-23T18:39:37.159Z"
+    },
+    {
+      "id": 119,
+      "userId": 29,
+      "fromUserId": 12,
+      "type": "reject",
+      "message": "Anne Tromp отклонил ваш обмен",
+      "details": "Предложите другой вариант",
+      "read": false,
+      "createdAt": "2026-07-24T20:32:02.891Z"
+    },
+    {
+      "id": 120,
+      "userId": 29,
+      "fromUserId": 19,
+      "type": "offer",
+      "message": "Nina Zemlak предлагает вам обмен (Проектное управление)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-03-30T00:19:05.785Z"
+    },
+    {
+      "id": 121,
+      "userId": 29,
+      "fromUserId": 11,
+      "type": "accept",
+      "message": "Clay O'Hara принял ваш обмен: \"ваш запрос\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2025-11-12T20:20:55.653Z"
+    },
+    {
+      "id": 122,
+      "userId": 30,
+      "fromUserId": 34,
+      "type": "accept",
+      "message": "Horace Stracke принял ваш обмен: \"обмен навыками\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-25T16:44:22.924Z"
+    },
+    {
+      "id": 123,
+      "userId": 30,
+      "fromUserId": 19,
+      "type": "accept",
+      "message": "Nina Zemlak принял ваш обмен: \"обмен навыками\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-22T09:02:38.782Z"
+    },
+    {
+      "id": 124,
+      "userId": 30,
+      "fromUserId": 33,
+      "type": "complete",
+      "message": "Jenny Jast завершил обмен по Тайм-менеджмент",
+      "details": "Оцените опыт обмена",
+      "read": false,
+      "createdAt": "2026-07-25T10:27:15.862Z"
+    },
+    {
+      "id": 125,
+      "userId": 30,
+      "fromUserId": 29,
+      "type": "offer",
+      "message": "Edgar Renner предлагает вам обмен (Коучинг)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-25T00:37:29.429Z"
+    },
+    {
+      "id": 126,
+      "userId": 30,
+      "fromUserId": 35,
+      "type": "reject",
+      "message": "Reba Marvin отклонил ваш обмен",
+      "details": "Предложите другой вариант",
+      "read": false,
+      "createdAt": "2026-07-24T09:37:35.398Z"
+    },
+    {
+      "id": 127,
+      "userId": 31,
+      "fromUserId": 9,
+      "type": "offer",
+      "message": "Connie Gerlach предлагает вам обмен (Личностное развитие)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2025-12-16T10:57:58.049Z"
+    },
+    {
+      "id": 128,
+      "userId": 31,
+      "fromUserId": 50,
+      "type": "accept",
+      "message": "Randall Padberg принял ваш обмен: \"обмен навыками\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-22T10:27:24.751Z"
+    },
+    {
+      "id": 129,
+      "userId": 31,
+      "fromUserId": 18,
+      "type": "message",
+      "message": "Lavern Bogisich отправил вам сообщение: \"Мне интересен твой навык\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2026-07-23T08:47:14.549Z"
+    },
+    {
+      "id": 130,
+      "userId": 31,
+      "fromUserId": 30,
+      "type": "message",
+      "message": "Rick O'Kon отправил вам сообщение: \"Давай созвонимся?\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2025-10-09T20:21:14.771Z"
+    },
+    {
+      "id": 131,
+      "userId": 32,
+      "fromUserId": 41,
+      "type": "reject",
+      "message": "Diane Christiansen отклонил ваш обмен",
+      "details": "Предложите другой вариант",
+      "read": false,
+      "createdAt": "2026-07-23T10:41:46.447Z"
+    },
+    {
+      "id": 132,
+      "userId": 32,
+      "fromUserId": 29,
+      "type": "offer",
+      "message": "Edgar Renner предлагает вам обмен (Японский)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-05-23T20:43:55.289Z"
+    },
+    {
+      "id": 133,
+      "userId": 32,
+      "fromUserId": 3,
+      "type": "reject",
+      "message": "Derick Quitzon отклонил ваш обмен",
+      "details": "Предложите другой вариант",
+      "read": true,
+      "createdAt": "2026-07-24T16:41:44.787Z"
+    },
+    {
+      "id": 134,
+      "userId": 32,
+      "fromUserId": 30,
+      "type": "message",
+      "message": "Rick O'Kon отправил вам сообщение: \"Привет! Давай обменяемся опытом?\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2025-11-22T14:30:44.122Z"
+    },
+    {
+      "id": 135,
+      "userId": 33,
+      "fromUserId": 3,
+      "type": "offer",
+      "message": "Derick Quitzon предлагает вам обмен (Питание и ЗОЖ)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2026-07-25T10:39:15.302Z"
+    },
+    {
+      "id": 136,
+      "userId": 33,
+      "fromUserId": 48,
+      "type": "reject",
+      "message": "Maximilian Zieme отклонил ваш обмен",
+      "details": "Предложите другой вариант",
+      "read": false,
+      "createdAt": "2026-07-24T21:41:57.591Z"
+    },
+    {
+      "id": 137,
+      "userId": 33,
+      "fromUserId": 50,
+      "type": "offer",
+      "message": "Randall Padberg предлагает вам обмен (Французский)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-25T01:15:12.725Z"
+    },
+    {
+      "id": 138,
+      "userId": 33,
+      "fromUserId": 21,
+      "type": "offer",
+      "message": "Maurice Schuster предлагает вам обмен (Уборка и организация)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-24T23:35:58.503Z"
+    },
+    {
+      "id": 139,
+      "userId": 34,
+      "fromUserId": 13,
+      "type": "reject",
+      "message": "Ann Buckridge отклонил ваш обмен",
+      "details": "Предложите другой вариант",
+      "read": true,
+      "createdAt": "2025-12-28T12:01:59.949Z"
+    },
+    {
+      "id": 140,
+      "userId": 34,
+      "fromUserId": 18,
+      "type": "reject",
+      "message": "Lavern Bogisich отклонил ваш обмен",
+      "details": "Предложите другой вариант",
+      "read": false,
+      "createdAt": "2026-07-25T15:04:40.971Z"
+    },
+    {
+      "id": 141,
+      "userId": 34,
+      "fromUserId": 9,
+      "type": "accept",
+      "message": "Connie Gerlach принял ваш обмен: \"ваш запрос\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2026-07-24T19:28:25.033Z"
+    },
+    {
+      "id": 142,
+      "userId": 35,
+      "fromUserId": 3,
+      "type": "message",
+      "message": "Derick Quitzon отправил вам сообщение: \"Отличный профиль! Хочешь пообщаться?\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-23T20:08:37.328Z"
+    },
+    {
+      "id": 143,
+      "userId": 35,
+      "fromUserId": 19,
+      "type": "message",
+      "message": "Nina Zemlak отправил вам сообщение: \"Привет! Давай обменяемся опытом?\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-21T00:37:12.445Z"
+    },
+    {
+      "id": 144,
+      "userId": 35,
+      "fromUserId": 28,
+      "type": "complete",
+      "message": "Nora Romaguera завершил обмен по Управление командой",
+      "details": "Оцените опыт обмена",
+      "read": false,
+      "createdAt": "2026-07-25T12:07:16.902Z"
+    },
+    {
+      "id": 145,
+      "userId": 36,
+      "fromUserId": 49,
+      "type": "message",
+      "message": "Lenna Doyle отправил вам сообщение: \"Мне интересен твой навык\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-25T12:06:22.465Z"
+    },
+    {
+      "id": 146,
+      "userId": 36,
+      "fromUserId": 13,
+      "type": "reject",
+      "message": "Ann Buckridge отклонил ваш обмен",
+      "details": "Предложите другой вариант",
+      "read": false,
+      "createdAt": "2026-05-29T06:27:33.359Z"
+    },
+    {
+      "id": 147,
+      "userId": 36,
+      "fromUserId": 22,
+      "type": "reject",
+      "message": "Sharon Ledner отклонил ваш обмен",
+      "details": "Предложите другой вариант",
+      "read": false,
+      "createdAt": "2026-07-24T18:59:08.896Z"
+    },
+    {
+      "id": 148,
+      "userId": 36,
+      "fromUserId": 10,
+      "type": "accept",
+      "message": "Ryann Raynor принял ваш обмен: \"ваш запрос\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-20T15:07:52.010Z"
+    },
+    {
+      "id": 149,
+      "userId": 37,
+      "fromUserId": 19,
+      "type": "complete",
+      "message": "Nina Zemlak завершил обмен по Домашние растения",
+      "details": "Оцените опыт обмена",
+      "read": true,
+      "createdAt": "2026-07-25T14:14:43.461Z"
+    },
+    {
+      "id": 150,
+      "userId": 37,
+      "fromUserId": 47,
+      "type": "reject",
+      "message": "Edward Beatty отклонил ваш обмен",
+      "details": "Предложите другой вариант",
+      "read": false,
+      "createdAt": "2026-07-24T22:43:10.814Z"
+    },
+    {
+      "id": 151,
+      "userId": 37,
+      "fromUserId": 23,
+      "type": "offer",
+      "message": "Kailyn Donnelly предлагает вам обмен (Приготовление еды)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2026-07-22T12:27:01.257Z"
+    },
+    {
+      "id": 152,
+      "userId": 38,
+      "fromUserId": 31,
+      "type": "offer",
+      "message": "Rita McGlynn предлагает вам обмен (Проектное управление)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2026-07-25T05:55:14.917Z"
+    },
+    {
+      "id": 153,
+      "userId": 38,
+      "fromUserId": 20,
+      "type": "offer",
+      "message": "Homer Jenkins предлагает вам обмен (Хранение вещей)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2025-12-26T06:49:21.463Z"
+    },
+    {
+      "id": 154,
+      "userId": 38,
+      "fromUserId": 23,
+      "type": "offer",
+      "message": "Kailyn Donnelly предлагает вам обмен (Тайм-менеджмент)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2025-09-06T21:22:21.577Z"
+    },
+    {
+      "id": 155,
+      "userId": 38,
+      "fromUserId": 27,
+      "type": "accept",
+      "message": "Freda Walter принял ваш обмен: \"предложение о сотрудничестве\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-20T21:18:27.163Z"
+    },
+    {
+      "id": 156,
+      "userId": 39,
+      "fromUserId": 4,
+      "type": "offer",
+      "message": "Tillman Sporer предлагает вам обмен (Ремонт)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2026-07-25T01:48:39.781Z"
+    },
+    {
+      "id": 157,
+      "userId": 39,
+      "fromUserId": 33,
+      "type": "reject",
+      "message": "Jenny Jast отклонил ваш обмен",
+      "details": "Предложите другой вариант",
+      "read": false,
+      "createdAt": "2026-07-22T20:10:14.150Z"
+    },
+    {
+      "id": 158,
+      "userId": 39,
+      "fromUserId": 31,
+      "type": "message",
+      "message": "Rita McGlynn отправил вам сообщение: \"Мне интересен твой навык\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2025-11-20T16:24:41.034Z"
+    },
+    {
+      "id": 159,
+      "userId": 39,
+      "fromUserId": 44,
+      "type": "accept",
+      "message": "Jeramy Mosciski принял ваш обмен: \"обмен навыками\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-25T01:42:52.965Z"
+    },
+    {
+      "id": 160,
+      "userId": 39,
+      "fromUserId": 26,
+      "type": "complete",
+      "message": "Patti Reichert завершил обмен по Подготовка к экзаменам (IELTS, TOEFL)",
+      "details": "Оцените опыт обмена",
+      "read": false,
+      "createdAt": "2026-07-25T10:41:58.081Z"
+    },
+    {
+      "id": 161,
+      "userId": 40,
+      "fromUserId": 13,
+      "type": "message",
+      "message": "Ann Buckridge отправил вам сообщение: \"Отличный профиль! Хочешь пообщаться?\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2026-07-25T13:44:51.909Z"
+    },
+    {
+      "id": 162,
+      "userId": 40,
+      "fromUserId": 34,
+      "type": "offer",
+      "message": "Horace Stracke предлагает вам обмен (Актёрское мастерство)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-19T10:45:53.878Z"
+    },
+    {
+      "id": 163,
+      "userId": 40,
+      "fromUserId": 9,
+      "type": "complete",
+      "message": "Connie Gerlach завершил обмен по Испанский",
+      "details": "Оцените опыт обмена",
+      "read": true,
+      "createdAt": "2026-07-25T04:24:13.974Z"
+    },
+    {
+      "id": 164,
+      "userId": 41,
+      "fromUserId": 35,
+      "type": "message",
+      "message": "Reba Marvin отправил вам сообщение: \"Привет! Давай обменяемся опытом?\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-06-16T15:16:11.471Z"
+    },
+    {
+      "id": 165,
+      "userId": 41,
+      "fromUserId": 49,
+      "type": "accept",
+      "message": "Lenna Doyle принял ваш обмен: \"ваш запрос\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-21T13:17:16.445Z"
+    },
+    {
+      "id": 166,
+      "userId": 41,
+      "fromUserId": 10,
+      "type": "complete",
+      "message": "Ryann Raynor завершил обмен по Хранение вещей",
+      "details": "Оцените опыт обмена",
+      "read": true,
+      "createdAt": "2026-03-13T23:09:50.135Z"
+    },
+    {
+      "id": 167,
+      "userId": 41,
+      "fromUserId": 20,
+      "type": "reject",
+      "message": "Homer Jenkins отклонил ваш обмен",
+      "details": "Предложите другой вариант",
+      "read": false,
+      "createdAt": "2026-07-25T09:37:57.776Z"
+    },
+    {
+      "id": 168,
+      "userId": 41,
+      "fromUserId": 34,
+      "type": "offer",
+      "message": "Horace Stracke предлагает вам обмен (Баланс жизни и работы)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2026-07-20T11:18:52.421Z"
+    },
+    {
+      "id": 169,
+      "userId": 42,
+      "fromUserId": 41,
+      "type": "complete",
+      "message": "Diane Christiansen завершил обмен по Домашние финансы",
+      "details": "Оцените опыт обмена",
+      "read": true,
+      "createdAt": "2026-07-22T10:55:38.029Z"
+    },
+    {
+      "id": 170,
+      "userId": 42,
+      "fromUserId": 26,
+      "type": "reject",
+      "message": "Patti Reichert отклонил ваш обмен",
+      "details": "Предложите другой вариант",
+      "read": false,
+      "createdAt": "2026-07-23T22:39:03.455Z"
+    },
+    {
+      "id": 171,
+      "userId": 42,
+      "fromUserId": 35,
+      "type": "message",
+      "message": "Reba Marvin отправил вам сообщение: \"Привет! Давай обменяемся опытом?\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2026-01-17T02:29:49.590Z"
+    },
+    {
+      "id": 172,
+      "userId": 43,
+      "fromUserId": 33,
+      "type": "accept",
+      "message": "Jenny Jast принял ваш обмен: \"обмен навыками\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2026-07-25T11:14:33.498Z"
+    },
+    {
+      "id": 173,
+      "userId": 43,
+      "fromUserId": 25,
+      "type": "message",
+      "message": "Olivia Rosenbaum отправил вам сообщение: \"Давай созвонимся?\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-06-11T23:31:03.041Z"
+    },
+    {
+      "id": 174,
+      "userId": 43,
+      "fromUserId": 8,
+      "type": "offer",
+      "message": "Mabelle Luettgen предлагает вам обмен (Скорочтение)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-24T22:08:17.200Z"
+    },
+    {
+      "id": 175,
+      "userId": 44,
+      "fromUserId": 32,
+      "type": "offer",
+      "message": "Anabelle Hackett предлагает вам обмен (Проектное управление)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2026-07-25T05:17:32.823Z"
+    },
+    {
+      "id": 176,
+      "userId": 44,
+      "fromUserId": 25,
+      "type": "accept",
+      "message": "Olivia Rosenbaum принял ваш обмен: \"предложение о сотрудничестве\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-24T08:37:53.327Z"
+    },
+    {
+      "id": 177,
+      "userId": 44,
+      "fromUserId": 22,
+      "type": "complete",
+      "message": "Sharon Ledner завершил обмен по Навыки обучения",
+      "details": "Оцените опыт обмена",
+      "read": false,
+      "createdAt": "2026-07-25T16:58:51.957Z"
+    },
+    {
+      "id": 178,
+      "userId": 45,
+      "fromUserId": 5,
+      "type": "offer",
+      "message": "Jairo Jakubowski предлагает вам обмен (Хранение вещей)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2026-07-25T03:20:37.059Z"
+    },
+    {
+      "id": 179,
+      "userId": 45,
+      "fromUserId": 41,
+      "type": "message",
+      "message": "Diane Christiansen отправил вам сообщение: \"Отличный профиль! Хочешь пообщаться?\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-25T06:21:30.912Z"
+    },
+    {
+      "id": 180,
+      "userId": 45,
+      "fromUserId": 21,
+      "type": "accept",
+      "message": "Maurice Schuster принял ваш обмен: \"предложение о сотрудничестве\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2026-06-21T10:33:08.305Z"
+    },
+    {
+      "id": 181,
+      "userId": 46,
+      "fromUserId": 3,
+      "type": "accept",
+      "message": "Derick Quitzon принял ваш обмен: \"ваш запрос\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2026-07-23T19:07:01.779Z"
+    },
+    {
+      "id": 182,
+      "userId": 46,
+      "fromUserId": 23,
+      "type": "offer",
+      "message": "Kailyn Donnelly предлагает вам обмен (Продажи и переговоры)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-25T02:08:09.092Z"
+    },
+    {
+      "id": 183,
+      "userId": 46,
+      "fromUserId": 42,
+      "type": "offer",
+      "message": "Kody Welch предлагает вам обмен (Приготовление еды)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2026-07-24T22:09:38.746Z"
+    },
+    {
+      "id": 184,
+      "userId": 46,
+      "fromUserId": 45,
+      "type": "offer",
+      "message": "Derek Herman предлагает вам обмен (Хранение вещей)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-23T22:10:36.630Z"
+    },
+    {
+      "id": 185,
+      "userId": 47,
+      "fromUserId": 36,
+      "type": "message",
+      "message": "Ashleigh Shields отправил вам сообщение: \"Мне интересен твой навык\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2026-03-13T12:08:06.581Z"
+    },
+    {
+      "id": 186,
+      "userId": 47,
+      "fromUserId": 46,
+      "type": "complete",
+      "message": "Dominick VonRueden завершил обмен по Предпринимательство",
+      "details": "Оцените опыт обмена",
+      "read": false,
+      "createdAt": "2025-08-27T16:10:38.743Z"
+    },
+    {
+      "id": 187,
+      "userId": 47,
+      "fromUserId": 31,
+      "type": "complete",
+      "message": "Rita McGlynn завершил обмен по Навыки обучения",
+      "details": "Оцените опыт обмена",
+      "read": false,
+      "createdAt": "2026-07-25T13:04:40.867Z"
+    },
+    {
+      "id": 188,
+      "userId": 47,
+      "fromUserId": 50,
+      "type": "reject",
+      "message": "Randall Padberg отклонил ваш обмен",
+      "details": "Предложите другой вариант",
+      "read": false,
+      "createdAt": "2026-07-25T10:37:05.777Z"
+    },
+    {
+      "id": 189,
+      "userId": 47,
+      "fromUserId": 44,
+      "type": "offer",
+      "message": "Jeramy Mosciski предлагает вам обмен (Личный бренд)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2026-07-24T19:06:33.349Z"
+    },
+    {
+      "id": 190,
+      "userId": 48,
+      "fromUserId": 26,
+      "type": "message",
+      "message": "Patti Reichert отправил вам сообщение: \"Мне интересен твой навык\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-23T07:52:51.035Z"
+    },
+    {
+      "id": 191,
+      "userId": 48,
+      "fromUserId": 1,
+      "type": "accept",
+      "message": "Elvie Roberts принял ваш обмен: \"обмен навыками\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-25T14:27:16.508Z"
+    },
+    {
+      "id": 192,
+      "userId": 48,
+      "fromUserId": 18,
+      "type": "offer",
+      "message": "Lavern Bogisich предлагает вам обмен (Личный бренд)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-24T05:32:42.291Z"
+    },
+    {
+      "id": 193,
+      "userId": 48,
+      "fromUserId": 38,
+      "type": "accept",
+      "message": "Toy Hills принял ваш обмен: \"обмен навыками\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2025-09-02T12:30:03.325Z"
+    },
+    {
+      "id": 194,
+      "userId": 48,
+      "fromUserId": 2,
+      "type": "accept",
+      "message": "Joshua Muller принял ваш обмен: \"обмен навыками\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-18T19:20:32.189Z"
+    },
+    {
+      "id": 195,
+      "userId": 49,
+      "fromUserId": 36,
+      "type": "message",
+      "message": "Ashleigh Shields отправил вам сообщение: \"Отличный профиль! Хочешь пообщаться?\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2026-07-20T09:34:13.587Z"
+    },
+    {
+      "id": 196,
+      "userId": 49,
+      "fromUserId": 16,
+      "type": "message",
+      "message": "Alexandria Upton отправил вам сообщение: \"Привет! Давай обменяемся опытом?\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-02-05T11:32:10.424Z"
+    },
+    {
+      "id": 197,
+      "userId": 49,
+      "fromUserId": 45,
+      "type": "offer",
+      "message": "Derek Herman предлагает вам обмен (Маркетинг и реклама)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2025-10-04T08:39:23.310Z"
+    },
+    {
+      "id": 198,
+      "userId": 49,
+      "fromUserId": 29,
+      "type": "message",
+      "message": "Edgar Renner отправил вам сообщение: \"Мне интересен твой навык\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2025-09-20T11:01:10.881Z"
+    },
+    {
+      "id": 199,
+      "userId": 49,
+      "fromUserId": 12,
+      "type": "reject",
+      "message": "Anne Tromp отклонил ваш обмен",
+      "details": "Предложите другой вариант",
+      "read": true,
+      "createdAt": "2026-07-25T04:17:49.291Z"
+    },
+    {
+      "id": 200,
+      "userId": 50,
+      "fromUserId": 41,
+      "type": "accept",
+      "message": "Diane Christiansen принял ваш обмен: \"предложение о сотрудничестве\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-03-20T09:42:32.184Z"
+    },
+    {
+      "id": 201,
+      "userId": 50,
+      "fromUserId": 37,
+      "type": "offer",
+      "message": "Jeremy Farrell предлагает вам обмен (Навыки преподавания)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": false,
+      "createdAt": "2026-07-23T11:41:38.277Z"
+    },
+    {
+      "id": 202,
+      "userId": 50,
+      "fromUserId": 27,
+      "type": "accept",
+      "message": "Freda Walter принял ваш обмен: \"обмен навыками\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
+      "read": true,
+      "createdAt": "2026-07-23T22:56:35.664Z"
+    }
+  ],
+  "categories": [
+    {
+      "title": "Бизнес и карьера",
+      "icon": "businessIcon",
+      "href": "/",
+      "subcategories": [
+        "Управление командой",
+        "Маркетинг и реклама",
+        "Продажи и переговоры",
+        "Личный бренд",
+        "Резюме и собеседование",
+        "Тайм-менеджмент",
+        "Проектное управление",
+        "Предпринимательство"
+      ]
+    },
+    {
+      "title": "Иностранные языки",
+      "icon": "languagesIcon",
+      "href": "/",
+      "subcategories": [
+        "Английский",
+        "Французский",
+        "Испанский",
+        "Немецкий",
+        "Китайский",
+        "Японский",
+        "Подготовка к экзаменам (IELTS, TOEFL)"
+      ]
+    },
+    {
+      "title": "Дом и уют",
+      "icon": "homeIcon",
+      "href": "/",
+      "subcategories": [
+        "Уборка и организация",
+        "Домашние финансы",
+        "Приготовление еды",
+        "Домашние растения",
+        "Ремонт",
+        "Хранение вещей"
+      ]
+    },
+    {
+      "title": "Творчество и искусство",
+      "icon": "creativityIcon",
+      "href": "/",
+      "subcategories": [
+        "Рисование и иллюстрация",
+        "Фотография",
+        "Видеомонтаж",
+        "Музыка и звук",
+        "Актёрское мастерство",
+        "Креативное письмо",
+        "Арт-терапия",
+        "Декор и DIY"
+      ]
+    },
+    {
+      "title": "Образование и развитие",
+      "icon": "educationIcon",
+      "href": "/",
+      "subcategories": [
+        "Личностное развитие",
+        "Навыки обучения",
+        "Когнитивные техники",
+        "Скорочтение",
+        "Навыки преподавания",
+        "Коучинг"
+      ]
+    },
+    {
+      "title": "Здоровье и лайфстайл",
+      "icon": "healthIcon",
+      "href": "/",
+      "subcategories": [
+        "Йога и медитация",
+        "Питание и ЗОЖ",
+        "Ментальное здоровье",
+        "Осознанность",
+        "Физические тренировки",
+        "Сон и восстановление",
+        "Баланс жизни и работы"
+      ]
+    }
+  ]
+}
