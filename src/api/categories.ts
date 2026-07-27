@@ -1,6 +1,6 @@
 import type { Category } from '@/shared/types'
 
-const BASE_URL = '/db'
+const BASE_URL = import.meta.env.VITE_BASE_URL
 
 export async function fetchCategories(): Promise<Category[]> {
   const response = await fetch(`${BASE_URL}/categories.json`)
