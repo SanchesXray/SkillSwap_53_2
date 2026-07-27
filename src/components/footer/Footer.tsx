@@ -10,17 +10,15 @@ export function Footer() {
   return (
     <footer className="bg-white p-8 text-[#253017]">
       <div className="mx-auto flex flex-col md:flex-row gap-12 md:gap-20">
-        <div className="flex flex-col justify-between min-h-40 w-[20%]">
-          <div>
-            <Logo />
-          </div>
+        <div className="flex flex-col justify-between min-h-40 md:w-[20%]">
+          <Logo />
           <span className="font-normal tracking-[2%] align-middle text-[12px] leading-[16px] text-[#69735D]">
-            SkillSwap — 2025
+            SkillSwap — {new Date().getFullYear()}
           </span>
         </div>
 
-        <div className="flex flex-col md:flex-row gap-12 mt-11.5 w-full">
-          <div className="flex flex-col gap-3 w-[50%]">
+        <div className="flex flex-col md:flex-row gap-12 mt-11.5 w-full md:grid md:grid-cols-3 md:gap-x-8">
+          <div className="flex flex-col gap-3">
             <Link to="/" className={underlineLinkClass}>
               О проекте
             </Link>
@@ -29,7 +27,7 @@ export function Footer() {
             </Link>
           </div>
 
-          <div className="flex flex-col gap-3 w-[50%]">
+          <div className="flex flex-col gap-3">
             <Link to="/" className={normalLinkClass}>
               Контакты
             </Link>
@@ -38,7 +36,7 @@ export function Footer() {
             </Link>
           </div>
 
-          <div className="flex flex-col gap-3 w-[50%]">
+          <div className="flex flex-col gap-3">
             <Link to="/" className={normalLinkClass}>
               Политика конфиденциальности
             </Link>
