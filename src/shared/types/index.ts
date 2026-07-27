@@ -42,3 +42,18 @@ export interface AuthUser {
   email: string
   token: string
 }
+
+// ─── Category and SubCategory ────────────────────────────────────────────────
+export interface SubCategory {
+  id: number
+  label: string
+  categoryId: number
+}
+
+export interface Category {
+  id: number
+  label: string
+  icon: string
+  color: string
+}
+
