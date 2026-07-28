@@ -117,52 +117,17 @@ export interface Category {
   subcategories: SubCategory[];
 }
 
-// ─── Swap Request ────────────────────────────────────────
-export type RequestStatus = 'pending' | 'accepted' | 'rejected' | 'inProgress' | 'done';
-
-export interface SwapRequest {
-  id: string;
-  skillId: string;
-  fromUserId: string;
-  toUserId: string;
-  status: RequestStatus;
-  createdAt: string;
-  updatedAt: string;
+// ─── Category and SubCategory ────────────────────────────────────────────────
+export interface SubCategory {
+  id: number
+  label: string
+  categoryId: number
 }
 
-// ─── Notification ────────────────────────────────────────
-export type NotificationType = 'offer' | 'accept' | 'reject' | 'complete' | 'message';
-
-export interface Notification {
-  id: string;
-  userid: string;
-  fromUserId: string;
-  type: NotificationType;
-  message: string;
-  details: string;
-  read: boolean;
-  createdAt: string;
-  fromUser?: {
-    id: string;
-    name: string;
-    avatarUrl: string | null;
-  };
-}
-
-// ─── NotificationResponse ─────────────────────────────────────────────
-export interface NotificationResponse {
-  items: Notification[];
-  total: number;
-  unreadCount: number;
-}
-
-// ─── Filters ─────────────────────────────────────────────
-export interface UserFilters {
-  gender?: 'Мужской' | 'Женский';
-  location?: string;
-  canTeach?: string;
-  wantToLearn?: string;
-  category?: string;
-  q?: string;
+export interface Category {
+  id: number
+  label: string
+  icon: string
+  color: string
 }
 
