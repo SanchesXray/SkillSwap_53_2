@@ -1,4 +1,3 @@
-// server/server.js
 import jsonServer from 'json-server';
 import fs from 'fs';
 import path from 'path';
@@ -17,7 +16,7 @@ let db = JSON.parse(fs.readFileSync(dbPath, 'utf-8'));
 server.use(middlewares);
 server.use(jsonServer.bodyParser);
 
-// ========== РЕГИСТРАЦИЯ ==========
+// ========== РЕГИСТРАЦИЯ (login = login) ==========
 server.post('/api/register', (req, res) => {
   const { name, login, password, location, age, gender, aboutMe } = req.body;
 
@@ -25,7 +24,7 @@ server.post('/api/register', (req, res) => {
 
   const existing = db.users.find(u => u.login === login);
   if (existing) {
-    return res.status(400).json({ error: 'Пользователь с таким логином уже существует' });
+    return res.status(400).json({ error: 'Пользователь с таким login уже существует' });
   }
 
   const newUser = {
@@ -53,7 +52,7 @@ server.post('/api/register', (req, res) => {
   res.status(201).json(userWithoutPass);
 });
 
-// ========== ЛОГИН ==========
+// ========== ЛОГИН (login) ==========
 server.post('/api/login', (req, res) => {
   const { login, password } = req.body;
 
@@ -62,7 +61,7 @@ server.post('/api/login', (req, res) => {
   const user = db.users.find(u => u.login === login && u.password === password);
 
   if (!user) {
-    return res.status(401).json({ error: 'Неверный логин или пароль' });
+    return res.status(401).json({ error: 'Неверный login или пароль' });
   }
 
   const { password: _, ...userWithoutPass } = user;
@@ -72,7 +71,7 @@ server.post('/api/login', (req, res) => {
 // ========== ПОЛУЧИТЬ ВСЕХ ПОЛЬЗОВАТЕЛЕЙ ==========
 server.get('/api/users', (req, res) => {
   const { gender, location, q, canTeach, wantToLearn, category } = req.query;
-  
+
   db = JSON.parse(fs.readFileSync(dbPath, 'utf-8'));
   let users = db.users;
 
@@ -83,18 +82,18 @@ server.get('/api/users', (req, res) => {
     users = users.filter(u => u.location.toLowerCase().includes(location.toLowerCase()));
   }
   if (q) {
-    users = users.filter(u => 
+    users = users.filter(u =>
       u.name.toLowerCase().includes(q.toLowerCase()) ||
       u.login.toLowerCase().includes(q.toLowerCase())
     );
   }
   if (canTeach) {
-    users = users.filter(u => 
+    users = users.filter(u =>
       u.skillCanTeach?.name.toLowerCase() === canTeach.toLowerCase()
     );
   }
   if (wantToLearn) {
-    users = users.filter(u => 
+    users = users.filter(u =>
       u.subcategoriesWantToLearn.some(s => s.name.toLowerCase() === wantToLearn.toLowerCase())
     );
   }
@@ -114,15 +113,15 @@ server.get('/api/users', (req, res) => {
 // ========== ПОЛУЧИТЬ КОНКРЕТНОГО ПОЛЬЗОВАТЕЛЯ ==========
 server.get('/api/users/:id', (req, res) => {
   const id = parseInt(req.params.id);
-  
+
   db = JSON.parse(fs.readFileSync(dbPath, 'utf-8'));
-  
+
   const user = db.users.find(u => u.id === id);
-  
+
   if (!user) {
     return res.status(404).json({ error: 'Пользователь не найден' });
   }
-  
+
   const { password: _, ...userWithoutPass } = user;
   res.json(userWithoutPass);
 });
@@ -131,25 +130,25 @@ server.get('/api/users/:id', (req, res) => {
 server.patch('/api/users/:id', (req, res) => {
   const id = parseInt(req.params.id);
   const updates = req.body;
-  
+
   db = JSON.parse(fs.readFileSync(dbPath, 'utf-8'));
-  
+
   const userIndex = db.users.findIndex(u => u.id === id);
-  
+
   if (userIndex === -1) {
     return res.status(404).json({ error: 'Пользователь не найден' });
   }
-  
+
   const updatedUser = {
     ...db.users[userIndex],
     ...updates,
     id: db.users[userIndex].id,
     password: db.users[userIndex].password
   };
-  
+
   db.users[userIndex] = updatedUser;
   fs.writeFileSync(dbPath, JSON.stringify(db, null, 2));
-  
+
   const { password: _, ...userWithoutPass } = updatedUser;
   res.json(userWithoutPass);
 });
@@ -197,15 +196,14 @@ server.get('/api/filters', (req, res) => {
 
 // ========== УВЕДОМЛЕНИЯ ==========
 
-// 1. Получить все уведомления пользователя
 server.get('/api/notifications/:userId', (req, res) => {
   const userId = parseInt(req.params.userId);
-  
+
   db = JSON.parse(fs.readFileSync(dbPath, 'utf-8'));
-  
+
   let userNotifications = db.notifications.filter(n => n.userId === userId);
   userNotifications.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-  
+
   const enriched = userNotifications.map(n => {
     const fromUser = db.users.find(u => u.id === n.fromUserId);
     return {
@@ -217,7 +215,7 @@ server.get('/api/notifications/:userId', (req, res) => {
       } : null
     };
   });
-  
+
   res.json({
     items: enriched,
     total: enriched.length,
@@ -225,16 +223,15 @@ server.get('/api/notifications/:userId', (req, res) => {
   });
 });
 
-// 2. Получить только непрочитанные
 server.get('/api/notifications/unread/:userId', (req, res) => {
   const userId = parseInt(req.params.userId);
-  
+
   db = JSON.parse(fs.readFileSync(dbPath, 'utf-8'));
-  
+
   const unread = db.notifications
     .filter(n => n.userId === userId && !n.read)
     .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-  
+
   const enriched = unread.map(n => {
     const fromUser = db.users.find(u => u.id === n.fromUserId);
     return {
@@ -246,7 +243,7 @@ server.get('/api/notifications/unread/:userId', (req, res) => {
       } : null
     };
   });
-  
+
   res.json({
     items: enriched,
     total: enriched.length,
@@ -254,44 +251,41 @@ server.get('/api/notifications/unread/:userId', (req, res) => {
   });
 });
 
-// 3. Получить количество непрочитанных
 server.get('/api/notifications/unread-count/:userId', (req, res) => {
   const userId = parseInt(req.params.userId);
-  
+
   db = JSON.parse(fs.readFileSync(dbPath, 'utf-8'));
-  
+
   const count = db.notifications.filter(n => n.userId === userId && !n.read).length;
   res.json({ userId, unreadCount: count });
 });
 
-// 4. Отметить одно уведомление как прочитанное
 server.patch('/api/notifications/:id/read', (req, res) => {
   const id = parseInt(req.params.id);
-  
+
   db = JSON.parse(fs.readFileSync(dbPath, 'utf-8'));
-  
+
   const notification = db.notifications.find(n => n.id === id);
-  
+
   if (!notification) {
     return res.status(404).json({ error: 'Уведомление не найдено' });
   }
-  
+
   notification.read = true;
   fs.writeFileSync(dbPath, JSON.stringify(db, null, 2));
   res.json(notification);
 });
 
-// 5. Отметить все как прочитанные
 server.patch('/api/notifications/read-all/:userId', (req, res) => {
   const userId = parseInt(req.params.userId);
-  
+
   db = JSON.parse(fs.readFileSync(dbPath, 'utf-8'));
-  
+
   const userNotifications = db.notifications.filter(n => n.userId === userId && !n.read);
-  
+
   userNotifications.forEach(n => n.read = true);
   fs.writeFileSync(dbPath, JSON.stringify(db, null, 2));
-  
+
   res.json({
     message: `Отмечено ${userNotifications.length} уведомлений как прочитанные`,
     count: userNotifications.length
@@ -302,18 +296,18 @@ server.patch('/api/notifications/read-all/:userId', (req, res) => {
 server.use('/api', router);
 
 server.listen(3001, () => {
-  console.log('  Сервер запущен на http://localhost:3001');
-  console.log('  Доступные эндпоинты:');
-  console.log('  POST   /api/register           - регистрация');
-  console.log('  POST   /api/login              - вход');
-  console.log('  GET    /api/users              - список пользователей');
-  console.log('  GET    /api/users/:id          - конкретный пользователь');
-  console.log('  PATCH  /api/users/:id          - обновить профиль');
-  console.log('  GET    /api/categories         - все категории');
-  console.log('  GET    /api/filters            - все фильтры');
-  console.log('  GET    /api/notifications/:userId - все уведомления');
-  console.log('  GET    /api/notifications/unread/:userId - непрочитанные');
-  console.log('  GET    /api/notifications/unread-count/:userId - количество');
-  console.log('  PATCH  /api/notifications/:id/read - отметить прочитанным');
-  console.log('  PATCH  /api/notifications/read-all/:userId - все прочитаны');
+  console.log(' Сервер запущен на http://localhost:3001');
+  console.log(' Доступные эндпоинты:');
+  console.log(' POST   /api/register           - регистрация (login = login)');
+  console.log(' POST   /api/login              - вход (login = login)');
+  console.log(' GET    /api/users              - список пользователей');
+  console.log(' GET    /api/users/:id          - конкретный пользователь');
+  console.log(' PATCH  /api/users/:id          - обновить профиль');
+  console.log(' GET    /api/categories         - все категории');
+  console.log(' GET    /api/filters            - все фильтры');
+  console.log(' GET    /api/notifications/:userId - все уведомления');
+  console.log(' GET    /api/notifications/unread/:userId - непрочитанные');
+  console.log(' GET    /api/notifications/unread-count/:userId - количество');
+  console.log(' PATCH  /api/notifications/:id/read - отметить прочитанным');
+  console.log(' PATCH  /api/notifications/read-all/:userId - все прочитаны');
 });

@@ -15,7 +15,7 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "server": "node server/server.js",
-    "generate:data": "node server/generate.js"
+    "generate": "npx tsx server/generate.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",
@@ -60,6 +60,7 @@
     "stylelint": "^16.12.0",
     "stylelint-config-standard": "^37.0.0",
     "stylelint-config-tailwindcss": "^1.0.1",
+    "tsx": "^4.23.1",
     "typescript": "~5.6.2",
     "typescript-eslint": "^8.18.2",
     "vite": "^6.0.5",
