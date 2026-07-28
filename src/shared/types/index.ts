@@ -149,7 +149,7 @@ export interface Notification {
   };
 }
 
-// ─── NotificationResponse ─────────────────────────────────────────────
+// ─── NotificationResponse ───────────────────────────────
 export interface NotificationResponse {
   items: Notification[];
   total: number;
@@ -164,5 +164,11 @@ export interface UserFilters {
   wantToLearn?: string;
   category?: string;
   q?: string;
+}
+
+// ─── City ─────────────────────────────────────────────
+export interface City {
+  id: string;
+  name: string;
 }
 

@@ -213,10 +213,17 @@ server.get('/api/filters', (req, res) => {
 // ========== УВЕДОМЛЕНИЯ ==========
 server.get('/api/notifications/:userId', (req, res) => {
   const userId = req.params.userId;
+  const { read } = req.query;
 
   db = loadDb();
 
   let userNotifications = db.notifications.filter(n => n.userid === userId);
+
+  if (read !== undefined) {
+    const isRead = read === 'true';
+    userNotifications = userNotifications.filter(n => n.read === isRead);
+  }
+
   userNotifications.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
   const enriched = userNotifications.map(n => {
@@ -235,34 +242,6 @@ server.get('/api/notifications/:userId', (req, res) => {
     items: enriched,
     total: enriched.length,
     unreadCount: enriched.filter(n => !n.read).length
-  });
-});
-
-server.get('/api/notifications/unread/:userId', (req, res) => {
-  const userId = req.params.userId;
-
-  db = loadDb();
-
-  const unread = db.notifications
-    .filter(n => n.userid === userId && !n.read)
-    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-
-  const enriched = unread.map(n => {
-    const fromUser = db.users.find(u => u.id === n.fromUserId);
-    return {
-      ...n,
-      fromUser: fromUser ? {
-        id: fromUser.id,
-        name: fromUser.name,
-        avatarUrl: fromUser.avatarUrl
-      } : null
-    };
-  });
-
-  res.json({
-    items: enriched,
-    total: enriched.length,
-    unreadCount: enriched.length
   });
 });
 
@@ -362,6 +341,14 @@ server.delete('/api/users/:userId/like', (req, res) => {
   });
 });
 
+// ========== Города ==========
+
+server.get('/api/cities', (req, res) => {
+  db = loadDb();
+  const cities = db.cities || [];
+  res.json(cities);
+});
+
 // ========== ЗАПУСК ==========
 server.use('/api', router);
 
@@ -378,9 +365,12 @@ server.listen(3001, () => {
   console.log('DELETE /api/users/:userId/like - убрать лайк');
   console.log('GET    /api/categories         - все категории');
   console.log('GET    /api/filters            - все фильтры');
-  console.log('GET    /api/notifications/:userId - все уведомления');
-  console.log('GET    /api/notifications/unread/:userId - непрочитанные');
+  console.log('GET    /api/notifications/ - все уведомления');
+  console.log('GET    /api/notifications/:userId - конкретное уведомление');
+  console.log('GET    /api/notifications/:userId/?read=true||false - прочитанное||непрочитанное уведомления');
   console.log('GET    /api/notifications/unread-count/:userId - количество');
   console.log('PATCH  /api/notifications/:id/read - отметить прочитанным');
   console.log('PATCH  /api/notifications/read-all/:userId - все прочитаны');
+  console.log('GET    /api/cities/ - Все города');
+  console.log('GET    /api/cities/:id - Город');
 });

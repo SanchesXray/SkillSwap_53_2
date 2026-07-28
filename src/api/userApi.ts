@@ -4,6 +4,7 @@ import type {
   UserFilters, 
   Category,
   User,
+  City,
 } from '@/shared/types'
 import { calculateAge } from '@/utils/dateUtils';
 
@@ -212,7 +213,7 @@ export const toggleLike = async (userId: string, isLiked: boolean): Promise<void
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({ 
-        currentUserId: getCurrentUserId()  // 👈 используем функцию
+        currentUserId: getCurrentUserId()
       }),
     });
 
@@ -221,6 +222,25 @@ export const toggleLike = async (userId: string, isLiked: boolean): Promise<void
     }
   } catch (error) {
     console.error('Ошибка лайка:', error);
+    throw error;
+  }
+};
+
+// ============================================================
+// CITIES
+// ============================================================
+
+export const getCities = async (): Promise<City[]> => {
+  try {
+    const response = await fetch(`${API_URL}/cities`);
+
+    if (!response.ok) {
+      throw new Error('Ошибка загрузки городов');
+    }
+
+    return response.json();
+  } catch (error) {
+    console.error('Ошибка загрузки городов:', error);
     throw error;
   }
 };
