@@ -1,7 +1,8 @@
 import { SubCategory } from './types'
-import { createAsyncThunk, createSelector, createSlice } from '@reduxjs/toolkit'
+import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 import { fetchSubCategories } from '@/api/subCategories'
 import type { RootState } from '@/store'
+import { createCachedSelector } from 're-reselect'
 
 type SubCategoryState = {
   subCategories: SubCategory[]
@@ -53,10 +54,10 @@ const subCategoriesSlice = createSlice({
 
 export default subCategoriesSlice.reducer
 export const { selectSubCategories } = subCategoriesSlice.selectors
-export const selectSubCategoriesByCategoryId = createSelector(
-  [
-    (state: RootState) => state.subCategories.subCategories,
-    (_state: RootState, id: number) => id
-  ],
-  (subCategories, id) => subCategories.filter((item) => item.categoryId === id),
+export const selectSubCategoriesByCategoryId = createCachedSelector(
+  selectSubCategories,
+  (state: RootState, categoryId: number) => categoryId,
+  (subCategories, categoryId) => subCategories.filter((item) => item.categoryId === categoryId),
+)(
+  (state: RootState, categoryId: number) => categoryId
 )
