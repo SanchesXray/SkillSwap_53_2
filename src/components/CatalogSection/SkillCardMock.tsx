@@ -1,0 +1,163 @@
+import { FC, useState } from 'react'
+import { Button } from '@/shared/ui/button'
+import { cn } from '@/shared/lib/utils'
+import type { CatalogUser, TagColorKey } from './types'
+
+type Props = {
+  user: CatalogUser
+  onDetailsClick?: (userId: string) => void
+  onFavoriteClick?: (userId: string) => void
+  className?: string
+}
+
+const MAX_VISIBLE_LEARN_TAGS = 2
+
+const tagBgByKey: Record<TagColorKey, string> = {
+  business: 'bg-[var(--color-tag-business)]',
+  creativity: 'bg-[var(--color-tag-creativity)]',
+  languages: 'bg-[var(--color-tag-languages)]',
+  education: 'bg-[var(--color-tag-education)]',
+  home: 'bg-[var(--color-tag-home)]',
+  health: 'bg-[var(--color-tag-health)]',
+  plus: 'bg-[var(--color-tag-plus)]',
+}
+
+const Tag: FC<{ label: string; colorKey?: TagColorKey }> = ({
+  label,
+  colorKey = 'plus',
+}) => (
+  <span
+    className={cn(
+      'inline-flex items-center rounded-full px-3 py-1 text-caption text-foreground',
+      tagBgByKey[colorKey],
+    )}
+  >
+    {label}
+  </span>
+)
+
+export const SkillCardMock: FC<Props> = ({
+  user,
+  onDetailsClick,
+  onFavoriteClick,
+  className,
+}) => {
+  const [isFav, setIsFav] = useState(Boolean(user.isFavorite))
+
+  const visibleLearn = user.wantsToLearn.slice(0, MAX_VISIBLE_LEARN_TAGS)
+  const hiddenCount = user.wantsToLearn.length - visibleLearn.length
+
+  const handleFavorite = () => {
+    setIsFav((prev) => !prev)
+    onFavoriteClick?.(user.id)
+  }
+
+  const handleDetails = () => onDetailsClick?.(user.id)
+
+  return (
+    <article
+      className={cn(
+        'flex flex-col gap-space-md rounded-radius-lg bg-card p-space-lg shadow-shadow-sm',
+        'transition-shadow hover:shadow-shadow-md',
+        className,
+      )}
+      aria-label={`Карточка пользователя ${user.name}`}
+    >
+      {/* Верх: аватар + имя/город + избранное */}
+      <header className="flex items-start justify-between gap-space-sm">
+        <div className="flex items-center gap-space-md">
+          <div className="h-14 w-14 shrink-0 overflow-hidden rounded-full bg-muted">
+            {user.avatarUrl ? (
+              <img
+                src={user.avatarUrl}
+                alt={user.name}
+                className="h-full w-full object-cover"
+                draggable={false}
+              />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center text-h4 font-medium text-muted-foreground">
+                {user.name.charAt(0)}
+              </div>
+            )}
+          </div>
+          <div className="flex flex-col">
+            <h3 className="text-h3 leading-tight">{user.name}</h3>
+            <span className="caption">
+              {user.city}, {user.age} {getYearWord(user.age)}
+            </span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onClick={handleFavorite}
+          aria-label={isFav ? 'Убрать из избранного' : 'Добавить в избранное'}
+          aria-pressed={isFav}
+          className="rounded-full p-1 text-muted-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-ring"
+        >
+          <HeartIcon filled={isFav} />
+        </button>
+      </header>
+
+      {/* Может научить */}
+      <section className="flex flex-col gap-space-sm">
+        <h4 className="text-h4">Может научить:</h4>
+        <div className="flex flex-wrap gap-space-sm">
+          <Tag
+            label={user.canTeach.title}
+            colorKey={user.canTeach.colorKey ?? 'creativity'}
+          />
+        </div>
+      </section>
+
+      {/* Хочет научиться */}
+      <section className="flex flex-col gap-space-sm">
+        <h4 className="text-h4">Хочет научиться:</h4>
+        <div className="flex flex-wrap gap-space-sm">
+          {visibleLearn.map((skill) => (
+            <Tag
+              key={skill.id}
+              label={skill.title}
+              colorKey={skill.colorKey ?? 'plus'}
+            />
+          ))}
+          {hiddenCount > 0 && <Tag label={`+${hiddenCount}`} colorKey="plus" />}
+        </div>
+      </section>
+
+      {/* Кнопка */}
+      <Button
+        variant="default"
+        className="mt-auto h-11 w-full"
+        onClick={handleDetails}
+      >
+        Подробнее
+      </Button>
+    </article>
+  )
+}
+
+/** Простое склонение "год/года/лет". */
+function getYearWord(age: number): string {
+  const mod10 = age % 10
+  const mod100 = age % 100
+  if (mod10 === 1 && mod100 !== 11) return 'год'
+  if ([2, 3, 4].includes(mod10) && ![12, 13, 14].includes(mod100)) return 'года'
+  return 'лет'
+}
+
+const HeartIcon: FC<{ filled?: boolean }> = ({ filled }) => (
+  <svg
+    width="22"
+    height="22"
+    viewBox="0 0 24 24"
+    fill={filled ? 'currentColor' : 'none'}
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+  </svg>
+)
