@@ -15,7 +15,7 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "server": "node server/server.js",
-    "generate": "npx tsx server/generate.ts"
+    "generate": "npx tsx server/generate/index.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",
