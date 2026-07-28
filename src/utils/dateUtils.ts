@@ -202,6 +202,35 @@ export function formatAge(ageNumber: number): string {
   return `${ageNumber} лет`;
 }
 
+
+/**
+ * Вычисляет возраст из даты рождения
+ * @param birthDate - дата рождения в формате "YYYY-MM-DD"
+ * @returns строка с возрастом, например "34 года"
+ * 
+ * @example
+ * calculateAge("1990-01-15") // "34 года"
+ * calculateAge("2000-05-20") // "24 года"
+ */
+export function calculateAge(birthDate: string): string {
+  const today = new Date();
+  const birth = new Date(birthDate);
+
+  // Проверка на валидность даты
+  if (isNaN(birth.getTime())) {
+    return 'Не указан';
+  }
+
+  let age = today.getFullYear() - birth.getFullYear();
+  const monthDiff = today.getMonth() - birth.getMonth();
+
+  if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
+    age--;
+  }
+
+  return formatAge(age); // используем существующую функцию
+}
+
 /**
  * Форматирует дату для регистрации
  * @param dateString - дата в формате ISO

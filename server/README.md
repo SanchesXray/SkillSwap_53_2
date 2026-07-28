@@ -333,3 +333,99 @@ PATCH /api/notifications/read-all/1
   "unreadCount": 0
 }
 ```
+
+### POST /api/notifications
+Отправляет уведомление пользователю.
+
+Пример:
+POST /api/notifications
+
+Тело запроса:
+```json
+{
+  "userId": 1,
+  "message": "У вас новое сообщение"
+}
+```
+
+Ответ:
+```json
+{
+  "id": 1,
+  "userId": 1,
+  "message": "У вас новое сообщение",
+  "date": "2026-01-15T10:30:00.000Z",
+  "read": false
+}
+```
+
+### DELETE /api/notifications/:id
+Удаляет уведомление.
+
+Пример:
+DELETE /api/notifications/1
+
+Ответ:
+```json
+{
+  "id": 1
+}
+```
+
+### PUT /api/notifications/:id
+Обновляет уведомление.
+
+Пример:
+PUT /api/notifications/1
+
+Тело запроса:
+```json
+{
+  "message": "У вас новое сообщение"
+}
+```
+
+Ответ:
+```json
+{
+  "id": 1,
+  "userId": 1,
+  "message": "У вас новое сообщение",
+  "date": "2026-01-15T10:30:00.000Z",
+  "read": false
+}
+```
+
+### GET /api/notifications/:id
+Возвращает уведомление.
+
+Пример:
+GET /api/notifications/1
+
+Ответ:
+```json
+{
+  "id": 1,
+  "userId": 1,
+  "message": "У вас новое сообщение",
+  "date": "2026-01-15T10:30:00.000Z",
+  "read": false
+}
+```
+
+### POST /api/users/:userId/like
+Добавляет лайк пользователю.
+
+Пример:
+POST /api/users/1/like
+
+Ответ:
+```json
+{
+  "id": 1,
+  "userId": 1,
+  "message": "У вас новое сообщение",
+  "date": "2026-01-15T10:30:00.000Z",
+  "read": false
+}
+```

@@ -1,8 +1,8 @@
-import type { Notification, NotificationResponse } from './userApi.js';
+import type { Notification, NotificationResponse } from '@/shared/types'
 
 const API_URL = 'http://localhost:3001/api';
 
-export const getUserNotifications = async (userId: number): Promise<NotificationResponse> => {
+export const getUserNotifications = async (userId: string): Promise<NotificationResponse> => {
   try {
     const response = await fetch(`${API_URL}/notifications/${userId}`);
 
@@ -17,7 +17,7 @@ export const getUserNotifications = async (userId: number): Promise<Notification
   }
 };
 
-export const getUnreadNotifications = async (userId: number): Promise<NotificationResponse> => {
+export const getUnreadNotifications = async (userId: string): Promise<NotificationResponse> => {
   try {
     const response = await fetch(`${API_URL}/notifications/unread/${userId}`);
 
@@ -32,7 +32,7 @@ export const getUnreadNotifications = async (userId: number): Promise<Notificati
   }
 };
 
-export const getUnreadCount = async (userId: number): Promise<{ userId: number; unreadCount: number }> => {
+export const getUnreadCount = async (userId: string): Promise<{ userId: number; unreadCount: number }> => {
   try {
     const response = await fetch(`${API_URL}/notifications/unread-count/${userId}`);
 
@@ -47,7 +47,7 @@ export const getUnreadCount = async (userId: number): Promise<{ userId: number; 
   }
 };
 
-export const markAsRead = async (notificationId: number): Promise<Notification> => {
+export const markAsRead = async (notificationId: string): Promise<Notification> => {
   try {
     const response = await fetch(`${API_URL}/notifications/${notificationId}/read`, {
       method: 'PATCH',
@@ -64,7 +64,7 @@ export const markAsRead = async (notificationId: number): Promise<Notification> 
   }
 };
 
-export const markAllAsRead = async (userId: number): Promise<{ message: string; count: number }> => {
+export const markAllAsRead = async (userId: string): Promise<{ message: string; count: number }> => {
   try {
     const response = await fetch(`${API_URL}/notifications/read-all/${userId}`, {
       method: 'PATCH',

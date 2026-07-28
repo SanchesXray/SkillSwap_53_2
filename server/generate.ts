@@ -1,60 +1,12 @@
 import { faker } from '@faker-js/faker';
 import fs from 'fs';
-
+import type { Skill, User, Category, Notification } from '../src/shared/types';
 console.log('SkillSwap Data Generator');
 console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━');
 
 // ============================================================
 // 1. ТИПЫ
 // ============================================================
-
-type Skill = {
-  id: number;
-  name: string;
-  category: string;
-};
-
-type User = {
-  id: number;
-  avatarUrl: string;
-  name: string;
-  location: string;
-  age: string;
-  gender: 'Мужской' | 'Женский';
-  skillCanTeach: Skill;
-  images: string[];
-  subcategoriesWantToLearn: Skill[];
-  likeCount: number;
-  dateRegistration: string;
-  aboutMe: string;
-  favouriteSkills: Skill[];
-  email: string;
-  password: string;
-};
-
-type Subcategory = {
-  id: number;
-  name: string;
-};
-
-type Category = {
-  id: number;
-  title: string;
-  icon: string;
-  href: string;
-  subcategories: Subcategory[];
-};
-
-type Notification = {
-  id: number;
-  userId: number;
-  fromUserId: number;
-  type: 'offer' | 'accept' | 'reject' | 'complete' | 'message';
-  message: string;
-  details: string;
-  read: boolean;
-  createdAt: string;
-};
 
 type Db = {
   users: User[];
@@ -72,92 +24,98 @@ let categoryId = 1;
 const categories: Category[] = [
   {
     title: "Бизнес и карьера",
-    id: categoryId++,
+    id: String(categoryId++),
     icon: "businessIcon",
+    color: "#EEE7F7",
     href: "/",
     subcategories: [
-      { id: subcategoryId++, name: "Управление командой" },
-      { id: subcategoryId++, name: "Маркетинг и реклама" },
-      { id: subcategoryId++, name: "Продажи и переговоры" },
-      { id: subcategoryId++, name: "Личный бренд" },
-      { id: subcategoryId++, name: "Резюме и собеседование" },
-      { id: subcategoryId++, name: "Тайм-менеджмент" },
-      { id: subcategoryId++, name: "Проектное управление" },
-      { id: subcategoryId++, name: "Предпринимательство" }
+      { id:  String(subcategoryId++), name: "Управление командой" },
+      { id:  String(subcategoryId++), name: "Маркетинг и реклама" },
+      { id:  String(subcategoryId++), name: "Продажи и переговоры" },
+      { id:  String(subcategoryId++), name: "Личный бренд" },
+      { id:  String(subcategoryId++), name: "Резюме и собеседование" },
+      { id:  String(subcategoryId++), name: "Тайм-менеджмент" },
+      { id:  String(subcategoryId++), name: "Проектное управление" },
+      { id:  String(subcategoryId++), name: "Предпринимательство" }
     ]
   },
   {
     title: "Иностранные языки",
     icon: "languagesIcon",
-    id: categoryId++,
+    id: String(categoryId++),
+    color: '#EBE5C5',
     href: "/",
     subcategories: [
-      { id: subcategoryId++, name: "Английский" },
-      { id: subcategoryId++, name: "Французский" },
-      { id: subcategoryId++, name: "Испанский" },
-      { id: subcategoryId++, name: "Немецкий" },
-      { id: subcategoryId++, name: "Китайский" },
-      { id: subcategoryId++, name: "Японский" },
-      { id: subcategoryId++, name: "Подготовка к экзаменам (IELTS, TOEFL)" }
+      { id:  String(subcategoryId++), name: "Английский" },
+      { id:  String(subcategoryId++), name: "Французский" },
+      { id:  String(subcategoryId++), name: "Испанский" },
+      { id:  String(subcategoryId++), name: "Немецкий" },
+      { id:  String(subcategoryId++), name: "Китайский" },
+      { id:  String(subcategoryId++), name: "Японский" },
+      { id:  String(subcategoryId++), name: "Подготовка к экзаменам (IELTS, TOEFL)" }
     ]
   },
   {
     title: "Дом и уют",
     icon: "homeIcon",
-    id: categoryId++,
+    id: String(categoryId++),
+    color: '#F7EBE5',
     href: "/",
     subcategories: [
-      { id: subcategoryId++, name: "Уборка и организация" },
-      { id: subcategoryId++, name: "Домашние финансы" },
-      { id: subcategoryId++, name: "Приготовление еды" },
-      { id: subcategoryId++, name: "Домашние растения" },
-      { id: subcategoryId++, name: "Ремонт" },
-      { id: subcategoryId++, name: "Хранение вещей" }
+      { id:  String(subcategoryId++), name: "Уборка и организация" },
+      { id:  String(subcategoryId++), name: "Домашние финансы" },
+      { id:  String(subcategoryId++), name: "Приготовление еды" },
+      { id:  String(subcategoryId++), name: "Домашние растения" },
+      { id:  String(subcategoryId++), name: "Ремонт" },
+      { id:  String(subcategoryId++), name: "Хранение вещей" }
     ]
   },
   {
     title: "Творчество и искусство",
     icon: "creativityIcon",
-    id: categoryId++,
+    id: String(categoryId++),
     href: "/",
+    color: '#F7E7F2',
     subcategories: [
-      { id: subcategoryId++, name: "Рисование и иллюстрация" },
-      { id: subcategoryId++, name: "Фотография" },
-      { id: subcategoryId++, name: "Видеомонтаж" },
-      { id: subcategoryId++, name: "Музыка и звук" },
-      { id: subcategoryId++, name: "Актёрское мастерство" },
-      { id: subcategoryId++, name: "Креативное письмо" },
-      { id: subcategoryId++, name: "Арт-терапия" },
-      { id: subcategoryId++, name: "Декор и DIY" }
+      { id:  String(subcategoryId++), name: "Рисование и иллюстрация" },
+      { id:  String(subcategoryId++), name: "Фотография" },
+      { id:  String(subcategoryId++), name: "Видеомонтаж" },
+      { id:  String(subcategoryId++), name: "Музыка и звук" },
+      { id:  String(subcategoryId++), name: "Актёрское мастерство" },
+      { id:  String(subcategoryId++), name: "Креативное письмо" },
+      { id:  String(subcategoryId++), name: "Арт-терапия" },
+      { id:  String(subcategoryId++), name: "Декор и DIY" }
     ]
   },
   {
     title: "Образование и развитие",
     icon: "educationIcon",
-    id: categoryId++,
+    color: '#E7F2F6',
+    id: String(categoryId++),
     href: "/",
     subcategories: [
-      { id: subcategoryId++, name: "Личностное развитие" },
-      { id: subcategoryId++, name: "Навыки обучения" },
-      { id: subcategoryId++, name: "Когнитивные техники" },
-      { id: subcategoryId++, name: "Скорочтение" },
-      { id: subcategoryId++, name: "Навыки преподавания" },
-      { id: subcategoryId++, name: "Коучинг" }
+      { id:  String(subcategoryId++), name: "Личностное развитие" },
+      { id:  String(subcategoryId++), name: "Навыки обучения" },
+      { id:  String(subcategoryId++), name: "Когнитивные техники" },
+      { id:  String(subcategoryId++), name: "Скорочтение" },
+      { id:  String(subcategoryId++), name: "Навыки преподавания" },
+      { id:  String(subcategoryId++), name: "Коучинг" }
     ]
   },
   {
     title: "Здоровье и лайфстайл",
     icon: "healthIcon",
-    id: categoryId++,
+    id: String(categoryId++),
+    color: '#E9F7E7',
     href: "/",
     subcategories: [
-      { id: subcategoryId++, name: "Йога и медитация" },
-      { id: subcategoryId++, name: "Питание и ЗОЖ" },
-      { id: subcategoryId++, name: "Ментальное здоровье" },
-      { id: subcategoryId++, name: "Осознанность" },
-      { id: subcategoryId++, name: "Физические тренировки" },
-      { id: subcategoryId++, name: "Сон и восстановление" },
-      { id: subcategoryId++, name: "Баланс жизни и работы" }
+      { id:  String(subcategoryId++), name: "Йога и медитация" },
+      { id:  String(subcategoryId++), name: "Питание и ЗОЖ" },
+      { id:  String(subcategoryId++), name: "Ментальное здоровье" },
+      { id:  String(subcategoryId++), name: "Осознанность" },
+      { id:  String(subcategoryId++), name: "Физические тренировки" },
+      { id:  String(subcategoryId++), name: "Сон и восстановление" },
+      { id:  String(subcategoryId++), name: "Баланс жизни и работы" }
     ]
   }
 ];
@@ -172,7 +130,14 @@ categories.forEach(cat => {
     allSkills.push({
       id: sub.id,
       name: sub.name,
-      category: cat.title
+      category: cat.title,
+      description: '',                    
+      type: 'learn' as const,            
+      color: cat.color || '#6B7280',    
+      tags: [],                        
+      imageUrl: null,                   
+      authorId: '',                      
+      createdAt: new Date().toISOString()
     });
   });
 });
@@ -182,7 +147,7 @@ categories.forEach(cat => {
 // 4. ГЕНЕРАЦИЯ ПОЛЬЗОВАТЕЛЯ
 // ============================================================
 
-function generateUser(id: number): User {
+function generateUser(id: string): User {
   const firstName = faker.person.firstName();
   const lastName = faker.person.lastName();
   const gender = faker.helpers.arrayElement(['Мужской', 'Женский']);
@@ -213,6 +178,7 @@ function generateUser(id: number): User {
     gender,
     skillCanTeach: canTeachSkill,
     images,
+    likedBy: [],
     subcategoriesWantToLearn: learnSkills,
     likeCount: faker.number.int({ min: 0, max: 300 }),
     dateRegistration: faker.date.past({ years: 2 }).toISOString(),
@@ -317,8 +283,8 @@ function generateNotifications(users: User[]): Notification[] {
       }
 
       notifications.push({
-        id: notificationId++,
-        userId: user.id,
+        id: String(notificationId++),
+        userid: user.id,
         fromUserId: sender.id,
         type: action.type,
         message,
@@ -339,7 +305,7 @@ function generateNotifications(users: User[]): Notification[] {
 const USER_COUNT = 50;
 
 console.log('Генерация пользователей...');
-const users = Array.from({ length: USER_COUNT }, (_, i) => generateUser(i + 1));
+const users = Array.from({ length: USER_COUNT }, (_, i) => generateUser(String(i + 1)));
 console.log(`Создано ${users.length} пользователей`);
 console.log('');
 

@@ -1,117 +1,63 @@
+import type { 
+  SafeUser, 
+  RegisterData, 
+  UserFilters, 
+  Category,
+  User,
+} from '@/shared/types'
+import { calculateAge } from '@/utils/dateUtils';
+
 const API_URL = 'http://localhost:3001/api';
 
-// ============================================================
-// 1. ТИПЫ
-// ============================================================
+// ─── Временная функция (пока нет авторизации) ──────────────
+const getCurrentUserId = (): string => {
+  return '1'; // TODO: заменить на реального пользователя после авторизации
+  /* const getCurrentUserId = (): string => {
+  const user = JSON.parse(localStorage.getItem('user') || '{}');
+  return user?.id || ''; */
 
-export type Skill = {
-  id: number;
-  name: string;
-  category: string;
 };
-
-export type User = {
-  id: number;
-  avatarUrl: string;
-  name: string;
-  location: string;
-  age: string;
-  gender: 'Мужской' | 'Женский';
-  skillCanTeach: Skill | null;
-  images: string[];
-  subcategoriesWantToLearn: Skill[];
-  likeCount: number;
-  dateRegistration: string;
-  aboutMe: string;
-  favouriteSkills: Skill[];
-  email: string;
-  password: string;
-};
-
-export type SafeUser = Omit<User, 'password'>;
-
-export type RegisterData = {
-  name: string;
-  email: string;
-  password: string;
-  location?: string;
-  age?: string;
-  gender?: 'Мужской' | 'Женский';
-  aboutMe?: string;
-};
-
-export type UserFilters = {
-  gender?: 'Мужской' | 'Женский';
-  location?: string;
-  canTeach?: string;
-  wantToLearn?: string;
-  category?: string;
-  q?: string;
-};
-
-export type Category = {
-  title: string;
-  icon: string;
-  href: string;
-  subcategories: {
-    id: number;
-    name: string;
-  }[];
-};
-
-export type FilterOption = {
-  skills: {
-    all: string[];
-    canTeach: string[];
-    wantToLearn: string[];
-  };
-  cities: string[];
-  genders: ('Мужской' | 'Женский')[];
-};
-
-export type Notification = {
-  id: number;
-  userId: number;
-  fromUserId: number;
-  type: 'offer' | 'accept' | 'reject' | 'complete' | 'message';
-  message: string;
-  details: string;
-  read: boolean;
-  createdAt: string;
-  fromUser?: {
-    id: number;
-    name: string;
-    avatarUrl: string;
-  };
-};
-
-export type NotificationResponse = {
-  items: Notification[];
-  total: number;
-  unreadCount: number;
-};
-
 
 // ============================================================
-// 2. API-ЗАПРОСЫ
+// API-ЗАПРОСЫ
 // ============================================================
 
 export const registerUser = async (userData: RegisterData): Promise<SafeUser> => {
   try {
+    if (!userData.name || !userData.email || !userData.password) {
+      throw new Error('Имя, email и пароль обязательны');
+    }
+
+    const age = calculateAge(userData.birthDate);
+    const payload = {
+      name: userData.name,
+      email: userData.email,
+      password: userData.password,
+      location: userData.city,
+      age: age,
+      gender: userData.gender,
+      
+      wantToLearn: {
+        category: userData.wantToLearnCategory,
+        subcategory: userData.wantToLearnSubcategory,
+        name: userData.wantToLearnSkill,
+      },
+      
+      canTeach: {
+        category: userData.canTeachCategory,
+        subcategory: userData.canTeachSubcategory,
+        name: userData.canTeachSkill,
+        description: userData.canTeachDescription,
+        image: userData.canTeachImage,
+      },
+    };
+
     const response = await fetch(`${API_URL}/register`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({
-        name: userData.name,
-        email: userData.email,
-        password: userData.password,
-        location: userData.location || 'Не указан',
-        age: userData.age || 'Не указан',
-        gender: userData.gender || 'Не указан',
-        aboutMe: userData.aboutMe || '',
-      }),
+      body: JSON.stringify(payload),
     });
 
     const data = await response.json();
@@ -160,6 +106,9 @@ export const getUsers = async (filters: UserFilters = {}): Promise<SafeUser[]> =
     if (filters.category) params.append('category', filters.category);
     if (filters.q) params.append('q', filters.q);
 
+    // Добавляем текущего пользователя
+    params.append('currentUserId', getCurrentUserId());
+
     const url = `${API_URL}/users${params.toString() ? '?' + params.toString() : ''}`;
     const response = await fetch(url);
 
@@ -174,7 +123,7 @@ export const getUsers = async (filters: UserFilters = {}): Promise<SafeUser[]> =
   }
 };
 
-export const getUserById = async (id: number): Promise<SafeUser> => {
+export const getUserById = async (id: string): Promise<SafeUser> => {
   try {
     const response = await fetch(`${API_URL}/users/${id}`);
 
@@ -189,7 +138,7 @@ export const getUserById = async (id: number): Promise<SafeUser> => {
   }
 };
 
-export const updateUser = async (id: number, updates: Partial<User>): Promise<SafeUser> => {
+export const updateUser = async (id: string, updates: Partial<User>): Promise<SafeUser> => {
   try {
     const response = await fetch(`${API_URL}/users/${id}`, {
       method: 'PATCH',
@@ -225,7 +174,7 @@ export const getCategories = async (): Promise<Category[]> => {
   }
 };
 
-export const getSubcategories = async (categoryTitle: string): Promise<{ id: number; name: string }[]> => {
+export const getSubcategories = async (categoryTitle: string): Promise<{ id: string; name: string }[]> => {
   try {
     const categories = await getCategories();
     const category = categories.find(c => c.title === categoryTitle);
@@ -236,7 +185,7 @@ export const getSubcategories = async (categoryTitle: string): Promise<{ id: num
   }
 };
 
-export const getFilters = async (): Promise<FilterOption> => {
+export const getFilters = async (): Promise<UserFilters> => {
   try {
     const response = await fetch(`${API_URL}/filters`);
 
@@ -247,6 +196,31 @@ export const getFilters = async (): Promise<FilterOption> => {
     return response.json();
   } catch (error) {
     console.error('Ошибка загрузки фильтров:', error);
+    throw error;
+  }
+};
+
+// ============================================================
+// LIKES
+// ============================================================
+
+export const toggleLike = async (userId: string, isLiked: boolean): Promise<void> => {
+  try {
+    const response = await fetch(`${API_URL}/users/${userId}/like`, {
+      method: isLiked ? 'POST' : 'DELETE',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ 
+        currentUserId: getCurrentUserId()  // 👈 используем функцию
+      }),
+    });
+
+    if (!response.ok) {
+      throw new Error('Ошибка обновления лайка');
+    }
+  } catch (error) {
+    console.error('Ошибка лайка:', error);
     throw error;
   }
 };

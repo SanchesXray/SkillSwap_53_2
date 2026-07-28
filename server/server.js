@@ -16,7 +16,7 @@ let db = JSON.parse(fs.readFileSync(dbPath, 'utf-8'));
 server.use(middlewares);
 server.use(jsonServer.bodyParser);
 
-// ========== РЕГИСТРАЦИЯ (login = login) ==========
+// ========== РЕГИСТРАЦИЯ ==========
 server.post('/api/register', (req, res) => {
   const { name, login, password, location, age, gender, aboutMe } = req.body;
 
@@ -71,6 +71,9 @@ server.post('/api/login', (req, res) => {
 // ========== ПОЛУЧИТЬ ВСЕХ ПОЛЬЗОВАТЕЛЕЙ ==========
 server.get('/api/users', (req, res) => {
   const { gender, location, q, canTeach, wantToLearn, category } = req.query;
+  
+  // ОБЪЯВЛЯЕМ фейковый currentUserId
+  const currentUserId = req.query.currentUserId || '1';
 
   db = JSON.parse(fs.readFileSync(dbPath, 'utf-8'));
   let users = db.users;
@@ -84,7 +87,7 @@ server.get('/api/users', (req, res) => {
   if (q) {
     users = users.filter(u =>
       u.name.toLowerCase().includes(q.toLowerCase()) ||
-      u.login.toLowerCase().includes(q.toLowerCase())
+      u.email.toLowerCase().includes(q.toLowerCase())
     );
   }
   if (canTeach) {
@@ -106,8 +109,12 @@ server.get('/api/users', (req, res) => {
     });
   }
 
-  const safeUsers = users.map(({ password, ...rest }) => rest);
-  res.json(safeUsers);
+  const result = users.map(({ password, ...user }) => ({
+    ...user,
+    isLiked: user.likedBy?.includes(currentUserId) || false,
+  }));
+  
+  res.json(result);
 });
 
 // ========== ПОЛУЧИТЬ КОНКРЕТНОГО ПОЛЬЗОВАТЕЛЯ ==========
@@ -292,17 +299,75 @@ server.patch('/api/notifications/read-all/:userId', (req, res) => {
   });
 });
 
+// ========== Лайки ==========
+
+server.post('/api/users/:userId/like', (req, res) => {
+  const userId = req.params.userId;
+  const currentUserId = req.body.currentUserId || '1';  // 👈 по умолчанию '1'
+  
+  db = JSON.parse(fs.readFileSync(dbPath, 'utf-8'));
+  
+  const user = db.users.find(u => u.id === userId);
+  if (!user) {
+    return res.status(404).json({ error: 'Пользователь не найден' });
+  }
+  
+  user.likeCount = (user.likeCount || 0) + 1;
+  
+  if (!user.likedBy) {
+    user.likedBy = [];
+  }
+  if (!user.likedBy.includes(currentUserId)) {
+    user.likedBy.push(currentUserId);
+  }
+  
+  fs.writeFileSync(dbPath, JSON.stringify(db, null, 2));
+  
+  res.json({ 
+    message: 'Лайк поставлен',
+    likeCount: user.likeCount 
+  });
+});
+
+// Убрать лайк
+server.delete('/api/users/:userId/like', (req, res) => {
+  const userId = req.params.userId;
+  const currentUserId = req.body.currentUserId || '1';  // 👈 по умолчанию '1'
+  
+  db = JSON.parse(fs.readFileSync(dbPath, 'utf-8'));
+  
+  const user = db.users.find(u => u.id === userId);
+  if (!user) {
+    return res.status(404).json({ error: 'Пользователь не найден' });
+  }
+  
+  user.likeCount = Math.max(0, (user.likeCount || 0) - 1);
+  
+  if (user.likedBy) {
+    user.likedBy = user.likedBy.filter(id => id !== currentUserId);
+  }
+  
+  fs.writeFileSync(dbPath, JSON.stringify(db, null, 2));
+  
+  res.json({ 
+    message: 'Лайк убран',
+    likeCount: user.likeCount 
+  });
+});
+
 // ========== ЗАПУСК ==========
 server.use('/api', router);
 
 server.listen(3001, () => {
   console.log(' Сервер запущен на http://localhost:3001');
   console.log(' Доступные эндпоинты:');
-  console.log(' POST   /api/register           - регистрация (login = login)');
-  console.log(' POST   /api/login              - вход (login = login)');
+  console.log(' POST   /api/register           - регистрация');
+  console.log(' POST   /api/login              - вход (email, password)');
   console.log(' GET    /api/users              - список пользователей');
   console.log(' GET    /api/users/:id          - конкретный пользователь');
   console.log(' PATCH  /api/users/:id          - обновить профиль');
+  console.log(' POST   /api/users/:userId/like - поставить лайк');
+  console.log(' DELETE /api/users/:userId/like - убрать лайк');
   console.log(' GET    /api/categories         - все категории');
   console.log(' GET    /api/filters            - все фильтры');
   console.log(' GET    /api/notifications/:userId - все уведомления');
