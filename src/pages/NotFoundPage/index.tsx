@@ -1,7 +1,7 @@
 import { ROUTES } from '@/shared/lib/constants'
 import { Button } from '@/shared/ui/button'
 import { useNavigate } from 'react-router-dom'
-import errorImage from '@/shared/assets/page-error-404.svg'
+import errorImage from '@/shared/assets/icons/page-error-404.svg'
 
 export default function NotFoundPage() {
   const navigate = useNavigate()
