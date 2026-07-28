@@ -11,7 +11,17 @@ const dbPath = path.join(__dirname, 'db.json');
 const router = jsonServer.router(dbPath);
 const middlewares = jsonServer.defaults();
 
-let db = JSON.parse(fs.readFileSync(dbPath, 'utf-8'));
+// ─── Загрузка данных ──────────────────────────────────────
+const loadDb = () => {
+  try {
+    return JSON.parse(fs.readFileSync(dbPath, 'utf-8'));
+  } catch (error) {
+    console.error('Ошибка загрузки db.json:', error);
+    return { users: [], notifications: [], categories: [] };
+  }
+};
+
+let db = loadDb();
 
 server.use(middlewares);
 server.use(jsonServer.bodyParser);
@@ -20,7 +30,7 @@ server.use(jsonServer.bodyParser);
 server.post('/api/register', (req, res) => {
   const { name, login, password, location, age, gender, aboutMe } = req.body;
 
-  db = JSON.parse(fs.readFileSync(dbPath, 'utf-8'));
+  db = loadDb();
 
   const existing = db.users.find(u => u.login === login);
   if (existing) {
@@ -28,7 +38,7 @@ server.post('/api/register', (req, res) => {
   }
 
   const newUser = {
-    id: Date.now(),
+    id: String(Date.now()),
     name: name || 'Новый пользователь',
     login,
     password,
@@ -40,6 +50,7 @@ server.post('/api/register', (req, res) => {
     images: [],
     subcategoriesWantToLearn: [],
     likeCount: 0,
+    likedBy: [],
     dateRegistration: new Date().toISOString(),
     aboutMe: aboutMe || '',
     favouriteSkills: []
@@ -52,11 +63,11 @@ server.post('/api/register', (req, res) => {
   res.status(201).json(userWithoutPass);
 });
 
-// ========== ЛОГИН (login) ==========
+// ========== ЛОГИН ==========
 server.post('/api/login', (req, res) => {
   const { login, password } = req.body;
 
-  db = JSON.parse(fs.readFileSync(dbPath, 'utf-8'));
+  db = loadDb();
 
   const user = db.users.find(u => u.login === login && u.password === password);
 
@@ -71,11 +82,9 @@ server.post('/api/login', (req, res) => {
 // ========== ПОЛУЧИТЬ ВСЕХ ПОЛЬЗОВАТЕЛЕЙ ==========
 server.get('/api/users', (req, res) => {
   const { gender, location, q, canTeach, wantToLearn, category } = req.query;
-  
-  // ОБЪЯВЛЯЕМ фейковый currentUserId
   const currentUserId = req.query.currentUserId || '1';
 
-  db = JSON.parse(fs.readFileSync(dbPath, 'utf-8'));
+  db = loadDb();
   let users = db.users;
 
   if (gender) {
@@ -87,7 +96,7 @@ server.get('/api/users', (req, res) => {
   if (q) {
     users = users.filter(u =>
       u.name.toLowerCase().includes(q.toLowerCase()) ||
-      u.email.toLowerCase().includes(q.toLowerCase())
+      u.login?.toLowerCase().includes(q.toLowerCase())
     );
   }
   if (canTeach) {
@@ -113,15 +122,15 @@ server.get('/api/users', (req, res) => {
     ...user,
     isLiked: user.likedBy?.includes(currentUserId) || false,
   }));
-  
+
   res.json(result);
 });
 
 // ========== ПОЛУЧИТЬ КОНКРЕТНОГО ПОЛЬЗОВАТЕЛЯ ==========
 server.get('/api/users/:id', (req, res) => {
-  const id = parseInt(req.params.id);
+  const id = req.params.id;
 
-  db = JSON.parse(fs.readFileSync(dbPath, 'utf-8'));
+  db = loadDb();
 
   const user = db.users.find(u => u.id === id);
 
@@ -135,10 +144,10 @@ server.get('/api/users/:id', (req, res) => {
 
 // ========== ОБНОВЛЕНИЕ ПРОФИЛЯ ==========
 server.patch('/api/users/:id', (req, res) => {
-  const id = parseInt(req.params.id);
+  const id = req.params.id;
   const updates = req.body;
 
-  db = JSON.parse(fs.readFileSync(dbPath, 'utf-8'));
+  db = loadDb();
 
   const userIndex = db.users.findIndex(u => u.id === id);
 
@@ -162,13 +171,13 @@ server.patch('/api/users/:id', (req, res) => {
 
 // ========== ПОЛУЧИТЬ ВСЕ КАТЕГОРИИ ==========
 server.get('/api/categories', (req, res) => {
-  db = JSON.parse(fs.readFileSync(dbPath, 'utf-8'));
+  db = loadDb();
   res.json(db.categories || []);
 });
 
 // ========== ПОЛУЧИТЬ ВСЕ ВОЗМОЖНЫЕ ФИЛЬТРЫ ==========
 server.get('/api/filters', (req, res) => {
-  db = JSON.parse(fs.readFileSync(dbPath, 'utf-8'));
+  db = loadDb();
 
   const allSkillsSet = new Set();
   const canTeachSet = new Set();
@@ -202,13 +211,12 @@ server.get('/api/filters', (req, res) => {
 });
 
 // ========== УВЕДОМЛЕНИЯ ==========
-
 server.get('/api/notifications/:userId', (req, res) => {
-  const userId = parseInt(req.params.userId);
+  const userId = req.params.userId;
 
-  db = JSON.parse(fs.readFileSync(dbPath, 'utf-8'));
+  db = loadDb();
 
-  let userNotifications = db.notifications.filter(n => n.userId === userId);
+  let userNotifications = db.notifications.filter(n => n.userid === userId);
   userNotifications.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
   const enriched = userNotifications.map(n => {
@@ -231,12 +239,12 @@ server.get('/api/notifications/:userId', (req, res) => {
 });
 
 server.get('/api/notifications/unread/:userId', (req, res) => {
-  const userId = parseInt(req.params.userId);
+  const userId = req.params.userId;
 
-  db = JSON.parse(fs.readFileSync(dbPath, 'utf-8'));
+  db = loadDb();
 
   const unread = db.notifications
-    .filter(n => n.userId === userId && !n.read)
+    .filter(n => n.userid === userId && !n.read)
     .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
   const enriched = unread.map(n => {
@@ -259,18 +267,18 @@ server.get('/api/notifications/unread/:userId', (req, res) => {
 });
 
 server.get('/api/notifications/unread-count/:userId', (req, res) => {
-  const userId = parseInt(req.params.userId);
+  const userId = req.params.userId;
 
-  db = JSON.parse(fs.readFileSync(dbPath, 'utf-8'));
+  db = loadDb();
 
-  const count = db.notifications.filter(n => n.userId === userId && !n.read).length;
+  const count = db.notifications.filter(n => n.userid === userId && !n.read).length;
   res.json({ userId, unreadCount: count });
 });
 
 server.patch('/api/notifications/:id/read', (req, res) => {
-  const id = parseInt(req.params.id);
+  const id = req.params.id;
 
-  db = JSON.parse(fs.readFileSync(dbPath, 'utf-8'));
+  db = loadDb();
 
   const notification = db.notifications.find(n => n.id === id);
 
@@ -284,11 +292,11 @@ server.patch('/api/notifications/:id/read', (req, res) => {
 });
 
 server.patch('/api/notifications/read-all/:userId', (req, res) => {
-  const userId = parseInt(req.params.userId);
+  const userId = req.params.userId;
 
-  db = JSON.parse(fs.readFileSync(dbPath, 'utf-8'));
+  db = loadDb();
 
-  const userNotifications = db.notifications.filter(n => n.userId === userId && !n.read);
+  const userNotifications = db.notifications.filter(n => n.userid === userId && !n.read);
 
   userNotifications.forEach(n => n.read = true);
   fs.writeFileSync(dbPath, JSON.stringify(db, null, 2));
@@ -299,59 +307,58 @@ server.patch('/api/notifications/read-all/:userId', (req, res) => {
   });
 });
 
-// ========== Лайки ==========
+// ========== ЛАЙКИ ==========
 
 server.post('/api/users/:userId/like', (req, res) => {
   const userId = req.params.userId;
-  const currentUserId = req.body.currentUserId || '1';  // 👈 по умолчанию '1'
-  
-  db = JSON.parse(fs.readFileSync(dbPath, 'utf-8'));
-  
+  const currentUserId = req.body.currentUserId || '1';
+
+  db = loadDb();
+
   const user = db.users.find(u => u.id === userId);
   if (!user) {
     return res.status(404).json({ error: 'Пользователь не найден' });
   }
-  
+
   user.likeCount = (user.likeCount || 0) + 1;
-  
+
   if (!user.likedBy) {
     user.likedBy = [];
   }
   if (!user.likedBy.includes(currentUserId)) {
     user.likedBy.push(currentUserId);
   }
-  
+
   fs.writeFileSync(dbPath, JSON.stringify(db, null, 2));
-  
-  res.json({ 
+
+  res.json({
     message: 'Лайк поставлен',
-    likeCount: user.likeCount 
+    likeCount: user.likeCount
   });
 });
 
-// Убрать лайк
 server.delete('/api/users/:userId/like', (req, res) => {
   const userId = req.params.userId;
-  const currentUserId = req.body.currentUserId || '1';  // 👈 по умолчанию '1'
-  
-  db = JSON.parse(fs.readFileSync(dbPath, 'utf-8'));
-  
+  const currentUserId = req.body.currentUserId || '1';
+
+  db = loadDb();
+
   const user = db.users.find(u => u.id === userId);
   if (!user) {
     return res.status(404).json({ error: 'Пользователь не найден' });
   }
-  
+
   user.likeCount = Math.max(0, (user.likeCount || 0) - 1);
-  
+
   if (user.likedBy) {
     user.likedBy = user.likedBy.filter(id => id !== currentUserId);
   }
-  
+
   fs.writeFileSync(dbPath, JSON.stringify(db, null, 2));
-  
-  res.json({ 
+
+  res.json({
     message: 'Лайк убран',
-    likeCount: user.likeCount 
+    likeCount: user.likeCount
   });
 });
 
@@ -359,20 +366,21 @@ server.delete('/api/users/:userId/like', (req, res) => {
 server.use('/api', router);
 
 server.listen(3001, () => {
-  console.log(' Сервер запущен на http://localhost:3001');
-  console.log(' Доступные эндпоинты:');
-  console.log(' POST   /api/register           - регистрация');
-  console.log(' POST   /api/login              - вход (email, password)');
-  console.log(' GET    /api/users              - список пользователей');
-  console.log(' GET    /api/users/:id          - конкретный пользователь');
-  console.log(' PATCH  /api/users/:id          - обновить профиль');
-  console.log(' POST   /api/users/:userId/like - поставить лайк');
-  console.log(' DELETE /api/users/:userId/like - убрать лайк');
-  console.log(' GET    /api/categories         - все категории');
-  console.log(' GET    /api/filters            - все фильтры');
-  console.log(' GET    /api/notifications/:userId - все уведомления');
-  console.log(' GET    /api/notifications/unread/:userId - непрочитанные');
-  console.log(' GET    /api/notifications/unread-count/:userId - количество');
-  console.log(' PATCH  /api/notifications/:id/read - отметить прочитанным');
-  console.log(' PATCH  /api/notifications/read-all/:userId - все прочитаны');
+  console.log('SkillSwap API Server');
+  console.log('Сервер запущен на http://localhost:3001');
+  console.log('Доступные эндпоинты:');
+  console.log('POST   /api/register           - регистрация');
+  console.log('POST   /api/login              - вход');
+  console.log('GET    /api/users              - список пользователей');
+  console.log('GET    /api/users/:id          - конкретный пользователь');
+  console.log('PATCH  /api/users/:id          - обновить профиль');
+  console.log('POST   /api/users/:userId/like - поставить лайк');
+  console.log('DELETE /api/users/:userId/like - убрать лайк');
+  console.log('GET    /api/categories         - все категории');
+  console.log('GET    /api/filters            - все фильтры');
+  console.log('GET    /api/notifications/:userId - все уведомления');
+  console.log('GET    /api/notifications/unread/:userId - непрочитанные');
+  console.log('GET    /api/notifications/unread-count/:userId - количество');
+  console.log('PATCH  /api/notifications/:id/read - отметить прочитанным');
+  console.log('PATCH  /api/notifications/read-all/:userId - все прочитаны');
 });
