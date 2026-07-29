@@ -80,17 +80,15 @@ export function FilterBlock() {
             )
 
             return (
-              <div key={category.id} className="mb-4 last:mb-0 text-sm">
+              <div key={category.id} className="mb-2 last:mb-0 text-sm">
                 <div
                   onClick={() => toggleCategory(category.id)}
                   className="flex items-center justify-between w-full cursor-pointer group"
                 >
                   <div className="flex items-center">
                     <div
-                      className={`flex h-5 w-5 rounded-sm items-center justify-center mr-3 transition-all duration-200 ${
-                        hasSelectedSub
-                          ? 'bg-[#508826] text-white'
-                          : 'bg-white border border-gray-200 text-gray-300 group-hover:border-gray-400'
+                      className={`flex h-4 w-4 rounded-[4px] items-center justify-center mr-3 transition-all ${
+                        hasSelectedSub ? 'bg-[#ABD27A] text-white' : 'bg-white border border-black'
                       }`}
                     >
                       {hasSelectedSub && (
@@ -140,10 +138,8 @@ export function FilterBlock() {
                             id={subId}
                             checked={isChecked}
                             onCheckedChange={(checked) => handleSubcategoryChange(sub, checked)}
-                            className={`w- h-4 mr-2.5 ${
-                              isChecked
-                                ? 'bg-[#508826] border-[#508826]'
-                                : 'bg-white border-gray-300'
+                            className={`w-4 h-4 mr-2.5 ${
+                              isChecked ? 'bg-[#ABD27A] border-[#ABD27A]' : 'bg-white border-black'
                             } transition-colors duration-200`}
                             style={{
                               color: isChecked ? '#ffffff' : undefined,
@@ -197,7 +193,7 @@ export function FilterBlock() {
 
         <div>
           <Label className="block text-sm font-medium mb-3 text-[#253017]">Город</Label>
-          <div className="grid grid-cols-1 gap-3">
+          <div className="grid grid-cols-1 gap-2">
             {cities.map((name) => {
               const id = `city-${name.toLowerCase()}`
               const isChecked = selectedCities.includes(name)
@@ -212,7 +208,7 @@ export function FilterBlock() {
                         checked ? [...prev, name] : prev.filter((n) => n !== name),
                       )
                     }}
-                    className="w-4 mr-2.5"
+                    className="w-4 h-4 mr-2.5"
                   />
                   <Label htmlFor={id} className="text-sm font-normal">
                     {name}
