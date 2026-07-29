@@ -1,17 +1,16 @@
-import { useState } from 'react'
+import { useState } from "react";
 
-import { Logo } from '@/shared/ui/logo'
-import { Input } from '@/shared/ui/input'
-import { HeaderNav } from '@/components/header-nav'
-import { Button } from '@/shared/ui/button'
-import { NotificationsModal } from '@/components/notifications'
-
-import darkThemeIcon from '@/shared/assets/icons/dark-theme-icon.svg'
-import searchIcon from '@/shared/assets/icons/search-icon.svg'
-import notificationIcon from '@/shared/assets/icons/notification-icon.svg'
+import { HeaderNav } from "@/components/header-nav";
+import { NotificationsModal } from "@/components/notifications";
+import notificationIcon from "@/shared/assets/icons/notification-icon.svg";
+import darkThemeIcon from "@/shared/assets/icons/dark-theme-icon.svg";
+import searchIcon from "@/shared/assets/icons/search-icon.svg";
+import { Button } from "@/shared/ui/button";
+import { Input } from "@/shared/ui/input";
+import { Logo } from "@/shared/ui/logo";
 
 export function Header() {
-  const [isNotificationsOpen, setIsNotificationsOpen] = useState(false)
+  const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
 
   return (
     <div className="flex items-center justify-evenly gap-10 p-8 align-middle">
@@ -24,6 +23,7 @@ export function Header() {
           src={searchIcon}
           className="-translate-y-1/2 absolute top-1/2 left-3 h-4 w-4"
           draggable="false"
+          alt="Поиск"
         />
 
         <Input
@@ -42,7 +42,7 @@ export function Header() {
       </Button>
 
       <Button variant="link" className="h-[48px]">
-        <img src={darkThemeIcon} />
+        <img src={darkThemeIcon} alt="Переключить тему" />
       </Button>
 
       <div className="flex gap-2">
@@ -55,10 +55,11 @@ export function Header() {
         </Button>
       </div>
 
-      <NotificationsModal
-        open={isNotificationsOpen}
-        onClose={() => setIsNotificationsOpen(false)}
-      />
+      {isNotificationsOpen && (
+        <NotificationsModal
+          onClose={() => setIsNotificationsOpen(false)}
+        />
+      )}
     </div>
-  )
+  );
 }

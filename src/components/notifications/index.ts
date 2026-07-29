@@ -1,1 +1,2 @@
-export { NotificationsModal } from './NotificationsModal';
+export { NotificationsModal } from "./NotificationsModal";
+export { NotificationItem } from "./NotificationItem";

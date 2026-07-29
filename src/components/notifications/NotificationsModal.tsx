@@ -1,16 +1,17 @@
 import { useEffect, useState } from "react";
 
-import lightBulbIcon from "@/shared/assets/icons/light-bulb-icon.svg";
 import { Button } from "@/shared/ui/button";
 
+import { NotificationItem } from "./NotificationItem";
 import { notifications as initialNotifications } from "./notifications.data";
 
 type NotificationsModalProps = {
-  open: boolean;
   onClose: () => void;
 };
 
-export function NotificationsModal({ open, onClose }: NotificationsModalProps) {
+export function NotificationsModal({
+  onClose,
+}: NotificationsModalProps) {
   const [notifications, setNotifications] = useState(initialNotifications);
 
   useEffect(() => {
@@ -27,14 +28,20 @@ export function NotificationsModal({ open, onClose }: NotificationsModalProps) {
     };
   }, [onClose]);
 
-  if (!open) return null;
+  const { newNotifications, readNotifications } = notifications.reduce(
+    (acc, notification) => {
+      if (notification.isRead) {
+        acc.readNotifications.push(notification);
+      } else {
+        acc.newNotifications.push(notification);
+      }
 
-  const newNotifications = notifications.filter(
-    (notification) => !notification.isRead,
-  );
-
-  const readNotifications = notifications.filter(
-    (notification) => notification.isRead,
+      return acc;
+    },
+    {
+      newNotifications: [] as typeof notifications,
+      readNotifications: [] as typeof notifications,
+    },
   );
 
   function readAll() {
@@ -59,7 +66,9 @@ export function NotificationsModal({ open, onClose }: NotificationsModalProps) {
         onClick={(event) => event.stopPropagation()}
       >
         <div className="mb-8 flex items-center justify-between">
-          <h2 className="text-2xl font-semibold">Новые уведомления</h2>
+          <h2 className="text-2xl font-semibold">
+            Новые уведомления
+          </h2>
 
           <Button variant="link" onClick={readAll}>
             Прочитать все
@@ -67,21 +76,25 @@ export function NotificationsModal({ open, onClose }: NotificationsModalProps) {
         </div>
 
         <div className="flex flex-col gap-6">
-          {newNotifications.length > 0 ? (
+          {newNotifications.length ? (
             newNotifications.map((notification) => (
               <NotificationItem
-                key={notification.id}
+                key={`new-${notification.id}`}
                 notification={notification}
                 showButton
               />
             ))
           ) : (
-            <p className="text-muted-foreground">Нет новых уведомлений</p>
+            <p className="text-muted-foreground">
+              Нет новых уведомлений
+            </p>
           )}
         </div>
 
         <div className="mt-10 mb-6 flex items-center justify-between">
-          <h3 className="text-xl font-semibold">Просмотренные</h3>
+          <h3 className="text-xl font-semibold">
+            Просмотренные
+          </h3>
 
           <Button variant="link" onClick={clearRead}>
             Очистить
@@ -91,57 +104,11 @@ export function NotificationsModal({ open, onClose }: NotificationsModalProps) {
         <div className="flex flex-col gap-6">
           {readNotifications.map((notification) => (
             <NotificationItem
-              key={notification.id}
+              key={`read-${notification.id}`}
               notification={notification}
             />
           ))}
         </div>
-      </div>
-    </div>
-  );
-}
-
-function NotificationItem({
-  notification,
-  showButton = false,
-}: {
-  notification: {
-    user: string;
-    message: string;
-    date: string;
-  };
-  showButton?: boolean;
-}) {
-  return (
-    <div className="flex gap-4">
-      <div className="flex size-10 shrink-0 items-center justify-center">
-        <img src={lightBulbIcon} alt="" />
-      </div>
-
-      <div className="flex-1">
-        <div className="flex justify-between gap-4">
-          <p className="text-sm">
-            <span className="font-semibold">{notification.user}</span>{" "}
-            {notification.message}
-          </p>
-
-          <span className="text-sm text-muted-foreground">
-            {notification.date}
-          </span>
-        </div>
-
-        <p className="mt-1 text-sm text-muted-foreground">
-          Перейдите в профиль, чтобы обсудить детали
-        </p>
-
-        {showButton && (
-          <Button
-            variant="default"
-            className="mt-4 bg-[#A8D86E] text-black hover:bg-[#9ccc5d]"
-          >
-            Перейти
-          </Button>
-        )}
       </div>
     </div>
   );
