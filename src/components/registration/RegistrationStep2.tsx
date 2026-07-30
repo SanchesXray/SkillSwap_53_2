@@ -23,6 +23,7 @@ import { GENDER_OPTIONS, type Gender } from '@/shared/lib/constants'
 import { fetchCategories, fetchSubcategories } from '@/api/categories'
 import { fetchCities } from '@/api/cities'
 import type { Category, Subcategory } from '@/shared/types'
+import type { IRegisterForm } from './types'
 import ILLUSTRATION_SRC from '../.././../public/images/register-illustration.png'
 
 const fieldClassName = 'h-10 w-full border-[#69735D]'
@@ -47,8 +48,8 @@ interface IRegisterStep2Errors {
 }
 
 interface RegistrationStep2Props {
-  form: IRegisterStep2
-  onChangeForm: <K extends keyof IRegisterStep2>(field: K, value: IRegisterStep2[K]) => void
+  form: IRegisterForm
+  onChangeForm: <K extends keyof IRegisterForm>(field: K, value: IRegisterForm[K]) => void
   onBack: () => void
   onSubmitForm: () => void
 }
@@ -97,7 +98,7 @@ export function RegistrationStep2({
       .catch(() => setCities([]))
   }, [])
 
-  const updateFormField = <K extends keyof IRegisterStep2>(field: K, value: IRegisterStep2[K]) => {
+  const updateFormField = <K extends keyof IRegisterStep2>(field: K, value: IRegisterForm[K]) => {
     onChangeForm(field, value)
     setErrors((currentErrors) => ({
       ...currentErrors,
@@ -145,6 +146,11 @@ export function RegistrationStep2({
 
     return Object.values(nextErrors).every((error) => error.length === 0)
   }
+
+  const visibleSubcategories = useMemo(() => {
+    if (!form.categoryId) return subcategories
+    return subcategories.filter((subcategory) => subcategory.categoryId === form.categoryId)
+  }, [subcategories, form.categoryId])
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -302,7 +308,10 @@ export function RegistrationStep2({
             <Label htmlFor="category">Категория навыка, которому хотите научиться</Label>
             <Select
               value={form.categoryId}
-              onValueChange={(value) => updateFormField('categoryId', value)}
+              onValueChange={(value) => {
+                updateFormField('categoryId', value)
+                updateFormField('subcategoryId', null)
+              }}
             >
               <SelectTrigger
                 id="category"
@@ -362,7 +371,7 @@ export function RegistrationStep2({
                 </SelectValue>
               </SelectTrigger>
               <SelectContent>
-                {subcategories.map((subcategory) => (
+                {visibleSubcategories.map((subcategory) => (
                   <SelectItem key={subcategory.id} value={subcategory.id}>
                     {subcategory.name}
                   </SelectItem>

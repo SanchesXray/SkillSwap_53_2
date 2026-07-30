@@ -156,6 +156,11 @@ export function RegistrationStep3({
               onValueChange={(value) => {
                 updateFormField('skillCategoryId', value)
                 updateFormField('skillSubcategoryId', null)
+                setErrors((currentErrors) => ({
+                  ...currentErrors,
+                  categoryId: '',
+                  subcategoryId: '',
+                }))
               }}
             >
               <SelectTrigger
@@ -195,6 +200,10 @@ export function RegistrationStep3({
                 const subcategory = subcategories.find((item) => item.id === value)
 
                 updateFormField('skillSubcategoryId', value)
+                setErrors((currentErrors) => ({
+                  ...currentErrors,
+                  subcategoryId: '',
+                }))
 
                 if (subcategory) {
                   updateFormField('skillCategoryId', subcategory.categoryId)
