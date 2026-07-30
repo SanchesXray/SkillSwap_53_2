@@ -55,7 +55,7 @@ describe('CatalogSection', () => {
 
   it('показывает "+N" для скрытых тегов "хочет научиться"', () => {
     renderWithRouter(<CatalogSection title="Популярное" users={[mockUsers[0]]} />)
-    // По умолчанию видно 2, у Ивана всего 4 → должно быть +2
+    // По умолчанию видно 2, у Ивана всего 4 ---> должно быть +2
     expect(screen.getByText('+2')).toBeInTheDocument()
   })
 

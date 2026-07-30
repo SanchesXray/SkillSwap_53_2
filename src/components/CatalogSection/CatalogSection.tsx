@@ -1,6 +1,7 @@
 import { FC, ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { cn } from '@/shared/lib/utils'
+import chevronRightIcon from '@/shared/assets/icons/chevron-right-icon.svg'
 import { SkillCardMock } from './SkillCardMock'
 import type { CatalogUser } from './types'
 
@@ -27,6 +28,12 @@ type Props = {
   renderCard?: (user: CatalogUser) => ReactNode
   className?: string
 }
+
+/** Стили кнопки "Смотреть все" — вынесены наружу, чтобы не создавать при каждом рендере. */
+const SHOW_ALL_BASE_CLASSES =
+  'inline-flex items-center gap-space-xs rounded-radius-md border border-border bg-background px-space-md py-space-sm text-size-sm hover:bg-muted transition-colors'
+
+const GRID_CLASSES = 'grid gap-space-md grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
 
 export const CatalogSection: FC<Props> = ({
   title,
@@ -63,14 +70,9 @@ export const CatalogSection: FC<Props> = ({
       ) : visibleUsers.length === 0 ? (
         <p className="text-muted-foreground">{emptyText}</p>
       ) : (
-        <ul
-          className={cn(
-            'grid gap-space-md',
-            'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3',
-          )}
-        >
+        <ul className={GRID_CLASSES}>
           {visibleUsers.map((user) => (
-            <li key={user.id} className="flex">
+            <li key={`${title}-${user.id}`} className="flex">
               {renderCard ? (
                 renderCard(user)
               ) : (
@@ -98,56 +100,31 @@ const ShowAllButton: FC<{ href?: string; onClick?: () => void }> = ({
   const content = (
     <>
       Смотреть все
-      <ChevronRightIcon />
+      <img src={chevronRightIcon} alt="" className="h-4 w-4" />
     </>
   )
 
-  const base =
-    'inline-flex items-center gap-space-xs rounded-radius-md border border-border bg-background px-space-md py-space-sm text-size-sm hover:bg-muted transition-colors'
-
   if (href) {
     return (
-      <Link to={href} className={base}>
+      <Link to={href} className={SHOW_ALL_BASE_CLASSES}>
         {content}
       </Link>
     )
   }
   return (
-    <button type="button" onClick={onClick} className={base}>
+    <button type="button" onClick={onClick} className={SHOW_ALL_BASE_CLASSES}>
       {content}
     </button>
   )
 }
 
 const CardsSkeleton: FC<{ count: number }> = ({ count }) => (
-  <ul
-    className={cn(
-      'grid gap-space-md',
-      'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3',
-    )}
-    aria-hidden="true"
-  >
+  <ul className={GRID_CLASSES} aria-hidden="true">
     {Array.from({ length: count }).map((_, i) => (
       <li
-        key={i}
+        key={`skeleton-${i}`}
         className="h-72 animate-pulse rounded-radius-lg bg-muted/60"
       />
     ))}
   </ul>
-)
-
-const ChevronRightIcon = () => (
-  <svg
-    width="16"
-    height="16"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    <polyline points="9 18 15 12 9 6" />
-  </svg>
 )
