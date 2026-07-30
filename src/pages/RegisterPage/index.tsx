@@ -8,34 +8,12 @@ import { checkCredentials } from '@/features/auth/model/checkCredentials'
 import { saveAuthUser } from '@/features/auth/model/authUtils'
 import { Logo } from '@/shared/ui/logo'
 import { RegistrationStep1 } from '@/components/registration/RegistrationStep1'
-import {
-  RegistrationStep2,
-  type IRegisterStep2,
-} from '@/components/registration/RegistrationStep2'
-import {
-  RegistrationStep3,
-  type IRegisterStep3,
-} from '@/components/registration/RegistrationStep3'
+import { RegistrationStep2 } from '@/components/registration/RegistrationStep2'
+import { RegistrationStep3 } from '@/components/registration/RegistrationStep3'
+import { type IRegisterForm, initialRegisterForm } from '@/components/registration/types'
 
 export default function RegisterPage() {
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [step2Form, setStep2Form] = useState<IRegisterStep2>({
-    avatar: null,
-    name: '',
-    birthDate: null,
-    gender: null,
-    city: null,
-    categoryId: null,
-    subcategoryId: null,
-  })
-  const [step3Form, setStep3Form] = useState<IRegisterStep3>({
-    skillName: '',
-    description: '',
-    categoryId: null,
-    subcategoryId: null,
-    images: [],
-  })
+  const [form, setForm] = useState<IRegisterForm>(initialRegisterForm)
   const [step, setStep] = useState(1)
 
   const [formError, setFormError] = useState('')
@@ -43,12 +21,19 @@ export default function RegisterPage() {
 
   const navigate = useNavigate()
 
+  const updateForm = <K extends keyof IRegisterForm>(field: K, value: IRegisterForm[K]) => {
+    setForm((currentForm) => ({
+      ...currentForm,
+      [field]: value,
+    }))
+  }
+
   const onSubmitStep1 = async () => {
     setFormError('')
     setIsSubmitForm(true)
 
     try {
-      const result = await checkCredentials(email, password)
+      const result = await checkCredentials(form.email, form.password)
 
       if (result.status === 'authorized') {
         saveAuthUser({
@@ -74,33 +59,13 @@ export default function RegisterPage() {
   }
 
   const handleEmailChange = (value: string) => {
-    setEmail(value)
+    updateForm('email', value)
     setFormError('')
   }
 
   const handlePasswordChange = (value: string) => {
-    setPassword(value)
+    updateForm('password', value)
     setFormError('')
-  }
-
-  const handleStep2Change = <K extends keyof IRegisterStep2>(
-    field: K,
-    value: IRegisterStep2[K],
-  ) => {
-    setStep2Form((currentForm) => ({
-      ...currentForm,
-      [field]: value,
-    }))
-  }
-
-  const handleStep3Change = <K extends keyof IRegisterStep3>(
-    field: K,
-    value: IRegisterStep3[K],
-  ) => {
-    setStep3Form((currentForm) => ({
-      ...currentForm,
-      [field]: value,
-    }))
   }
 
   const handleSubmitStep2 = () => {
@@ -108,12 +73,7 @@ export default function RegisterPage() {
   }
 
   const handleSubmitStep3 = () => {
-    console.log('Данные регистрации:', {
-      email,
-      password,
-      ...step2Form,
-      skill: step3Form,
-    })
+    console.log('Данные регистрации:', form)
     navigate(ROUTES.HOME)
   }
 
@@ -138,8 +98,8 @@ export default function RegisterPage() {
 
       {step === 1 && (
         <RegistrationStep1
-          email={email}
-          password={password}
+          email={form.email}
+          password={form.password}
           errorForm={formError}
           isSumbitForm={isSumbitForm}
           onSetEmail={handleEmailChange}
@@ -150,8 +110,8 @@ export default function RegisterPage() {
 
       {step === 2 && (
         <RegistrationStep2
-          form={step2Form}
-          onChangeForm={handleStep2Change}
+          form={form}
+          onChangeForm={updateForm}
           onBack={() => setStep(1)}
           onSubmitForm={handleSubmitStep2}
         />
@@ -159,8 +119,8 @@ export default function RegisterPage() {
 
       {step === 3 && (
         <RegistrationStep3
-          form={step3Form}
-          onChangeForm={handleStep3Change}
+          form={form}
+          onChangeForm={updateForm}
           onBack={() => setStep(2)}
           onSubmitForm={handleSubmitStep3}
         />

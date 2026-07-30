@@ -105,11 +105,6 @@ export function RegistrationStep2({
     }))
   }
 
-  const visibleSubcategories = useMemo(() => {
-    if (!form.categoryId) return []
-    return subcategories.filter((subcategory) => subcategory.categoryId === form.categoryId)
-  }, [subcategories, form.categoryId])
-
   const validateForm = () => {
     const nextErrors: IRegisterStep2Errors = {
       name: '',
@@ -307,10 +302,7 @@ export function RegistrationStep2({
             <Label htmlFor="category">Категория навыка, которому хотите научиться</Label>
             <Select
               value={form.categoryId}
-              onValueChange={(value) => {
-                updateFormField('categoryId', value)
-                updateFormField('subcategoryId', null)
-              }}
+              onValueChange={(value) => updateFormField('categoryId', value)}
             >
               <SelectTrigger
                 id="category"
@@ -347,9 +339,7 @@ export function RegistrationStep2({
               value={form.subcategoryId}
               onValueChange={(value) => {
                 const subcategory = subcategories.find((item) => item.id === value)
-
                 updateFormField('subcategoryId', value)
-
                 if (subcategory) {
                   updateFormField('categoryId', subcategory.categoryId)
                 }
@@ -372,7 +362,7 @@ export function RegistrationStep2({
                 </SelectValue>
               </SelectTrigger>
               <SelectContent>
-                {visibleSubcategories.map((subcategory) => (
+                {subcategories.map((subcategory) => (
                   <SelectItem key={subcategory.id} value={subcategory.id}>
                     {subcategory.name}
                   </SelectItem>

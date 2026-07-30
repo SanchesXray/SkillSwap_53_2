@@ -9,16 +9,9 @@ import { cn } from '@/shared/lib/utils'
 
 import { fetchCategories, fetchSubcategories } from '@/api/categories'
 import type { Category, Subcategory } from '@/shared/types'
+import type { IRegisterForm } from './types'
 
 const fieldClassName = 'h-10 w-full border-[#69735D]'
-
-export interface IRegisterStep3 {
-  skillName: string
-  description: string
-  categoryId: string | null
-  subcategoryId: string | null
-  images: File[]
-}
 
 interface IRegisterStep3Errors {
   skillName: string
@@ -28,8 +21,8 @@ interface IRegisterStep3Errors {
 }
 
 interface RegistrationStep3Props {
-  form: IRegisterStep3
-  onChangeForm: <K extends keyof IRegisterStep3>(field: K, value: IRegisterStep3[K]) => void
+  form: IRegisterForm
+  onChangeForm: <K extends keyof IRegisterForm>(field: K, value: IRegisterForm[K]) => void
   onBack: () => void
   onSubmitForm: () => void
 }
@@ -62,7 +55,7 @@ export function RegistrationStep3({
       .catch(() => setSubcategories([]))
   }, [])
 
-  const updateFormField = <K extends keyof IRegisterStep3>(field: K, value: IRegisterStep3[K]) => {
+  const updateFormField = <K extends keyof IRegisterForm>(field: K, value: IRegisterForm[K]) => {
     onChangeForm(field, value)
     setErrors((currentErrors) => ({
       ...currentErrors,
@@ -104,11 +97,11 @@ export function RegistrationStep3({
       nextErrors.description = 'Добавьте описание навыка'
     }
 
-    if (!form.categoryId) {
+    if (!form.skillCategoryId) {
       nextErrors.categoryId = 'Выберите категорию'
     }
 
-    if (!form.subcategoryId) {
+    if (!form.skillSubcategoryId) {
       nextErrors.subcategoryId = 'Выберите подкатегорию'
     }
 
@@ -118,9 +111,11 @@ export function RegistrationStep3({
   }
 
   const visibleSubcategories = useMemo(() => {
-    if (!form.categoryId) return subcategories
-    return subcategories.filter((subcategory) => subcategory.categoryId === form.categoryId)
-  }, [subcategories, form.categoryId])
+    if (!form.skillCategoryId) return subcategories
+    return subcategories.filter(
+      (subcategory) => subcategory.categoryId === form.skillCategoryId,
+    )
+  }, [subcategories, form.skillCategoryId])
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -157,10 +152,10 @@ export function RegistrationStep3({
           <div className="flex flex-col gap-space-xs">
             <Label htmlFor="category">Категория навыка</Label>
             <Select
-              value={form.categoryId}
+              value={form.skillCategoryId}
               onValueChange={(value) => {
-                updateFormField('categoryId', value)
-                updateFormField('subcategoryId', null)
+                updateFormField('skillCategoryId', value)
+                updateFormField('skillSubcategoryId', null)
               }}
             >
               <SelectTrigger
@@ -195,14 +190,14 @@ export function RegistrationStep3({
           <div className="flex flex-col gap-space-xs">
             <Label htmlFor="subcategory">Подкатегория навыка</Label>
             <Select
-              value={form.subcategoryId}
+              value={form.skillSubcategoryId}
               onValueChange={(value) => {
                 const subcategory = subcategories.find((item) => item.id === value)
 
-                updateFormField('subcategoryId', value)
+                updateFormField('skillSubcategoryId', value)
 
                 if (subcategory) {
-                  updateFormField('categoryId', subcategory.categoryId)
+                  updateFormField('skillCategoryId', subcategory.categoryId)
                 }
               }}
             >
