@@ -13,6 +13,18 @@ export interface Skill {
   createdAt: string
 }
 
+// ─── Category ────────────────────────────────────────────
+export interface Category {
+  id: string
+  name: string
+}
+
+export interface Subcategory {
+  id: string
+  name: string
+  categoryId: string
+}
+
 // ─── User ────────────────────────────────────────────────
 export interface User {
   id: string
