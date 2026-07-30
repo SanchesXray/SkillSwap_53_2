@@ -1,56 +1,63 @@
-import { SubCategory } from "./types";
-import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { fetchSubCategories } from "@/api/subCategories";
-
+import { SubCategory } from './types'
+import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
+import { fetchSubCategories } from '@/api/subCategories'
+import type { RootState } from '@/store'
+import { createCachedSelector } from 're-reselect'
 
 type SubCategoryState = {
-  subCategories: SubCategory[],
-  error: string | null,
+  subCategories: SubCategory[]
+  error: string | null
   isLoading: boolean
 }
 
 const initialState: SubCategoryState = {
   subCategories: [],
   error: '',
-  isLoading: false
+  isLoading: false,
 }
 
 export const getSubCategories = createAsyncThunk(
   'subCategories/getAll',
   async (_, { rejectWithValue }) => {
     try {
-      const data = await fetchSubCategories();
-      return data;
+      const data = await fetchSubCategories()
+      return data
     } catch (err) {
-      return rejectWithValue(err);
+      return rejectWithValue(err)
     }
-  }
+  },
 )
 
 const subCategoriesSlice = createSlice({
   name: 'subCategories',
   initialState,
   reducers: {},
-  selectors:{
+  selectors: {
     selectSubCategories: (state) => state.subCategories,
-    selectSubCategoriesByCategoryId: (state, id) => state.subCategories.filter((item) => item.categoryId === id)
   },
   extraReducers: (builder) => {
     builder
       .addCase(getSubCategories.pending, (state) => {
-        state.isLoading = true;
-        state.error = null;
+        state.isLoading = true
+        state.error = null
       })
       .addCase(getSubCategories.rejected, (state, action) => {
-        state.isLoading = false;
-        state.error = action.payload as string;
+        state.isLoading = false
+        state.error = action.payload as string
       })
       .addCase(getSubCategories.fulfilled, (state, action) => {
-        state.isLoading = false;
-        state.subCategories = action.payload;
-      });
-  }
+        state.isLoading = false
+        state.subCategories = action.payload
+      })
+  },
 })
 
-export default subCategoriesSlice.reducer;
-export const { selectSubCategories, selectSubCategoriesByCategoryId } = subCategoriesSlice.selectors;
+export default subCategoriesSlice.reducer
+export const { selectSubCategories } = subCategoriesSlice.selectors
+export const selectSubCategoriesByCategoryId = createCachedSelector(
+  selectSubCategories,
+  (state: RootState, categoryId: number) => categoryId,
+  (subCategories, categoryId) => subCategories.filter((item) => item.categoryId === categoryId),
+)(
+  (state: RootState, categoryId: number) => categoryId
+)
