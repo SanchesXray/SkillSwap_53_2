@@ -8,7 +8,8 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/shared/ui/dialog'
-import personIcon from '@/shared/assets/icons/person-icon.svg'
+
+const personIcon = '/assets/icons/person-icon.svg'
 
 export function LoginModal() {
   const handleSubmit = () => {

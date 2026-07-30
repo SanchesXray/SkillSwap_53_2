@@ -2,12 +2,6 @@
 
 import * as React from "react"
 import { Link } from 'react-router-dom';
-import businessIcon from "@/shared/assets/icons/nav-icons/business-icon.svg"
-import languagesIcon from "@/shared/assets/icons/nav-icons/languages-icon.svg"
-import homeIcon from "@/shared/assets/icons/nav-icons/home-icon.svg"
-import creativityIcon from "@/shared/assets/icons/nav-icons/creativity-icon.svg"
-import educationIcon from "@/shared/assets/icons/nav-icons/education-icon.svg"
-import healthIcon from "@/shared/assets/icons/nav-icons/health-icon.svg"
 
 import {
   NavigationMenu,
@@ -20,6 +14,12 @@ import {
 } from "@/shared/ui/navigation-menu"
 import clsx from "clsx";
 
+const businessIcon = "/assets/icons/nav-icons/business-icon.svg"
+const languagesIcon = "/assets/icons/nav-icons/languages-icon.svg"
+const homeIcon = "/assets/icons/nav-icons/home-icon.svg"
+const creativityIcon = "/assets/icons/nav-icons/creativity-icon.svg"
+const educationIcon = "/assets/icons/nav-icons/education-icon.svg"
+const healthIcon = "/assets/icons/nav-icons/health-icon.svg"
 
 const categories: { title: string; icon: string; href: string; subcategories?: { title: string; href: string }[]; }[] = [
   {
@@ -282,26 +282,6 @@ function ListItem({
   icon,
   ...props
 }: React.ComponentPropsWithoutRef<"li"> & { href: string, icon: string }) {
-  // return (
-  //   <li {...props}>
-  //     <NavigationMenuLink render={<Link to={href} className="hover:bg-white">
-  //       <div className="grid grid-cols-[2.5rem_1fr] gap-x-2 gap-y-2 text-sm">
-  //         {icon && (
-  //           <img src={icon} alt="" className="col-start-1 row-start-1 size-10 shrink-0" aria-hidden="true" />
-  //         )}
-  //         <div className="col-start-2 row-start-1 self-center leading-none font-normal">
-  //           {title}
-  //         </div>
-
-  //         {children && (
-  //           <div className="col-start-2 row-start-2 line-clamp-2 text-muted-foreground ">
-  //             {children}
-  //           </div>
-  //         )}
-  //       </div>
-  //     </Link>} />
-  //   </li>
-  // )
 
   return (
     <li {...props} className="grid grid-cols-[2.5rem_1fr] gap-x-2 gap-y-2 text-sm">
