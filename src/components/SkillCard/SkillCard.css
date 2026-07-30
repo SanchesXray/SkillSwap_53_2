@@ -1,0 +1,21 @@
+.skill-gallery .swiper-navigation-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.skill-gallery .swiper-button-prev,
+.skill-gallery .swiper-button-next {
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  background-color: var(--muted);
+  color: var(--muted-foreground);
+}
+
+.skill-gallery .swiper-button-prev {
+  left: 16px;
+}
+
+.skill-gallery .swiper-button-next {
+  right: 16px;
+}
