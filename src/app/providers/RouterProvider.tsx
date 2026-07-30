@@ -11,6 +11,7 @@ const FavoritesPage = lazy(() => import('@/pages/FavoritesPage'))
 const CreateSkillPage = lazy(() => import('@/pages/CreateSkillPage'))
 const LoginPage = lazy(() => import('@/pages/LoginPage'))
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
+const ErrorPage = lazy(() => import('@/pages/ServerErrorPage'))
 
 export function AppRouter() {
   return (
@@ -24,6 +25,7 @@ export function AppRouter() {
             <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
             <Route path={ROUTES.FAVORITES} element={<FavoritesPage />} />
             <Route path="*" element={<NotFoundPage />} />
+            <Route path={ROUTES.ERROR} element={<ErrorPage />} />
           </Route>
 
           <Route path={ROUTES.LOGIN} element={<LoginPage />} />
