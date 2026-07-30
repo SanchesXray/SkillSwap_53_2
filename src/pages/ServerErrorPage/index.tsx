@@ -1,7 +1,8 @@
 import { Button } from '@/shared/ui/button'
-import errorImage from '@/shared/assets/icons/page-error-500.svg'
 import { useNavigate } from 'react-router-dom'
 import { ROUTES } from '@/shared/lib/constants';
+
+const errorImage = '/assets/icons/page-error-500.svg'
 
 export default function CreateErrorPage() {
   const navigate = useNavigate();

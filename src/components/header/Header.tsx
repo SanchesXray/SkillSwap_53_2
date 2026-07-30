@@ -2,8 +2,9 @@ import { Logo } from '@/shared/ui/logo'
 import { Input } from '@/shared/ui/input'
 import { HeaderNav } from '@/components/header-nav'
 import { Button } from '@/shared/ui/button'
-import darkThemeIcon from '@/shared/assets/icons/dark-theme-icon.svg'
-import searchIcon from '@/shared/assets/icons/search-icon.svg'
+
+const darkThemeIcon = "/assets/icons/dark-theme-icon.svg";
+const searchIcon = "/assets/icons/search-icon.svg";
 
 export function Header() {
   return (
