@@ -1,4 +1,3 @@
-
 'use client'
 
 import { Label } from '@/shared/ui/label'
@@ -100,7 +99,7 @@ export function FilterBlock() {
   const displayedCities = isCitiesExpanded ? cities : cities.slice(0, 5)
 
   return (
-    <div className="mb-16 p-6 bg-white shadow-sm w-[324px] ml-9">
+    <div className="mb-16 p-6 bg-white w-[324px] ml-9">
       <h2 className="text-xl mb-6 text-[#253017]">Фильтры</h2>
 
       <div className="grid grid-cols-1 gap-8">
@@ -169,24 +168,17 @@ export function FilterBlock() {
                     <span>{category.label}</span>
                   </div>
 
-                  <div
-                    className={`flex items-center justify-center h-4 w-4 transition-transform duration-300 ${
-                      isOpen ? 'rotate-180' : ''
-                    }`}
-                  >
-                    <svg
-                      width="16"
-                      height="8"
-                      viewBox="0 0 16 8"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        d="M8 7.93539C7.35391 7.93539 6.70782 7.68618 6.21863 7.197L0.20075 1.17912C-0.0669166 0.91145 -0.0669166 0.468416 0.20075 0.20075C0.468416 -0.0669166 0.911451 -0.0669166 1.17912 0.20075L7.197 6.21863C7.64003 6.66167 8.35997 6.66167 8.803 6.21863L14.8209 0.20075C15.0885 -0.0669166 15.5316 -0.0669166 15.7992 0.20075C16.0669 0.468416 16.0669 0.91145 15.7992 1.17912L9.78137 7.197C9.29218 7.68618 8.64609 7.93539 8 7.93539Z"
-                        fill="#253017"
-                      />
-                    </svg>
-                  </div>
+                  <img
+                    src="/assets/Vector.svg"
+                    alt="Развернуть категорию"
+                    width={16}
+                    height={8}
+                    className="block"
+                    style={{
+                      transform: isOpen ? 'rotate(180deg)' : 'none',
+                      transition: 'transform 0.3s ease',
+                    }}
+                  />
                 </div>
 
                 {isOpen && (
@@ -224,19 +216,7 @@ export function FilterBlock() {
 
           <div className="mt-2 flex items-center gap-1.5 text-[#508826] text-sm cursor-pointer">
             <span>Все категории</span>
-            <svg
-              width="16"
-              height="8"
-              viewBox="0 0 16 8"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              className="block"
-            >
-              <path
-                d="M8 7.93539C7.35391 7.93539 6.70782 7.68618 6.21863 7.197L0.20075 1.17912C-0.0669166 0.91145 -0.0669166 0.468416 0.20075 0.20075C0.468416 -0.0669166 0.911451 -0.0669166 1.17912 0.20075L7.197 6.21863C7.64003 6.66167 8.35997 6.66167 8.803 6.21863L14.8209 0.20075C15.0885 -0.0669166 15.5316 -0.0669166 15.7992 0.20075C16.0669 0.468416 16.0669 0.91145 15.7992 1.17912L9.78137 7.197C9.29218 7.68618 8.64609 7.93539 8 7.93539Z"
-                fill="#253017"
-              />
-            </svg>
+            <img src="/assets/Vector.svg" alt="Стрелка" width={16} height={8} className="block" />
           </div>
         </div>
 
@@ -301,19 +281,16 @@ export function FilterBlock() {
             className="mt-2 inline-flex items-center gap-1.5 text-[#508826] text-sm cursor-pointer"
           >
             <span>Все города</span>
-            <svg
-              width="16"
-              height="8"
-              viewBox="0 0 16 8"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              className={`transition-transform duration-200 ${isCitiesExpanded ? 'rotate-180' : ''}`}
-            >
-              <path
-                d="M8 7.93539C7.35391 7.93539 6.70782 7.68618 6.21863 7.197L0.20075 1.17912C-0.0669166 0.91145 -0.0669166 0.468416 0.20075 0.20075C0.468416 -0.0669166 0.911451 -0.0669166 1.17912 0.20075L7.197 6.21863C7.64003 6.66167 8.35997 6.66167 8.803 6.21863L14.8209 0.20075C15.0885 -0.0669166 15.5316 -0.0669166 15.7992 0.20075C16.0669 0.468416 16.0669 0.91145 15.7992 1.17912L9.78137 7.197C9.29218 7.68618 8.64609 7.93539 8 7.93539Z"
-                fill="#253017"
-              />
-            </svg>
+            <img
+              src="/assets/Vector.svg"
+              alt="Развернуть города"
+              width={16}
+              height={8}
+              className="block transition-transform duration-200"
+              style={{
+                transform: isCitiesExpanded ? 'rotate(180deg)' : 'none',
+              }}
+            />
           </button>
         </div>
       </div>
