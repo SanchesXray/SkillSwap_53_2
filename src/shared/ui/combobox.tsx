@@ -21,7 +21,7 @@ function ComboboxInput({ className, ...props }: ComboboxPrimitive.Input.Props) {
     <ComboboxPrimitive.Input
       data-slot="combobox-input"
       className={cn(
-        'h-10 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 pr-14 text-base outline-none transition-colors',
+        'h-12 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 pr-14 text-base outline-none transition-colors',
         'placeholder:text-muted-foreground',
         'focus:outline-none focus:border-ring',
         className,

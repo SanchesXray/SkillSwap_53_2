@@ -84,55 +84,59 @@ export function RegistrationStep1({
       title="Добро пожаловать в SkillSwap!"
       description="Присоединяйтесь к SkillSwap и обменивайтесь знаниями и навыками с другими людьми"
     >
-      <form className="mx-auto flex w-full max-w-md flex-col gap-space-md" onSubmit={handleSubmit}>
-        <div className="flex flex-col gap-space-xs">
-          <Label htmlFor="email">Email</Label>
-          <Input
-            id="email"
-            type="text"
-            autoComplete="email"
-            placeholder="Введите email"
-            className={cn('h-10 border-[#69735D]', emailError && 'border-destructive')}
-            value={email}
-            onChange={handleEmailChange}
-          />
-          {emailError && <span className="text-caption text-destructive">{emailError}</span>}
-        </div>
-
-        <div className="flex flex-col gap-space-xs">
-          <Label htmlFor="password">Пароль</Label>
-          <div className="relative">
+      <form className="mx-auto flex w-full max-w-md flex-col gap-8" onSubmit={handleSubmit}>
+        <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="email">Email</Label>
             <Input
-              id="password"
-              type={showPassword ? 'text' : 'password'}
-              autoComplete="new-password"
-              placeholder="Придумайте надёжный пароль"
-              value={password}
-              onChange={handlePasswordChange}
-              className={cn('h-10 border-[#69735D]', passwordError && 'border-destructive')}
+              id="email"
+              type="text"
+              autoComplete="email"
+              placeholder="Введите email"
+              className={emailError && 'border-destructive'}
+              value={email}
+              onChange={handleEmailChange}
             />
-            <button
-              type="button"
-              onClick={() => setShowPassword((value) => !value)}
-              className="absolute top-1/2 right-2.5 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-              aria-label={showPassword ? 'Скрыть пароль' : 'Показать пароль'}
-            >
-              {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
-            </button>
+            {emailError && <span className="text-caption text-destructive">{emailError}</span>}
           </div>
-          {passwordError ? (
-            <span className="text-caption text-destructive">{passwordError}</span>
-          ) : (
-            <span className="caption">Пароль должен содержать не менее 8 знаков</span>
-          )}
-        </div>
 
-        {errorForm && <p className="text-caption text-destructive">{errorForm}</p>}
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="password">Пароль</Label>
+            <div className="relative">
+              <Input
+                id="password"
+                type={showPassword ? 'text' : 'password'}
+                autoComplete="new-password"
+                placeholder="Придумайте надёжный пароль"
+                value={password}
+                onChange={handlePasswordChange}
+                className={passwordError && 'border-destructive'}
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((value) => !value)}
+                className="absolute top-1/2 right-5 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                aria-label={showPassword ? 'Скрыть пароль' : 'Показать пароль'}
+              >
+                {showPassword ? <EyeOff className="size-6" /> : <Eye className="size-6" />}
+              </button>
+            </div>
+            {passwordError ? (
+              <span className="text-caption text-destructive">{passwordError}</span>
+            ) : (
+              <span className="caption text-[#253017]">
+                Пароль должен содержать не менее 8 знаков
+              </span>
+            )}
+            {errorForm && <p className="text-caption text-destructive">{errorForm}</p>}
+          </div>
+        </div>
 
         <Button
           type="submit"
           disabled={isSumbitForm}
-          className="mt-auto h-10 w-full justify-center"
+          className="w-full"
+          size="lg"
         >
           {isSumbitForm ? 'Проверяем...' : 'Далее'}
         </Button>

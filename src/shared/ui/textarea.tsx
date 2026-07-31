@@ -9,8 +9,8 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, React.ComponentProps<'tex
         ref={ref}
         data-slot="textarea"
         className={cn(
-          'min-h-20 w-full resize-none rounded-lg border border-input bg-transparent px-2.5 py-2 text-base outline-none transition-colors shadow-none',
-          'placeholder:text-muted-foreground',
+          'min-h-20 w-full resize-none rounded-lg border border-input bg-transparent px-5 py-3 text-base outline-none transition-colors shadow-none',
+          'placeholder:text-base placeholder:text-muted-foreground',
           'focus:outline-none focus:border-ring focus:shadow-[0_0_0_3px_rgba(0,0,0,0.08)]',
           'focus-visible:outline-none',
           'aria-invalid:border-destructive',

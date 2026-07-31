@@ -27,8 +27,6 @@ import type { IRegisterForm } from './types'
 import ILLUSTRATION_SRC from '../.././../public/images/register-illustration.png'
 import { RegistrationContentWrapper } from './RegistrationContentWrapper'
 
-const fieldClassName = 'h-10 w-full border-[#69735D]'
-
 export interface IRegisterStep2 {
   avatar: File | null
   name: string
@@ -219,7 +217,7 @@ export function RegistrationStep2({
             value={form.name}
             onChange={(event) => updateFormField('name', event.target.value)}
             aria-invalid={!!errors.name}
-            className={cn(fieldClassName, errors.name && 'border-destructive')}
+            className={cn(errors.name && 'border-destructive')}
           />
           {errors.name && <span className="text-caption text-destructive">{errors.name}</span>}
         </div>
@@ -249,7 +247,6 @@ export function RegistrationStep2({
                 id="gender"
                 aria-invalid={!!errors.gender}
                 className={cn(
-                  fieldClassName,
                   'justify-between',
                   errors.gender && 'border-destructive',
                 )}
@@ -286,7 +283,7 @@ export function RegistrationStep2({
                 id="city"
                 placeholder="Не указан"
                 aria-invalid={!!errors.city}
-                className={cn(fieldClassName, errors.city && 'border-destructive')}
+                className={cn(errors.city && 'border-destructive')}
               />
               <ComboboxActions>
                 <ComboboxClear />
@@ -320,7 +317,6 @@ export function RegistrationStep2({
               id="category"
               aria-invalid={!!errors.categoryId}
               className={cn(
-                fieldClassName,
                 'justify-between',
                 errors.categoryId && 'border-destructive',
               )}
@@ -360,7 +356,6 @@ export function RegistrationStep2({
               id="subcategory"
               aria-invalid={!!errors.subcategoryId}
               className={cn(
-                fieldClassName,
                 'justify-between',
                 errors.subcategoryId && 'border-destructive',
               )}

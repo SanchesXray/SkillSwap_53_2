@@ -53,7 +53,7 @@ export function DatePicker({
         type="button"
         aria-invalid={ariaInvalid}
         className={cn(
-          'flex h-10 w-full items-center justify-between rounded-lg border border-input bg-transparent px-2.5 text-base outline-none transition-colors',
+          'flex h-12 w-full items-center justify-between rounded-lg border border-input bg-transparent px-2.5 text-base outline-none transition-colors',
           'focus-visible:border-ring',
           ariaInvalid && 'border-destructive',
           className,

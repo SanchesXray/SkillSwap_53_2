@@ -13,8 +13,6 @@ import type { IRegisterForm } from './types'
 import { RegistrationContentWrapper } from './RegistrationContentWrapper'
 import RegistrationImage from '../../../public/images/register-illustration.png'
 
-const fieldClassName = 'h-10 w-full border-[#69735D]'
-
 interface IRegisterStep3Errors {
   skillName: string
   description: string
@@ -144,7 +142,7 @@ export function RegistrationStep3({
             value={form.skillName}
             onChange={(event) => updateFormField('skillName', event.target.value)}
             aria-invalid={!!errors.skillName}
-            className={cn(fieldClassName, errors.skillName && 'border-destructive')}
+            className={errors.skillName && 'border-destructive'}
           />
           {errors.skillName && (
             <span className="text-caption text-destructive">{errors.skillName}</span>
@@ -169,7 +167,6 @@ export function RegistrationStep3({
               id="category"
               aria-invalid={!!errors.categoryId}
               className={cn(
-                fieldClassName,
                 'justify-between',
                 errors.categoryId && 'border-destructive',
               )}
@@ -216,7 +213,6 @@ export function RegistrationStep3({
               id="subcategory"
               aria-invalid={!!errors.subcategoryId}
               className={cn(
-                fieldClassName,
                 'justify-between',
                 errors.subcategoryId && 'border-destructive',
               )}
