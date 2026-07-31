@@ -1,5 +1,5 @@
 import { Header } from '@/components/header'
-import { FilterBlock } from '@/components/filter-block'
+import { Footer } from '@/components/footer'
 import { Outlet } from 'react-router-dom'
 
 export function Layout() {
@@ -7,7 +7,7 @@ export function Layout() {
     <div className="flex flex-col min-h-screen">
       <Header />
       <Outlet />
-      <FilterBlock />
+      <Footer />
     </div>
   )
 }
