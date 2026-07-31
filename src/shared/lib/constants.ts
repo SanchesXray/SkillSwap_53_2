@@ -6,6 +6,7 @@ export const ROUTES = {
   CREATE: '/create',
   LOGIN: '/login',
   REGISTER: '/register',
+  ERROR: '/error'
 } as const
 
 /** Простая проверка формата email для валидации форм */

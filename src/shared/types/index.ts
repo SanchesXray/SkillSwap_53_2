@@ -17,6 +17,9 @@ export interface Skill {
 export interface Category {
   id: string
   name: string
+  label: string
+  icon?: string
+  color?: string
 }
 
 export interface Subcategory {
@@ -54,3 +57,9 @@ export interface AuthUser {
   email: string
   token: string
 }
+
+// ─── Legacy aliases for category slices ─────────────────────────────────────
+export interface SubCategory extends Subcategory {
+  label: string
+}
+

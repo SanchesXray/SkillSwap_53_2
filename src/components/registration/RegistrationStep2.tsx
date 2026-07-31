@@ -293,8 +293,8 @@ export function RegistrationStep2({
             <ComboboxContent>
               <ComboboxEmpty>Город не найден</ComboboxEmpty>
               <ComboboxList>
-                {(city: string) => (
-                  <ComboboxItem key={city} value={city}>
+                {(city: string, index: number) => (
+                  <ComboboxItem key={`city-${city}-${index}`} value={city}>
                     {city}
                   </ComboboxItem>
                 )}

@@ -1,8 +1,38 @@
 [
-  { "id": "business", "name": "Бизнес и карьера" },
-  { "id": "creativity", "name": "Творчество и искусство" },
-  { "id": "languages", "name": "Иностранные языки" },
-  { "id": "education", "name": "Образование и развитие" },
-  { "id": "home", "name": "Дом и уют" },
-  { "id": "health", "name": "Здоровье и лайфстайл" }
+  {
+    "id": 1,
+    "icon": "/icons/categories/business.svg",
+    "color": "#EEE7F7",
+    "label": "Бизнес и карьера"
+  },
+  {
+    "id": 2,
+    "icon": "/icons/categories/palette.svg",
+    "color": "#F7E7F2",
+    "label": "Творчество и искусство"
+  },
+  {
+    "id": 3,
+    "icon": "/icons/categories/global.svg",
+    "color": "#EBE5C5",
+    "label": "Иностранные языки"
+  },
+  {
+    "id": 4,
+    "icon": "/icons/categories/book.svg",
+    "color": "#E7F2F6",
+    "label": "Образование и развитие"
+  },
+  {
+    "id": 5,
+    "icon": "/icons/categories/home.svg",
+    "color": "#F7EBE5",
+    "label": "Дом и уют"
+  },
+  {
+    "id": 6,
+    "icon": "/icons/categories/lifestyle.svg",
+    "color": "#E9F7E7",
+    "label": "Здоровье и лайфстайл"
+  }
 ]
