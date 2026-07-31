@@ -14,6 +14,21 @@ export interface Skill {
   createdAt: string;
 }
 
+// ─── Category ────────────────────────────────────────────
+export interface Category {
+  id: string
+  name: string
+  label: string
+  icon?: string
+  color?: string
+}
+
+export interface Subcategory {
+  id: string
+  name: string
+  categoryId: string
+}
+
 // ─── User ────────────────────────────────────────────────
 export interface User {
   id: string;
@@ -101,74 +116,8 @@ export interface AuthUser {
   token: string;
 }
 
-// ─── SubCategory ────────────────────────────────────────────
-export interface SubCategory {
-  id: string;
-  name: string;
-}
-
-// ─── Category ────────────────────────────────────────────
-export interface Category {
-  id: string;
-  title: string;
-  icon: string;
-  color: string;
-  href: string;
-  subcategories: SubCategory[];
-}
-
-// ─── Swap Request ────────────────────────────────────────
-export type RequestStatus = 'pending' | 'accepted' | 'rejected' | 'inProgress' | 'done';
-
-export interface SwapRequest {
-  id: string;
-  skillId: string;
-  fromUserId: string;
-  toUserId: string;
-  status: RequestStatus;
-  createdAt: string;
-  updatedAt: string;
-}
-
-// ─── Notification ────────────────────────────────────────
-export type NotificationType = 'offer' | 'accept' | 'reject' | 'complete' | 'message';
-
-export interface Notification {
-  id: string;
-  userid: string;
-  fromUserId: string;
-  type: NotificationType;
-  message: string;
-  details: string;
-  read: boolean;
-  createdAt: string;
-  fromUser?: {
-    id: string;
-    name: string;
-    avatarUrl: string | null;
-  };
-}
-
-// ─── NotificationResponse ───────────────────────────────
-export interface NotificationResponse {
-  items: Notification[];
-  total: number;
-  unreadCount: number;
-}
-
-// ─── Filters ─────────────────────────────────────────────
-export interface UserFilters {
-  gender?: 'Мужской' | 'Женский';
-  location?: string;
-  canTeach?: string;
-  wantToLearn?: string;
-  category?: string;
-  q?: string;
-}
-
-// ─── City ─────────────────────────────────────────────
-export interface City {
-  id: string;
-  name: string;
+// ─── Legacy aliases for category slices ─────────────────────────────────────
+export interface SubCategory extends Subcategory {
+  label: string
 }
 

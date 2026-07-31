@@ -9,6 +9,9 @@ export const ROUTES = {
   ERROR: '/error'
 } as const
 
+/** Простая проверка формата email для валидации форм */
+export const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
 export const SKILL_CATEGORIES = [
   'Программирование',
   'Дизайн',
@@ -27,3 +30,11 @@ export const LOCAL_STORAGE_KEYS = {
   REQUESTS: 'skillswap_requests',
   THEME: 'skillswap_theme',
 } as const
+
+export const GENDER_OPTIONS = [
+  { value: 'unspecified', label: 'Не указан' },
+  { value: 'male', label: 'Мужской' },
+  { value: 'female', label: 'Женский' },
+] as const
+
+export type Gender = (typeof GENDER_OPTIONS)[number]['value']

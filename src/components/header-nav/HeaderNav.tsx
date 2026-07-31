@@ -1,4 +1,4 @@
-"use client"
+'use client'
 
 import * as React from "react"
 import { Link } from 'react-router-dom';
@@ -27,21 +27,45 @@ export function HeaderNav({ className }: { className?: string }) {
     const categories = useAppSelector(selectCategories);
 
   return (
-    <NavigationMenu className={clsx("text-body font-normal", className)}>
+    <NavigationMenu className={clsx('text-body font-normal', className)}>
       <NavigationMenuList>
         <NavigationMenuItem>
-          <NavigationMenuLink className={clsx(navigationMenuTriggerStyle(), "hidden md:flex")} render={<Link to="/">О проекте</Link>} />
+          <NavigationMenuLink
+            className={clsx(navigationMenuTriggerStyle(), 'hidden md:flex')}
+            render={<Link to="/">О проекте</Link>}
+          />
         </NavigationMenuItem>
 
         <NavigationMenuItem>
           <NavigationMenuTrigger>Все навыки</NavigationMenuTrigger>
-          <NavigationMenuContent >
-            <div className='grid grid-cols-2 gap-10 p-15'>
-              {categories.map((category) => <CategoryBlock key={category.id} category={category}></CategoryBlock>)}
-            </div>
+          <NavigationMenuContent>
+            <ul className="grid w-[800px] gap-2 md:w-[900px] md:grid-cols-2 lg:w-[1100px]">
+              {categories.map((category) => (
+                <ListItem
+                  key={category.title}
+                  title={category.title}
+                  href={category.href}
+                  icon={category.icon}
+                >
+                  {category.subcategories && (
+                    <ul className="flex flex-col gap-[12px]">
+                      {category.subcategories.map((subcategory) => (
+                        <li key={subcategory.title}>
+                          <Link
+                            to={subcategory.href}
+                            className="text-sm text-muted-foreground hover:text-foreground"
+                          >
+                            {subcategory.title}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </ListItem>
+              ))}
+            </ul>
           </NavigationMenuContent>
         </NavigationMenuItem>
-
       </NavigationMenuList>
     </NavigationMenu>
   )

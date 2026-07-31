@@ -18,6 +18,7 @@ export function Header() {
       <Button variant="link" className="h-[48px]">
         <img src={darkThemeIcon} />
       </Button>
+
       <div className="flex gap-2">
         <Button variant="outline" className="h-[48px] p-5">
           Войти
