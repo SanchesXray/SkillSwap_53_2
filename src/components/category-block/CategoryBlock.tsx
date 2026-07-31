@@ -1,9 +1,7 @@
 import { Category } from '@/shared/types'
 import { FC } from 'react'
 import { useAppSelector } from '@/store/hooks'
-import {
-  selectSubCategoriesByCategoryId,
-} from '@/entities/subCategories/model/subCategoriesSlice'
+import { selectSubCategoriesByCategoryId } from '@/entities/subCategories/model/subCategoriesSlice'
 
 type categoryBlockProps = {
   category: Category

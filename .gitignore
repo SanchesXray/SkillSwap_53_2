@@ -35,3 +35,8 @@ pnpm-debug.log*
 # OS
 .DS_Store
 Thumbs.db
+
+# Сгенерированные данные
+server/db.json
+server/data/*.json
+!server/data/.gitkeep
