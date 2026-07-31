@@ -11,7 +11,7 @@ import { fetchCategories, fetchSubcategories } from '@/api/categories'
 import type { Category, Subcategory } from '@/shared/types'
 import type { IRegisterForm } from './types'
 import { RegistrationContentWrapper } from './RegistrationContentWrapper'
-import RegistrationImage from '../../../public/images/register-illustration.png'
+import RegistrationImage from '../../../public/images/registration-step-3-image.png'
 
 interface IRegisterStep3Errors {
   skillName: string

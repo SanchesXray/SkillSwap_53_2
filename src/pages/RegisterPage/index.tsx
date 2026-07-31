@@ -74,7 +74,7 @@ export default function RegisterPage() {
 
   const handleSubmitStep3 = () => {
     console.log('Данные регистрации:', form)
-    navigate(ROUTES.HOME)
+    setStep(4)
   }
 
   return (

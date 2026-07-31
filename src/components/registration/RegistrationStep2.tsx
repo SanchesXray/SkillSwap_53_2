@@ -24,7 +24,7 @@ import { fetchCategories, fetchSubcategories } from '@/api/categories'
 import { fetchCities } from '@/api/cities'
 import type { Category, Subcategory } from '@/shared/types'
 import type { IRegisterForm } from './types'
-import ILLUSTRATION_SRC from '../.././../public/images/register-illustration.png'
+import RegistrationImage from '../../../public/images/registration-step-2-image.png'
 import { RegistrationContentWrapper } from './RegistrationContentWrapper'
 
 export interface IRegisterStep2 {
@@ -161,7 +161,7 @@ export function RegistrationStep2({
 
   return (
     <RegistrationContentWrapper
-      image={ILLUSTRATION_SRC}
+      image={RegistrationImage}
       title="Расскажите немного о себе"
       description="Это поможет другим людям лучше вас узнать, чтобы выбрать для обмена"
     >
