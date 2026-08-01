@@ -1,8 +1,8 @@
-import type { 
-  SafeUser, 
-  RegisterData, 
-  UserFilters, 
-  Category,
+import type {
+  SafeUser,
+  RegisterData,
+  UserFilters,
+  CategoryWithSubcategories,
   User,
   City,
 } from '@/shared/types'
@@ -160,7 +160,7 @@ export const updateUser = async (id: string, updates: Partial<User>): Promise<Sa
   }
 };
 
-export const getCategories = async (): Promise<Category[]> => {
+export const getCategories = async (): Promise<CategoryWithSubcategories[]> => {
   try {
     const response = await fetch(`${API_URL}/categories`);
 

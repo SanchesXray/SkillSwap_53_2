@@ -4,24 +4,8 @@ import { Label } from '@/shared/ui/label'
 import { RadioGroup, RadioGroupItem } from '@/shared/ui/radio-group'
 import { Checkbox } from '@/shared/ui/checkbox'
 import { useState, useEffect } from 'react'
-
-interface City {
-  id: number
-  name: string
-}
-
-interface Category {
-  id: number
-  icon: string
-  color: string
-  label: string
-}
-
-interface SubCategory {
-  id: number
-  label: string
-  categoryId: number
-}
+import { getCategories, getCities } from '@/api/userApi'
+import type { CategoryWithSubcategories, City } from '@/shared/types'
 
 type RoleOption = 'all' | 'learn' | 'teach'
 type GenderOption = 'any' | 'male' | 'female'
@@ -31,36 +15,22 @@ export function FilterBlock() {
   const [gender, setGender] = useState<GenderOption>('any')
   const [selectedCategories, setSelectedCategories] = useState<string[]>([])
   const [selectedCities, setSelectedCities] = useState<string[]>([])
-  const [openCategories, setOpenCategories] = useState<number[]>([])
+  const [openCategories, setOpenCategories] = useState<string[]>([])
 
   const [isCitiesExpanded, setIsCitiesExpanded] = useState<boolean>(false)
 
   const [cities, setCities] = useState<City[]>([])
-  const [categories, setCategories] = useState<Category[]>([])
-  const [subCategories, setSubCategories] = useState<SubCategory[]>([])
+  const [categories, setCategories] = useState<CategoryWithSubcategories[]>([])
   const [isLoading, setIsLoading] = useState<boolean>(true)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     const loadData = async () => {
       try {
-        const [citiesRes, categoriesRes, subCategoriesRes] = await Promise.all([
-          fetch('/db/city.json'),
-          fetch('/db/categories.json'),
-          fetch('/db/subCategories.json'),
-        ])
-
-        if (!citiesRes.ok || !categoriesRes.ok || !subCategoriesRes.ok) {
-          throw new Error('Не удалось загрузить данные фильтра')
-        }
-
-        const citiesData = await citiesRes.json()
-        const categoriesData = await categoriesRes.json()
-        const subCategoriesData = await subCategoriesRes.json()
+        const [citiesData, categoriesData] = await Promise.all([getCities(), getCategories()])
 
         setCities(citiesData)
         setCategories(categoriesData)
-        setSubCategories(subCategoriesData)
       } catch (e) {
         console.error(e)
         setError('Не удалось загрузить данные фильтров')
@@ -72,15 +42,15 @@ export function FilterBlock() {
     loadData()
   }, [])
 
-  const toggleCategory = (id: number) => {
+  const toggleCategory = (id: string) => {
     setOpenCategories((prev) => (prev.includes(id) ? prev.filter((c) => c !== id) : [...prev, id]))
   }
 
-  const handleSubcategoryChange = (label: string, checked: boolean) => {
+  const handleSubcategoryChange = (name: string, checked: boolean) => {
     if (checked) {
-      setSelectedCategories((prev) => [...prev, label])
+      setSelectedCategories((prev) => [...prev, name])
     } else {
-      setSelectedCategories((prev) => prev.filter((l) => l !== label))
+      setSelectedCategories((prev) => prev.filter((l) => l !== name))
     }
   }
 
@@ -136,9 +106,9 @@ export function FilterBlock() {
 
           {categories.map((category) => {
             const isOpen = openCategories.includes(category.id)
-            const categorySubs = subCategories.filter((sub) => sub.categoryId === category.id)
+            const categorySubs = category.subcategories
             const hasSelectedSub = categorySubs.some((sub) =>
-              selectedCategories.includes(sub.label),
+              selectedCategories.includes(sub.name),
             )
 
             return (
@@ -165,7 +135,7 @@ export function FilterBlock() {
                         </svg>
                       )}
                     </div>
-                    <span>{category.label}</span>
+                    <span>{category.title}</span>
                   </div>
 
                   <img
@@ -185,7 +155,7 @@ export function FilterBlock() {
                   <div className="mt-3 pl-6 space-y-2">
                     {categorySubs.map((sub) => {
                       const subId = `sub-${sub.id}`
-                      const isChecked = selectedCategories.includes(sub.label)
+                      const isChecked = selectedCategories.includes(sub.name)
 
                       return (
                         <div key={subId} className="flex items-center cursor-pointer">
@@ -193,7 +163,7 @@ export function FilterBlock() {
                             id={subId}
                             checked={isChecked}
                             onCheckedChange={(checked) =>
-                              handleSubcategoryChange(sub.label, checked)
+                              handleSubcategoryChange(sub.name, checked)
                             }
                             className={`w-4 h-4 mr-2.5 ${
                               isChecked ? 'bg-[#ABD27A] border-[#ABD27A]' : 'bg-white border-black'
@@ -203,7 +173,7 @@ export function FilterBlock() {
                             }}
                           />
                           <Label htmlFor={subId} className="text-sm font-normal">
-                            {sub.label}
+                            {sub.name}
                           </Label>
                         </div>
                       )

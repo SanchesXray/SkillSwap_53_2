@@ -7,8 +7,8 @@ import { Textarea } from '@/shared/ui/textarea'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select'
 import { cn } from '@/shared/lib/utils'
 
-import { fetchCategories, fetchSubcategories } from '@/api/categories'
-import type { Category, Subcategory } from '@/shared/types'
+import { getCategories } from '@/api/userApi'
+import type { CategoryWithSubcategories } from '@/shared/types'
 import type { IRegisterForm } from './types'
 import { RegistrationContentWrapper } from './RegistrationContentWrapper'
 import RegistrationImage from '../../../public/images/registration-step-3-image.png'
@@ -40,19 +40,15 @@ export function RegistrationStep3({
     subcategoryId: '',
   })
 
-  const [categories, setCategories] = useState<Category[]>([])
-  const [subcategories, setSubcategories] = useState<Subcategory[]>([])
+  const [categories, setCategories] = useState<CategoryWithSubcategories[]>([])
   const [isDraggingOver, setIsDraggingOver] = useState(false)
 
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
-    fetchCategories()
+    getCategories()
       .then(setCategories)
       .catch(() => setCategories([]))
-    fetchSubcategories()
-      .then(setSubcategories)
-      .catch(() => setSubcategories([]))
   }, [])
 
   const updateFormField = <K extends keyof IRegisterForm>(field: K, value: IRegisterForm[K]) => {
@@ -109,6 +105,17 @@ export function RegistrationStep3({
 
     return Object.values(nextErrors).every((error) => error.length === 0)
   }
+
+  const subcategories = useMemo(
+    () =>
+      categories.flatMap((category) =>
+        category.subcategories.map((subcategory) => ({
+          ...subcategory,
+          categoryId: category.id,
+        })),
+      ),
+    [categories],
+  )
 
   const visibleSubcategories = useMemo(() => {
     if (!form.skillCategoryId) return subcategories
@@ -173,7 +180,7 @@ export function RegistrationStep3({
             >
               <SelectValue>
                 {(value: string | null) =>
-                  categories.find((category) => category.id === value)?.name ??
+                  categories.find((category) => category.id === value)?.title ??
                   'Выберите категорию навыка'
                 }
               </SelectValue>
@@ -181,7 +188,7 @@ export function RegistrationStep3({
             <SelectContent>
               {categories.map((category) => (
                 <SelectItem key={category.id} value={category.id}>
-                  {category.name}
+                  {category.title}
                 </SelectItem>
               ))}
             </SelectContent>

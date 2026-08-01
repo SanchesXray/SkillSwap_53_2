@@ -39,6 +39,7 @@ export async function fetchSubcategories(): Promise<Subcategory[]> {
   const response = await fetch(`${BASE_URL}/subCategories.json`)
   if (!response.ok) throw new Error('Failed to fetch subcategories')
   const subcategories: SubcategoryResponse[] = await response.json()
+  console.log(subcategories)
 
   return subcategories.map((subcategory) => ({
     id: String(subcategory.id),

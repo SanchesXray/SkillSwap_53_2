@@ -56,8 +56,8 @@ export default subCategoriesSlice.reducer
 export const { selectSubCategories } = subCategoriesSlice.selectors
 export const selectSubCategoriesByCategoryId = createCachedSelector(
   selectSubCategories,
-  (state: RootState, categoryId: number) => categoryId,
+  (_state: RootState, categoryId: string) => categoryId,
   (subCategories, categoryId) => subCategories.filter((item) => item.categoryId === categoryId),
 )(
-  (state: RootState, categoryId: number) => categoryId
+  (_state: RootState, categoryId: string) => categoryId
 )

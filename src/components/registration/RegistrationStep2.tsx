@@ -20,9 +20,8 @@ import {
 import { cn } from '@/shared/lib/utils'
 
 import { GENDER_OPTIONS, type Gender } from '@/shared/lib/constants'
-import { fetchCategories, fetchSubcategories } from '@/api/categories'
-import { fetchCities } from '@/api/cities'
-import type { Category, Subcategory } from '@/shared/types'
+import { getCategories, getCities } from '@/api/userApi'
+import type { CategoryWithSubcategories } from '@/shared/types'
 import type { IRegisterForm } from './types'
 import RegistrationImage from '../../../public/images/registration-step-2-image.png'
 import { RegistrationContentWrapper } from './RegistrationContentWrapper'
@@ -68,8 +67,7 @@ export function RegistrationStep2({
     subcategoryId: '',
   })
 
-  const [categories, setCategories] = useState<Category[]>([])
-  const [subcategories, setSubcategories] = useState<Subcategory[]>([])
+  const [categories, setCategories] = useState<CategoryWithSubcategories[]>([])
   const [cities, setCities] = useState<string[]>([])
 
   const avatarInputRef = useRef<HTMLInputElement>(null)
@@ -86,14 +84,11 @@ export function RegistrationStep2({
   }, [avatarPreviewUrl])
 
   useEffect(() => {
-    fetchCategories()
+    getCategories()
       .then(setCategories)
       .catch(() => setCategories([]))
-    fetchSubcategories()
-      .then(setSubcategories)
-      .catch(() => setSubcategories([]))
-    fetchCities()
-      .then(setCities)
+    getCities()
+      .then((cities) => setCities(cities.map((city) => city.name)))
       .catch(() => setCities([]))
   }, [])
 
@@ -145,6 +140,17 @@ export function RegistrationStep2({
 
     return Object.values(nextErrors).every((error) => error.length === 0)
   }
+
+  const subcategories = useMemo(
+    () =>
+      categories.flatMap((category) =>
+        category.subcategories.map((subcategory) => ({
+          ...subcategory,
+          categoryId: category.id,
+        })),
+      ),
+    [categories],
+  )
 
   const visibleSubcategories = useMemo(() => {
     if (!form.categoryId) return subcategories
@@ -323,14 +329,14 @@ export function RegistrationStep2({
             >
               <SelectValue>
                 {(value: string | null) =>
-                  categories.find((category) => category.id === value)?.name ?? 'Выберите категорию'
+                  categories.find((category) => category.id === value)?.title ?? 'Выберите категорию'
                 }
               </SelectValue>
             </SelectTrigger>
             <SelectContent>
               {categories.map((category) => (
                 <SelectItem key={category.id} value={category.id}>
-                  {category.name}
+                  {category.title}
                 </SelectItem>
               ))}
             </SelectContent>
