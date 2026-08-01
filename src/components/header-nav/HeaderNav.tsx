@@ -2,12 +2,12 @@
 
 import * as React from "react"
 import { Link } from 'react-router-dom';
-import businessIcon from "@/shared/assets/icons/nav-icons/business-icon.svg"
-import languagesIcon from "@/shared/assets/icons/nav-icons/languages-icon.svg"
-import homeIcon from "@/shared/assets/icons/nav-icons/home-icon.svg"
-import creativityIcon from "@/shared/assets/icons/nav-icons/creativity-icon.svg"
-import educationIcon from "@/shared/assets/icons/nav-icons/education-icon.svg"
-import healthIcon from "@/shared/assets/icons/nav-icons/health-icon.svg"
+const businessIcon = "/assets/nav-icons/business-icon.svg";
+const languagesIcon = "/assets/nav-icons/languages-icon.svg";
+const homeIcon = "/assets/nav-icons/home-icon.svg";
+const creativityIcon = "/assets/nav-icons/creativity-icon.svg";
+const educationIcon = "/assets/nav-icons/education-icon.svg";
+const healthIcon = "/assets/nav-icons/health-icon.svg";
 
 import {
   NavigationMenu,

@@ -1,4 +1,3 @@
-import lightBulbIcon from "@/shared/assets/icons/light-bulb-icon.svg";
 import { Button } from "@/shared/ui/button";
 
 type NotificationItemProps = {
@@ -17,7 +16,7 @@ export function NotificationItem({
   return (
     <div className="flex gap-4">
       <div className="flex size-10 shrink-0 items-center justify-center">
-        <img src={lightBulbIcon} alt="Иконка уведомления" />
+        <img src="/assets/light-bulb-icon.svg" alt="Иконка уведомления" />
       </div>
 
       <div className="flex-1">

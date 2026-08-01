@@ -2,9 +2,6 @@ import { useState } from "react";
 
 import { HeaderNav } from "@/components/header-nav";
 import { NotificationsModal } from "@/components/notifications";
-import notificationIcon from "@/shared/assets/icons/notification-icon.svg";
-import darkThemeIcon from "@/shared/assets/icons/dark-theme-icon.svg";
-import searchIcon from "@/shared/assets/icons/search-icon.svg";
 import { Button } from "@/shared/ui/button";
 import { Input } from "@/shared/ui/input";
 import { Logo } from "@/shared/ui/logo";
@@ -20,7 +17,7 @@ export function Header() {
 
       <div className="relative h-[48px] w-full min-w-[400px]">
         <img
-          src={searchIcon}
+          src="/assets/search-icon.svg"
           className="-translate-y-1/2 absolute top-1/2 left-3 h-4 w-4"
           draggable="false"
           alt="Поиск"
@@ -38,11 +35,11 @@ export function Header() {
         className="h-[48px] w-[48px] p-0"
         onClick={() => setIsNotificationsOpen(true)}
       >
-        <img src={notificationIcon} alt="Уведомления" />
+        <img src="/assets/notification-icon.svg" alt="Уведомления" />
       </Button>
 
       <Button variant="link" className="h-[48px]">
-        <img src={darkThemeIcon} alt="Переключить тему" />
+        <img src="/assets/dark-theme-icon.svg" alt="Переключить тему" />
       </Button>
 
       <div className="flex gap-2">
