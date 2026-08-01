@@ -39,29 +39,11 @@ export function HeaderNav({ className }: { className?: string }) {
         <NavigationMenuItem>
           <NavigationMenuTrigger>Все навыки</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <ul className="grid w-[800px] gap-2 md:w-[900px] md:grid-cols-2 lg:w-[1100px]">
+            <ul className="grid w-[800px] gap-2 p-4 md:w-[900px] md:grid-cols-2 lg:w-[1100px]">
               {categories.map((category) => (
-                <ListItem
-                  key={category.title}
-                  title={category.title}
-                  href={category.href}
-                  icon={category.icon}
-                >
-                  {category.subcategories && (
-                    <ul className="flex flex-col gap-[12px]">
-                      {category.subcategories.map((subcategory) => (
-                        <li key={subcategory.title}>
-                          <Link
-                            to={subcategory.href}
-                            className="text-sm text-muted-foreground hover:text-foreground"
-                          >
-                            {subcategory.title}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </ListItem>
+                <li key={category.id}>
+                  <CategoryBlock category={category} />
+                </li>
               ))}
             </ul>
           </NavigationMenuContent>

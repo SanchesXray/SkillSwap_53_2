@@ -121,3 +121,59 @@ export interface SubCategory extends Subcategory {
   label: string
 }
 
+// ─── City (GET /api/cities) ──────────────────────────────
+export interface City {
+  id: string
+  name: string
+}
+
+// --- Категории с подкатегориями ------------------------
+export interface CategoryWithSubcategories {
+  id: string
+  title: string
+  icon: string
+  color: string
+  href: string
+  subcategories: { id: string; name: string }[]
+}
+
+// ─── User filters ──────────────────────────────────────────
+export interface UserFilters {
+  gender?: string
+  location?: string
+  canTeach?: string
+  wantToLearn?: string
+  category?: string
+  q?: string
+}
+
+// ─── Notifications ───────────────────────────────────────
+export interface Notification {
+  id: string
+  userid: string
+  fromUserId: string
+  type: string
+  message: string
+  details: string
+  read: boolean
+  createdAt: string
+  fromUser?: { id: string; name: string; avatarUrl: string } | null
+}
+
+export interface NotificationResponse {
+  items: Notification[]
+  total: number
+  unreadCount: number
+}
+
+// ─── Swap request ────────────────────────────────────────
+export type RequestStatus = 'pending' | 'accepted' | 'rejected' | 'completed'
+
+export interface SwapRequest {
+  id: string
+  fromUserId: string
+  toUserId: string
+  status: RequestStatus
+  createdAt: string
+}
+
