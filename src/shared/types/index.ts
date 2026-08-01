@@ -19,6 +19,7 @@ export interface Skill {
 export interface Subcategory {
   id: string
   name: string
+  categoryId: string
 }
 
 // ─── User ────────────────────────────────────────────────
@@ -99,7 +100,6 @@ export interface RegisterData {
   canTeachImage: File | string | null;
 }
 
-
 // ─── AuthUser ────────────────────────────────────────────
 export interface AuthUser {
   id: string;
@@ -123,6 +123,7 @@ export interface Category {
   href: string
   subcategories: Subcategory[]
 }
+
 
 // ─── User filters ──────────────────────────────────────────
 export interface UserFilters {

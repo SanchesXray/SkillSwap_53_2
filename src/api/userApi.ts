@@ -2,7 +2,7 @@ import type {
   SafeUser,
   RegisterData,
   UserFilters,
-  CategoryWithSubcategories,
+  Category,
   User,
   City,
 } from '@/shared/types'
@@ -160,7 +160,7 @@ export const updateUser = async (id: string, updates: Partial<User>): Promise<Sa
   }
 };
 
-export const getCategories = async (): Promise<CategoryWithSubcategories[]> => {
+export const getCategories = async (): Promise<Category[]> => {
   try {
     const response = await fetch(`${API_URL}/categories`);
 
@@ -168,7 +168,17 @@ export const getCategories = async (): Promise<CategoryWithSubcategories[]> => {
       throw new Error('Ошибка загрузки категорий');
     }
 
-    return response.json();
+    const categories = await response.json() as Category[];
+
+    return categories.map((category) => ({
+      ...category,
+      id: String(category.id),
+      subcategories: category.subcategories.map((subcategory) => ({
+        ...subcategory,
+        id: String(subcategory.id),
+        categoryId: subcategory.categoryId ?? String(category.id),
+      })),
+    }));
   } catch (error) {
     console.error('Ошибка загрузки категорий:', error);
     throw error;

@@ -8,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { cn } from '@/shared/lib/utils'
 
 import { getCategories } from '@/api/userApi'
-import type { CategoryWithSubcategories } from '@/shared/types'
+import type { Category } from '@/shared/types'
 import type { IRegisterForm } from './types'
 import { RegistrationContentWrapper } from './RegistrationContentWrapper'
 import RegistrationImage from '../../../public/images/registration-step-3-image.png'
@@ -40,7 +40,7 @@ export function RegistrationStep3({
     subcategoryId: '',
   })
 
-  const [categories, setCategories] = useState<CategoryWithSubcategories[]>([])
+  const [categories, setCategories] = useState<Category[]>([])
   const [isDraggingOver, setIsDraggingOver] = useState(false)
 
   const fileInputRef = useRef<HTMLInputElement>(null)

@@ -3,36 +3,42 @@
     "id": 1,
     "icon": "/assets/icons/categories/business.svg",
     "color": "#EEE7F7",
-    "label": "Бизнес и карьера"
+    "href": "/",
+    "title": "Бизнес и карьера"
   },
   {
     "id": 2,
     "icon": "/assets/icons/categories/palette.svg",
     "color": "#F7E7F2",
-    "label": "Творчество и искусство"
+    "href": "/",
+    "title": "Творчество и искусство"
   },
   {
     "id": 3,
     "icon": "/assets/icons/categories/global.svg",
     "color": "#EBE5C5",
-    "label": "Иностранные языки"
+    "href": "/",
+    "title": "Иностранные языки"
   },
   {
     "id": 4,
     "icon": "/assets/icons/categories/book.svg",
     "color": "#E7F2F6",
-    "label": "Образование и развитие"
+    "href": "/",
+    "title": "Образование и развитие"
   },
   {
     "id": 5,
     "icon": "/assets/icons/categories/home.svg",
     "color": "#F7EBE5",
-    "label": "Дом и уют"
+    "href": "/",
+    "title": "Дом и уют"
   },
   {
     "id": 6,
     "icon": "/assets/icons/categories/lifestyle.svg",
     "color": "#E9F7E7",
-    "label": "Здоровье и лайфстайл"
+    "href": "/",
+    "title": "Здоровье и лайфстайл"
   }
 ]

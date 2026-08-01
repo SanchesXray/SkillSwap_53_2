@@ -15,14 +15,12 @@ import {
 import clsx from "clsx";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { getCategories, selectCategories } from "@/entities/categories/model/categoriesSlice";
-import { getSubCategories } from "@/entities/subCategories/model/subCategoriesSlice";
 import { CategoryBlock } from "../category-block";
 
 export function HeaderNav({ className }: { className?: string }) {
   const dispatch = useAppDispatch();
     React.useEffect(() => {
       dispatch(getCategories());
-      dispatch(getSubCategories());
     },[dispatch])
     const categories = useAppSelector(selectCategories);
 

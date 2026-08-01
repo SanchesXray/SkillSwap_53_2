@@ -1,6 +1,7 @@
 import { Category } from "./types";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { fetchCategories } from "@/api/categories";
+import { fetchSubCategories } from "@/api/subCategories";
 
 
 type CategoryState = {
@@ -19,8 +20,15 @@ export const getCategories = createAsyncThunk(
   'categories/getAll',
   async (_, { rejectWithValue }) => {
     try {
-      const data = await fetchCategories();
-      return data;
+      const [categories, subCategories] = await Promise.all([
+        fetchCategories(),
+        fetchSubCategories(),
+      ]);
+
+      return categories.map((category) => ({
+        ...category,
+        subcategories: subCategories.filter((subcategory) => subcategory.categoryId === category.id),
+      }));
     } catch (err) {
       return rejectWithValue(err);
     }

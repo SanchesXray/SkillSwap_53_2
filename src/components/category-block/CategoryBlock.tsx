@@ -1,17 +1,11 @@
 import { Category } from '@/shared/types'
 import { FC } from 'react'
-import { useAppSelector } from '@/store/hooks'
-import { selectSubCategoriesByCategoryId } from '@/entities/subCategories/model/subCategoriesSlice'
 
 type categoryBlockProps = {
   category: Category
 }
 
 export const CategoryBlock: FC<categoryBlockProps> = ({ category }) => {
-  console.log(category)
-  const subCategoryList = useAppSelector((state) =>
-    selectSubCategoriesByCategoryId(state, category.id),
-  )
   return (
     <div
       className="flex flex-row gap-3"
@@ -23,7 +17,7 @@ export const CategoryBlock: FC<categoryBlockProps> = ({ category }) => {
       <div className="flex flex-col gap-3">
         <h2>{category.title}</h2>
         <ul className="flex flex-col gap-3">
-          {subCategoryList?.map((item) => {
+          {category.subcategories.map((item) => {
             return <li key={`lalala-${item.id}`}> {item.name} </li>
           })}
         </ul>

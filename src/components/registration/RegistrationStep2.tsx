@@ -21,7 +21,7 @@ import { cn } from '@/shared/lib/utils'
 
 import { GENDER_OPTIONS, type Gender } from '@/shared/lib/constants'
 import { getCategories, getCities } from '@/api/userApi'
-import type { CategoryWithSubcategories } from '@/shared/types'
+import type { Category } from '@/shared/types'
 import type { IRegisterForm } from './types'
 import RegistrationImage from '../../../public/images/registration-step-2-image.png'
 import { RegistrationContentWrapper } from './RegistrationContentWrapper'
@@ -67,7 +67,7 @@ export function RegistrationStep2({
     subcategoryId: '',
   })
 
-  const [categories, setCategories] = useState<CategoryWithSubcategories[]>([])
+  const [categories, setCategories] = useState<Category[]>([])
   const [cities, setCities] = useState<string[]>([])
 
   const avatarInputRef = useRef<HTMLInputElement>(null)
