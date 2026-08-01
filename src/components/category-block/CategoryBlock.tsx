@@ -8,6 +8,7 @@ type categoryBlockProps = {
 }
 
 export const CategoryBlock: FC<categoryBlockProps> = ({ category }) => {
+  console.log(category)
   const subCategoryList = useAppSelector((state) =>
     selectSubCategoriesByCategoryId(state, category.id),
   )
@@ -17,13 +18,13 @@ export const CategoryBlock: FC<categoryBlockProps> = ({ category }) => {
       style={{ '--category-color': category.color } as React.CSSProperties}
     >
       <div className="flex items-center justify-center size-[40px] rounded-full bg-[var(--category-color)]">
-        <img className="w-6 h-6 object-contain" src={category.icon} alt={category.label} />
+        <img className="w-6 h-6 object-contain" src={category.icon} alt={category.title} />
       </div>
       <div className="flex flex-col gap-3">
-        <h2>{category.label}</h2>
+        <h2>{category.title}</h2>
         <ul className="flex flex-col gap-3">
           {subCategoryList?.map((item) => {
-            return <li key={item.id}> {item.label} </li>
+            return <li key={`lalala-${item.id}`}> {item.name} </li>
           })}
         </ul>
       </div>

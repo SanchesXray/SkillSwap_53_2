@@ -41,7 +41,7 @@ export function HeaderNav({ className }: { className?: string }) {
           <NavigationMenuContent>
             <ul className="grid w-[800px] gap-2 p-4 md:w-[900px] md:grid-cols-2 lg:w-[1100px]">
               {categories.map((category) => (
-                <li key={category.id}>
+                <li key={`categories-in-nav-${category.id}`}>
                   <CategoryBlock category={category} />
                 </li>
               ))}

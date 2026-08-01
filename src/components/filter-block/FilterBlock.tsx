@@ -5,7 +5,7 @@ import { RadioGroup, RadioGroupItem } from '@/shared/ui/radio-group'
 import { Checkbox } from '@/shared/ui/checkbox'
 import { useState, useEffect } from 'react'
 import { getCategories, getCities } from '@/api/userApi'
-import type { CategoryWithSubcategories, City } from '@/shared/types'
+import type { Category, City } from '@/shared/types'
 
 type RoleOption = 'all' | 'learn' | 'teach'
 type GenderOption = 'any' | 'male' | 'female'
@@ -20,7 +20,7 @@ export function FilterBlock() {
   const [isCitiesExpanded, setIsCitiesExpanded] = useState<boolean>(false)
 
   const [cities, setCities] = useState<City[]>([])
-  const [categories, setCategories] = useState<CategoryWithSubcategories[]>([])
+  const [categories, setCategories] = useState<Category[]>([])
   const [isLoading, setIsLoading] = useState<boolean>(true)
   const [error, setError] = useState<string | null>(null)
 
