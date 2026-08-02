@@ -1,8 +1,6 @@
 import { FC, useState } from 'react'
 import { Button } from '@/shared/ui/button'
 import { cn } from '@/shared/lib/utils'
-import heartIcon from '@/shared/assets/icons/heart-icon.svg'
-import heartFilledIcon from '@/shared/assets/icons/heart-filled-icon.svg'
 import type { CatalogUser, TagColorKey } from './types'
 
 type Props = {
@@ -97,7 +95,7 @@ export const SkillCardMock: FC<Props> = ({
           className="rounded-full p-1 text-muted-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-ring"
         >
           <img
-            src={isFav ? heartFilledIcon : heartIcon}
+            src={isFav ? '/assets/heart-filled-icon.svg' : '/assets/heart-icon.svg'}
             alt=""
             className="h-5 w-5"
           />

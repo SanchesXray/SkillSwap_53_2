@@ -1,7 +1,6 @@
 import { FC, ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { cn } from '@/shared/lib/utils'
-import chevronRightIcon from '@/shared/assets/icons/chevron-right-icon.svg'
 import { SkillCardMock } from './SkillCardMock'
 import type { CatalogUser } from './types'
 
@@ -100,7 +99,7 @@ const ShowAllButton: FC<{ href?: string; onClick?: () => void }> = ({
   const content = (
     <>
       Смотреть все
-      <img src={chevronRightIcon} alt="" className="h-4 w-4" />
+      <img src="/assets/chevron-right-icon.svg" alt="" className="h-4 w-4" />
     </>
   )
 
