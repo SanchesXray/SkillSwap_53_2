@@ -54,6 +54,16 @@ export function FilterBlock() {
     }
   }
 
+  const handleCategoryChange = (category: Category, checked: boolean) => {
+    const subNames = category.subcategories.map((sub) => sub.name)
+
+    setSelectedCategories((prev) =>
+      checked
+        ? [...prev, ...subNames.filter((name) => !prev.includes(name))]
+        : prev.filter((name) => !subNames.includes(name)),
+    )
+  }
+
   const toggleCitiesExpand = () => {
     setIsCitiesExpanded((prev) => !prev)
   }
@@ -110,32 +120,35 @@ export function FilterBlock() {
             const hasSelectedSub = categorySubs.some((sub) =>
               selectedCategories.includes(sub.name),
             )
+            const isFullySelected =
+              categorySubs.length > 0 &&
+              categorySubs.every((sub) => selectedCategories.includes(sub.name))
+            const categoryCheckboxId = `category-${category.id}`
 
             return (
               <div key={`category-${category.id}`} className="mb-2 last:mb-0 text-sm">
-                <div
-                  onClick={() => toggleCategory(category.id)}
-                  className="flex items-center justify-between w-full cursor-pointer group"
-                >
+                <div className="flex items-center justify-between w-full group">
                   <div className="flex items-center">
-                    <div
-                      className={`flex h-4 w-4 rounded-[4px] items-center justify-center mr-3 transition-all duration-200 ${
-                        hasSelectedSub ? 'bg-[#ABD27A] text-white' : 'bg-white border border-black'
+                    <Checkbox
+                      id={categoryCheckboxId}
+                      checked={isFullySelected}
+                      indeterminate={hasSelectedSub && !isFullySelected}
+                      onCheckedChange={(checked) => handleCategoryChange(category, checked)}
+                      className={`w-4 h-4 mr-3 ${
+                        isFullySelected || hasSelectedSub
+                          ? 'bg-[#ABD27A] border-[#ABD27A]'
+                          : 'bg-white border-black'
                       }`}
+                      style={{
+                        color: isFullySelected || hasSelectedSub ? '#ffffff' : undefined,
+                      }}
+                    />
+                    <span
+                      onClick={() => toggleCategory(category.id)}
+                      className="cursor-pointer"
                     >
-                      {hasSelectedSub && (
-                        <svg
-                          width="10"
-                          height="2"
-                          viewBox="0 0 10 2"
-                          fill="none"
-                          xmlns="http://www.w3.org/2000/svg"
-                        >
-                          <rect x="0" y="0" width="10" height="2" fill="currentColor" />
-                        </svg>
-                      )}
-                    </div>
-                    <span>{category.title}</span>
+                      {category.title}
+                    </span>
                   </div>
 
                   <img
@@ -143,7 +156,8 @@ export function FilterBlock() {
                     alt="Развернуть категорию"
                     width={16}
                     height={8}
-                    className="block"
+                    className="block cursor-pointer"
+                    onClick={() => toggleCategory(category.id)}
                     style={{
                       transform: isOpen ? 'rotate(180deg)' : 'none',
                       transition: 'transform 0.3s ease',

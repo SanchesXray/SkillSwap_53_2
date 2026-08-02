@@ -1,9 +1,9 @@
 import type { User } from '@/shared/types'
 
-const BASE_URL = '/db'
+const API_URL = 'http://localhost:3001/api'
 
 export async function fetchUsers(): Promise<User[]> {
-  const response = await fetch(`${BASE_URL}/users.json`)
+  const response = await fetch(`${API_URL}/users/raw`)
   if (!response.ok) throw new Error('Failed to fetch users')
   return response.json()
 }

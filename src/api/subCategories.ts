@@ -1,23 +1,9 @@
 import type { Subcategory } from '@/shared/types'
-
-const BASE_URL = '/db'
-
-type SubCategoryResponse = {
-  id: number | string
-  name: string
-  categoryId: number | string
-}
+import { fetchCategories } from '@/api/categories'
 
 export async function fetchSubCategories(): Promise<Subcategory[]> {
-  const response = await fetch(`${BASE_URL}/subcategories.json`)
-  if (!response.ok) throw new Error('Failed to fetch subCategories')
-  const subCategories: SubCategoryResponse[] = await response.json()
-
-  return subCategories.map((subcategory) => ({
-    id: String(subcategory.id),
-    name: subcategory.name,
-    categoryId: String(subcategory.categoryId),
-  }))
+  const categories = await fetchCategories()
+  return categories.flatMap((category) => category.subcategories)
 }
 
 export async function fetchSubCategoriesById(id: number): Promise<Subcategory | undefined> {

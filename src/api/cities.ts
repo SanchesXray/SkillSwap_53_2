@@ -1,4 +1,4 @@
-const BASE_URL = '/db'
+const API_URL = 'http://localhost:3001/api'
 
 type CityResponse = {
   id: number | string
@@ -6,7 +6,7 @@ type CityResponse = {
 }
 
 export async function fetchCities(): Promise<string[]> {
-  const response = await fetch(`${BASE_URL}/city.json`)
+  const response = await fetch(`${API_URL}/cities`)
   if (!response.ok) throw new Error('Failed to fetch cities')
   const cities: CityResponse[] = await response.json()
 

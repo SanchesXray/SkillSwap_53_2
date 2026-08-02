@@ -3,8 +3,8 @@
     {
       "id": "1",
       "avatarUrl": "https://avatars.githubusercontent.com/u/76034702",
-      "name": "Abraham Hudson",
-      "location": "Hettingerfield, Россия",
+      "name": "Александр Иванов",
+      "location": "Барнаул, Россия",
       "age": "59 лет",
       "gender": "Мужской",
       "skillCanTeach": {
@@ -68,14 +68,14 @@
           "createdAt": "2026-07-28T22:53:47.717Z"
         }
       ],
-      "email": "Abraham.Hudson@yahoo.com",
+      "email": "aleksandr.ivanov@gmail.com",
       "password": "PlwYMmpR"
     },
     {
       "id": "2",
       "avatarUrl": "https://avatars.githubusercontent.com/u/68841438",
-      "name": "Destiney Wisoky",
-      "location": "Uptonhaven, Россия",
+      "name": "Дмитрий Смирнов",
+      "location": "Улан-Удэ, Россия",
       "age": "53 лет",
       "gender": "Мужской",
       "skillCanTeach": {
@@ -138,14 +138,14 @@
           "createdAt": "2026-07-28T22:53:47.718Z"
         }
       ],
-      "email": "Destiney_Wisoky7@yahoo.com",
+      "email": "dmitriy.smirnov@yandex.ru",
       "password": "VTMCAq1Q"
     },
     {
       "id": "3",
       "avatarUrl": "https://avatars.githubusercontent.com/u/94799470",
-      "name": "Nasir Greenholt",
-      "location": "Honolulu, Россия",
+      "name": "Максим Кузнецов",
+      "location": "Ульяновск, Россия",
       "age": "48 год",
       "gender": "Мужской",
       "skillCanTeach": {
@@ -207,14 +207,14 @@
           "createdAt": "2026-07-28T22:53:47.719Z"
         }
       ],
-      "email": "Nasir.Greenholt@hotmail.com",
+      "email": "maksim.kuznetsov@mail.ru",
       "password": "Qw8kaBng"
     },
     {
       "id": "4",
       "avatarUrl": "https://avatars.githubusercontent.com/u/14117543",
-      "name": "Keith Wintheiser",
-      "location": "Lacey, Россия",
+      "name": "Анна Иванова",
+      "location": "Оренбург, Россия",
       "age": "33 лет",
       "gender": "Женский",
       "skillCanTeach": {
@@ -288,14 +288,14 @@
           "createdAt": "2026-07-28T22:53:47.719Z"
         }
       ],
-      "email": "Keith.Wintheiser98@yahoo.com",
+      "email": "anna.ivanova@outlook.com",
       "password": "dvLRgbLd"
     },
     {
       "id": "5",
       "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/86.jpg",
-      "name": "Noelia Casper",
-      "location": "Kristiside, Россия",
+      "name": "Мария Смирнова",
+      "location": "Томск, Россия",
       "age": "37 года",
       "gender": "Женский",
       "skillCanTeach": {
@@ -381,14 +381,14 @@
           "createdAt": "2026-07-28T22:53:47.719Z"
         }
       ],
-      "email": "Noelia.Casper@gmail.com",
+      "email": "mariya.smirnova@gmail.com",
       "password": "Cmy0aiDN"
     },
     {
       "id": "6",
       "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/96.jpg",
-      "name": "Louise Hackett",
-      "location": "North Dannyland, Россия",
+      "name": "Сергей Попов",
+      "location": "Чебоксары, Россия",
       "age": "63 лет",
       "gender": "Мужской",
       "skillCanTeach": {
@@ -440,14 +440,14 @@
           "createdAt": "2026-07-28T22:53:47.719Z"
         }
       ],
-      "email": "Louise.Hackett@hotmail.com",
+      "email": "sergey.popov@yandex.ru",
       "password": "eSEfqjNy"
     },
     {
       "id": "7",
       "avatarUrl": "https://avatars.githubusercontent.com/u/31028379",
-      "name": "Amos Klocko",
-      "location": "Jonesmouth, Россия",
+      "name": "Андрей Соколов",
+      "location": "Владивосток, Россия",
       "age": "34 год",
       "gender": "Мужской",
       "skillCanTeach": {
@@ -497,14 +497,14 @@
           "createdAt": "2026-07-28T22:53:47.719Z"
         }
       ],
-      "email": "Amos_Klocko90@hotmail.com",
+      "email": "andrey.sokolov@mail.ru",
       "password": "gCtrSAQl"
     },
     {
       "id": "8",
       "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/44.jpg",
-      "name": "Lenore Abshire",
-      "location": "Dublin, Россия",
+      "name": "Елена Кузнецова",
+      "location": "Омск, Россия",
       "age": "45 лет",
       "gender": "Женский",
       "skillCanTeach": {
@@ -578,14 +578,14 @@
           "createdAt": "2026-07-28T22:53:47.719Z"
         }
       ],
-      "email": "Lenore.Abshire@hotmail.com",
+      "email": "elena.kuznetsova@outlook.com",
       "password": "YxFgSSIj"
     },
     {
       "id": "9",
       "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/68.jpg",
-      "name": "Belle Koepp",
-      "location": "Idaho Falls, Россия",
+      "name": "Ольга Попова",
+      "location": "Хабаровск, Россия",
       "age": "48 года",
       "gender": "Женский",
       "skillCanTeach": {
@@ -671,14 +671,14 @@
           "createdAt": "2026-07-28T22:53:47.720Z"
         }
       ],
-      "email": "Belle_Koepp@hotmail.com",
+      "email": "olga.popova@gmail.com",
       "password": "3oSGDLFk"
     },
     {
       "id": "10",
       "avatarUrl": "https://avatars.githubusercontent.com/u/87157519",
-      "name": "Magnolia Schuster",
-      "location": "Considinetown, Россия",
+      "name": "Алексей Лебедев",
+      "location": "Челябинск, Россия",
       "age": "41 год",
       "gender": "Мужской",
       "skillCanTeach": {
@@ -753,14 +753,14 @@
           "createdAt": "2026-07-28T22:53:47.720Z"
         }
       ],
-      "email": "Magnolia.Schuster75@gmail.com",
+      "email": "aleksey.lebedev@yandex.ru",
       "password": "E3erdZQy"
     },
     {
       "id": "11",
       "avatarUrl": "https://avatars.githubusercontent.com/u/99501382",
-      "name": "Rebecca Johnston",
-      "location": "Fort Claytonchester, Россия",
+      "name": "Наталья Соколова",
+      "location": "Саратов, Россия",
       "age": "62 год",
       "gender": "Женский",
       "skillCanTeach": {
@@ -836,14 +836,14 @@
           "createdAt": "2026-07-28T22:53:47.720Z"
         }
       ],
-      "email": "Rebecca_Johnston@gmail.com",
+      "email": "natalya.sokolova@mail.ru",
       "password": "pzQUcGM9"
     },
     {
       "id": "12",
       "avatarUrl": "https://avatars.githubusercontent.com/u/88691470",
-      "name": "Alice Roberts",
-      "location": "Alisaburgh, Россия",
+      "name": "Татьяна Лебедева",
+      "location": "Москва, Россия",
       "age": "35 лет",
       "gender": "Женский",
       "skillCanTeach": {
@@ -931,14 +931,14 @@
           "createdAt": "2026-07-28T22:53:47.720Z"
         }
       ],
-      "email": "Alice_Roberts53@hotmail.com",
+      "email": "tatyana.lebedeva@outlook.com",
       "password": "q2DwI0dh"
     },
     {
       "id": "13",
       "avatarUrl": "https://avatars.githubusercontent.com/u/63709955",
-      "name": "Rolando Stoltenberg",
-      "location": "Emmietown, Россия",
+      "name": "Ирина Козлова",
+      "location": "Пермь, Россия",
       "age": "18 год",
       "gender": "Женский",
       "skillCanTeach": {
@@ -1013,14 +1013,14 @@
           "createdAt": "2026-07-28T22:53:47.720Z"
         }
       ],
-      "email": "Rolando_Stoltenberg@hotmail.com",
+      "email": "irina.kozlova@gmail.com",
       "password": "dIAtwOST"
     },
     {
       "id": "14",
       "avatarUrl": "https://avatars.githubusercontent.com/u/40673109",
-      "name": "Tricia Conn",
-      "location": "Murielberg, Россия",
+      "name": "Артём Козлов",
+      "location": "Пенза, Россия",
       "age": "55 лет",
       "gender": "Мужской",
       "skillCanTeach": {
@@ -1072,14 +1072,14 @@
           "createdAt": "2026-07-28T22:53:47.720Z"
         }
       ],
-      "email": "Tricia_Conn99@hotmail.com",
+      "email": "artem.kozlov@yandex.ru",
       "password": "w8y8EeZC"
     },
     {
       "id": "15",
       "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/85.jpg",
-      "name": "Jack Ferry",
-      "location": "Attleboro, Россия",
+      "name": "Светлана Новикова",
+      "location": "Екатеринбург, Россия",
       "age": "28 год",
       "gender": "Женский",
       "skillCanTeach": {
@@ -1179,14 +1179,14 @@
           "createdAt": "2026-07-28T22:53:47.721Z"
         }
       ],
-      "email": "Jack.Ferry@gmail.com",
+      "email": "svetlana.novikova@mail.ru",
       "password": "QxiK1DEy"
     },
     {
       "id": "16",
       "avatarUrl": "https://avatars.githubusercontent.com/u/74628086",
-      "name": "Emily Gutmann",
-      "location": "Allenboro, Россия",
+      "name": "Юлия Морозова",
+      "location": "Санкт-Петербург, Россия",
       "age": "55 года",
       "gender": "Женский",
       "skillCanTeach": {
@@ -1285,14 +1285,14 @@
           "createdAt": "2026-07-28T22:53:47.721Z"
         }
       ],
-      "email": "Emily.Gutmann18@gmail.com",
+      "email": "yuliya.morozova@outlook.com",
       "password": "mOjyINMj"
     },
     {
       "id": "17",
       "avatarUrl": "https://avatars.githubusercontent.com/u/18576405",
-      "name": "Landen Smitham",
-      "location": "North Reymundohaven, Россия",
+      "name": "Илья Новиков",
+      "location": "Калининград, Россия",
       "age": "51 года",
       "gender": "Мужской",
       "skillCanTeach": {
@@ -1366,14 +1366,14 @@
           "createdAt": "2026-07-28T22:53:47.721Z"
         }
       ],
-      "email": "Landen.Smitham92@gmail.com",
+      "email": "ilya.novikov@gmail.com",
       "password": "c6tygmPK"
     },
     {
       "id": "18",
       "avatarUrl": "https://avatars.githubusercontent.com/u/12184406",
-      "name": "Boyd Sipes",
-      "location": "Tamarac, Россия",
+      "name": "Екатерина Петрова",
+      "location": "Ставрополь, Россия",
       "age": "59 лет",
       "gender": "Женский",
       "skillCanTeach": {
@@ -1447,14 +1447,14 @@
           "createdAt": "2026-07-28T22:53:47.721Z"
         }
       ],
-      "email": "Boyd_Sipes@gmail.com",
+      "email": "ekaterina.petrova@yandex.ru",
       "password": "KafKh3DC"
     },
     {
       "id": "19",
       "avatarUrl": "https://avatars.githubusercontent.com/u/70202472",
-      "name": "Melanie Cummings",
-      "location": "East Theodora, Россия",
+      "name": "Кирилл Морозов",
+      "location": "Краснодар, Россия",
       "age": "39 год",
       "gender": "Мужской",
       "skillCanTeach": {
@@ -1530,14 +1530,14 @@
           "createdAt": "2026-07-28T22:53:47.721Z"
         }
       ],
-      "email": "Melanie.Cummings28@gmail.com",
+      "email": "kirill.morozov@mail.ru",
       "password": "dnptAjFE"
     },
     {
       "id": "20",
       "avatarUrl": "https://avatars.githubusercontent.com/u/11783005",
-      "name": "Amelia Huel",
-      "location": "West Adaburgh, Россия",
+      "name": "Михаил Петров",
+      "location": "Тверь, Россия",
       "age": "45 года",
       "gender": "Мужской",
       "skillCanTeach": {
@@ -1611,14 +1611,14 @@
           "createdAt": "2026-07-28T22:53:47.721Z"
         }
       ],
-      "email": "Amelia.Huel96@yahoo.com",
+      "email": "mihail.petrov@outlook.com",
       "password": "h3WRbNBf"
     },
     {
       "id": "21",
       "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/63.jpg",
-      "name": "Dianne Lesch",
-      "location": "Atlanta, Россия",
+      "name": "Виктория Волкова",
+      "location": "Новосибирск, Россия",
       "age": "53 лет",
       "gender": "Женский",
       "skillCanTeach": {
@@ -1717,14 +1717,14 @@
           "createdAt": "2026-07-28T22:53:47.721Z"
         }
       ],
-      "email": "Dianne_Lesch85@gmail.com",
+      "email": "viktoriya.volkova@gmail.com",
       "password": "NylEyPEk"
     },
     {
       "id": "22",
       "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/17.jpg",
-      "name": "Lucas Gerhold",
-      "location": "Champaign, Россия",
+      "name": "Никита Волков",
+      "location": "Нижний Новгород, Россия",
       "age": "40 года",
       "gender": "Мужской",
       "skillCanTeach": {
@@ -1798,14 +1798,14 @@
           "createdAt": "2026-07-28T22:53:47.721Z"
         }
       ],
-      "email": "Lucas.Gerhold@yahoo.com",
+      "email": "nikita.volkov@yandex.ru",
       "password": "5FKJoLSB"
     },
     {
       "id": "23",
       "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/76.jpg",
-      "name": "Gerson Bashirian",
-      "location": "Feestton, Россия",
+      "name": "Матвей Соловьёв",
+      "location": "Волгоград, Россия",
       "age": "63 лет",
       "gender": "Мужской",
       "skillCanTeach": {
@@ -1903,14 +1903,14 @@
           "createdAt": "2026-07-28T22:53:47.721Z"
         }
       ],
-      "email": "Gerson.Bashirian@yahoo.com",
+      "email": "matvey.solovev@mail.ru",
       "password": "0oNBRS4O"
     },
     {
       "id": "24",
       "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/56.jpg",
-      "name": "Jerrold Reichert",
-      "location": "Crooksworth, Россия",
+      "name": "Анастасия Соловьёва",
+      "location": "Красноярск, Россия",
       "age": "43 года",
       "gender": "Женский",
       "skillCanTeach": {
@@ -2010,14 +2010,14 @@
           "createdAt": "2026-07-28T22:53:47.722Z"
         }
       ],
-      "email": "Jerrold_Reichert2@hotmail.com",
+      "email": "anastasiya.soloveva@outlook.com",
       "password": "LiUONaSh"
     },
     {
       "id": "25",
       "avatarUrl": "https://avatars.githubusercontent.com/u/66537641",
-      "name": "Kolby Lindgren",
-      "location": "Lake Ridge, Россия",
+      "name": "Дарья Васильева",
+      "location": "Астрахань, Россия",
       "age": "32 год",
       "gender": "Женский",
       "skillCanTeach": {
@@ -2104,14 +2104,14 @@
           "createdAt": "2026-07-28T22:53:47.722Z"
         }
       ],
-      "email": "Kolby_Lindgren62@yahoo.com",
+      "email": "darya.vasileva@gmail.com",
       "password": "YLDkhj8e"
     },
     {
       "id": "26",
       "avatarUrl": "https://avatars.githubusercontent.com/u/84474641",
-      "name": "Lea Cremin",
-      "location": "Lake Clintonstead, Россия",
+      "name": "Полина Зайцева",
+      "location": "Новокузнецк, Россия",
       "age": "48 лет",
       "gender": "Женский",
       "skillCanTeach": {
@@ -2175,14 +2175,14 @@
           "createdAt": "2026-07-28T22:53:47.722Z"
         }
       ],
-      "email": "Lea.Cremin24@hotmail.com",
+      "email": "polina.zaytseva@yandex.ru",
       "password": "g8n0SmoM"
     },
     {
       "id": "27",
       "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/91.jpg",
-      "name": "Augustine Nikolaus",
-      "location": "Lake Charles, Россия",
+      "name": "Ксения Павлова",
+      "location": "Кемерово, Россия",
       "age": "45 года",
       "gender": "Женский",
       "skillCanTeach": {
@@ -2270,14 +2270,14 @@
           "createdAt": "2026-07-28T22:53:47.722Z"
         }
       ],
-      "email": "Augustine_Nikolaus34@gmail.com",
+      "email": "kseniya.pavlova@mail.ru",
       "password": "LVi0yiyK"
     },
     {
       "id": "28",
       "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/9.jpg",
-      "name": "D'angelo Bailey-Wintheiser",
-      "location": "East Vesta, Россия",
+      "name": "Алина Семёнова",
+      "location": "Воронеж, Россия",
       "age": "55 лет",
       "gender": "Женский",
       "skillCanTeach": {
@@ -2376,14 +2376,14 @@
           "createdAt": "2026-07-28T22:53:47.722Z"
         }
       ],
-      "email": "Dangelo.Bailey-Wintheiser@hotmail.com",
+      "email": "alina.semenova@outlook.com",
       "password": "8iCWQ_C8"
     },
     {
       "id": "29",
       "avatarUrl": "https://avatars.githubusercontent.com/u/90152306",
-      "name": "Lena Keebler",
-      "location": "Daronshire, Россия",
+      "name": "Валентина Голубева",
+      "location": "Ростов-на-Дону, Россия",
       "age": "46 год",
       "gender": "Женский",
       "skillCanTeach": {
@@ -2446,14 +2446,14 @@
           "createdAt": "2026-07-28T22:53:47.722Z"
         }
       ],
-      "email": "Lena.Keebler@yahoo.com",
+      "email": "valentina.golubeva@gmail.com",
       "password": "JPQtj1nY"
     },
     {
       "id": "30",
       "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/18.jpg",
-      "name": "Delpha Dickens",
-      "location": "Cummeratahaven, Россия",
+      "name": "Людмила Виноградова",
+      "location": "Самара, Россия",
       "age": "41 года",
       "gender": "Женский",
       "skillCanTeach": {
@@ -2528,14 +2528,14 @@
           "createdAt": "2026-07-28T22:53:47.722Z"
         }
       ],
-      "email": "Delpha_Dickens@hotmail.com",
+      "email": "lyudmila.vinogradova@yandex.ru",
       "password": "ngnIXNKE"
     },
     {
       "id": "31",
       "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/18.jpg",
-      "name": "Raul Crona",
-      "location": "Irvinboro, Россия",
+      "name": "Роман Васильев",
+      "location": "Ярославль, Россия",
       "age": "62 год",
       "gender": "Мужской",
       "skillCanTeach": {
@@ -2635,14 +2635,14 @@
           "createdAt": "2026-07-28T22:53:47.722Z"
         }
       ],
-      "email": "Raul_Crona23@yahoo.com",
+      "email": "roman.vasilev@mail.ru",
       "password": "dI9lePDw"
     },
     {
       "id": "32",
       "avatarUrl": "https://avatars.githubusercontent.com/u/47868777",
-      "name": "Allison Prosacco",
-      "location": "Mayeton, Россия",
+      "name": "Вера Богданова",
+      "location": "Набережные Челны, Россия",
       "age": "38 лет",
       "gender": "Женский",
       "skillCanTeach": {
@@ -2717,14 +2717,14 @@
           "createdAt": "2026-07-28T22:53:47.723Z"
         }
       ],
-      "email": "Allison.Prosacco@hotmail.com",
+      "email": "vera.bogdanova@outlook.com",
       "password": "NsGFDXhe"
     },
     {
       "id": "33",
       "avatarUrl": "https://avatars.githubusercontent.com/u/31387905",
-      "name": "Jasmine Botsford",
-      "location": "Kovacekville, Россия",
+      "name": "Егор Зайцев",
+      "location": "Махачкала, Россия",
       "age": "61 лет",
       "gender": "Мужской",
       "skillCanTeach": {
@@ -2776,14 +2776,14 @@
           "createdAt": "2026-07-28T22:53:47.723Z"
         }
       ],
-      "email": "Jasmine.Botsford@gmail.com",
+      "email": "egor.zaytsev@gmail.com",
       "password": "vbk8Yp3T"
     },
     {
       "id": "34",
       "avatarUrl": "https://avatars.githubusercontent.com/u/93451511",
-      "name": "Brionna O'Hara",
-      "location": "West Babylon, Россия",
+      "name": "Надежда Воробьёва",
+      "location": "Магнитогорск, Россия",
       "age": "51 года",
       "gender": "Женский",
       "skillCanTeach": {
@@ -2859,14 +2859,14 @@
           "createdAt": "2026-07-28T22:53:47.723Z"
         }
       ],
-      "email": "Brionna.OHara90@gmail.com",
+      "email": "nadezhda.vorobeva@yandex.ru",
       "password": "XDzv3tRM"
     },
     {
       "id": "35",
       "avatarUrl": "https://avatars.githubusercontent.com/u/71073753",
-      "name": "Tavares Pouros",
-      "location": "Lake Darin, Россия",
+      "name": "Любовь Фёдорова",
+      "location": "Рязань, Россия",
       "age": "39 года",
       "gender": "Женский",
       "skillCanTeach": {
@@ -2964,14 +2964,14 @@
           "createdAt": "2026-07-28T22:53:47.723Z"
         }
       ],
-      "email": "Tavares_Pouros10@yahoo.com",
+      "email": "lyubov.fedorova@mail.ru",
       "password": "E8j5_0Om"
     },
     {
       "id": "36",
       "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/35.jpg",
-      "name": "Kathy Hills",
-      "location": "West Jasminehaven, Россия",
+      "name": "Софья Михайлова",
+      "location": "Брянск, Россия",
       "age": "39 год",
       "gender": "Женский",
       "skillCanTeach": {
@@ -3057,14 +3057,14 @@
           "createdAt": "2026-07-28T22:53:47.723Z"
         }
       ],
-      "email": "Kathy_Hills@gmail.com",
+      "email": "sofya.mihaylova@outlook.com",
       "password": "uy1i7UM8"
     },
     {
       "id": "37",
       "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/25.jpg",
-      "name": "Florencio Crooks",
-      "location": "Blockboro, Россия",
+      "name": "Данила Павлов",
+      "location": "Казань, Россия",
       "age": "42 год",
       "gender": "Мужской",
       "skillCanTeach": {
@@ -3139,14 +3139,14 @@
           "createdAt": "2026-07-28T22:53:47.723Z"
         }
       ],
-      "email": "Florencio.Crooks@gmail.com",
+      "email": "danila.pavlov@gmail.com",
       "password": "8nTE5mHH"
     },
     {
       "id": "38",
       "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/1.jpg",
-      "name": "Augustine O'Keefe",
-      "location": "Richland, Россия",
+      "name": "Владимир Семёнов",
+      "location": "Курск, Россия",
       "age": "63 года",
       "gender": "Мужской",
       "skillCanTeach": {
@@ -3208,14 +3208,14 @@
           "createdAt": "2026-07-28T22:53:47.723Z"
         }
       ],
-      "email": "Augustine_OKeefe@hotmail.com",
+      "email": "vladimir.semenov@yandex.ru",
       "password": "jEYEq3z7"
     },
     {
       "id": "39",
       "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/10.jpg",
-      "name": "Bradford Barrows-Hickle",
-      "location": "Simi Valley, Россия",
+      "name": "Иван Голубев",
+      "location": "Севастополь, Россия",
       "age": "35 года",
       "gender": "Мужской",
       "skillCanTeach": {
@@ -3267,14 +3267,14 @@
           "createdAt": "2026-07-28T22:53:47.723Z"
         }
       ],
-      "email": "Bradford_Barrows-Hickle@hotmail.com",
+      "email": "ivan.golubev@mail.ru",
       "password": "iNLx2tVg"
     },
     {
       "id": "40",
       "avatarUrl": "https://avatars.githubusercontent.com/u/22891201",
-      "name": "Connie Kunde",
-      "location": "Fort Vincenza, Россия",
+      "name": "Алёна Беляева",
+      "location": "Тюмень, Россия",
       "age": "24 года",
       "gender": "Женский",
       "skillCanTeach": {
@@ -3338,14 +3338,14 @@
           "createdAt": "2026-07-28T22:53:47.723Z"
         }
       ],
-      "email": "Connie.Kunde@hotmail.com",
+      "email": "alena.belyaeva@outlook.com",
       "password": "m93eaLCo"
     },
     {
       "id": "41",
       "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/94.jpg",
-      "name": "Stephania Batz",
-      "location": "Garyport, Россия",
+      "name": "Тимофей Виноградов",
+      "location": "Тольятти, Россия",
       "age": "54 лет",
       "gender": "Мужской",
       "skillCanTeach": {
@@ -3431,14 +3431,14 @@
           "createdAt": "2026-07-28T22:53:47.723Z"
         }
       ],
-      "email": "Stephania.Batz11@hotmail.com",
+      "email": "timofey.vinogradov@gmail.com",
       "password": "IyzApk3H"
     },
     {
       "id": "42",
       "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/36.jpg",
-      "name": "Haleigh Paucek",
-      "location": "Hubertworth, Россия",
+      "name": "Ярослав Богданов",
+      "location": "Иркутск, Россия",
       "age": "19 года",
       "gender": "Мужской",
       "skillCanTeach": {
@@ -3514,14 +3514,14 @@
           "createdAt": "2026-07-28T22:53:47.724Z"
         }
       ],
-      "email": "Haleigh.Paucek10@yahoo.com",
+      "email": "yaroslav.bogdanov@yandex.ru",
       "password": "XWxh9PdQ"
     },
     {
       "id": "43",
       "avatarUrl": "https://avatars.githubusercontent.com/u/65227666",
-      "name": "Alfreda Carter",
-      "location": "Darnellberg, Россия",
+      "name": "Глеб Воробьёв",
+      "location": "Уфа, Россия",
       "age": "37 лет",
       "gender": "Мужской",
       "skillCanTeach": {
@@ -3619,14 +3619,14 @@
           "createdAt": "2026-07-28T22:53:47.724Z"
         }
       ],
-      "email": "Alfreda.Carter98@gmail.com",
+      "email": "gleb.vorobev@mail.ru",
       "password": "Wqnlfx9w"
     },
     {
       "id": "44",
       "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/66.jpg",
-      "name": "Jordane Schamberger",
-      "location": "South Aurelia, Россия",
+      "name": "Степан Фёдоров",
+      "location": "Сочи, Россия",
       "age": "48 лет",
       "gender": "Мужской",
       "skillCanTeach": {
@@ -3725,14 +3725,14 @@
           "createdAt": "2026-07-28T22:53:47.724Z"
         }
       ],
-      "email": "Jordane_Schamberger@yahoo.com",
+      "email": "stepan.fedorov@outlook.com",
       "password": "Nh2miijH"
     },
     {
       "id": "45",
       "avatarUrl": "https://avatars.githubusercontent.com/u/63174733",
-      "name": "Mark Zboncak",
-      "location": "New Bessie, Россия",
+      "name": "Кристина Орлова",
+      "location": "Липецк, Россия",
       "age": "35 года",
       "gender": "Женский",
       "skillCanTeach": {
@@ -3808,14 +3808,14 @@
           "createdAt": "2026-07-28T22:53:47.724Z"
         }
       ],
-      "email": "Mark_Zboncak87@gmail.com",
+      "email": "kristina.orlova@gmail.com",
       "password": "7TX1WQ2l"
     },
     {
       "id": "46",
       "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/25.jpg",
-      "name": "Lynda Carter",
-      "location": "Port Erickafurt, Россия",
+      "name": "Богдан Михайлов",
+      "location": "Тула, Россия",
       "age": "40 года",
       "gender": "Мужской",
       "skillCanTeach": {
@@ -3889,14 +3889,14 @@
           "createdAt": "2026-07-28T22:53:47.724Z"
         }
       ],
-      "email": "Lynda.Carter75@gmail.com",
+      "email": "bogdan.mihaylov@yandex.ru",
       "password": "r1Rf8Ltn"
     },
     {
       "id": "47",
       "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/32.jpg",
-      "name": "Bernie Hane",
-      "location": "Harrisonburg, Россия",
+      "name": "Маргарита Медведева",
+      "location": "Ижевск, Россия",
       "age": "60 года",
       "gender": "Женский",
       "skillCanTeach": {
@@ -3970,14 +3970,14 @@
           "createdAt": "2026-07-28T22:53:47.724Z"
         }
       ],
-      "email": "Bernie.Hane90@hotmail.com",
+      "email": "margarita.medvedeva@mail.ru",
       "password": "icfxtU7m"
     },
     {
       "id": "48",
       "avatarUrl": "https://avatars.githubusercontent.com/u/50735451",
-      "name": "Jeff Schmeler",
-      "location": "West Denaland, Россия",
+      "name": "Вероника Захарова",
+      "location": "Иваново, Россия",
       "age": "24 года",
       "gender": "Женский",
       "skillCanTeach": {
@@ -4040,14 +4040,14 @@
           "createdAt": "2026-07-28T22:53:47.724Z"
         }
       ],
-      "email": "Jeff_Schmeler42@hotmail.com",
+      "email": "veronika.zaharova@outlook.com",
       "password": "W5Ig83DF"
     },
     {
       "id": "49",
       "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/34.jpg",
-      "name": "Hettie Schiller",
-      "location": "New Silviaberg, Россия",
+      "name": "Виктор Беляев",
+      "location": "Киров, Россия",
       "age": "27 лет",
       "gender": "Мужской",
       "skillCanTeach": {
@@ -4111,14 +4111,14 @@
           "createdAt": "2026-07-28T22:53:47.724Z"
         }
       ],
-      "email": "Hettie_Schiller61@yahoo.com",
+      "email": "viktor.belyaev@gmail.com",
       "password": "1M2Djn1L"
     },
     {
       "id": "50",
       "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/77.jpg",
-      "name": "Tomas O'Connell",
-      "location": "North Laurenceport, Россия",
+      "name": "Диана Комарова",
+      "location": "Балашиха, Россия",
       "age": "41 лет",
       "gender": "Женский",
       "skillCanTeach": {
@@ -4194,7 +4194,7 @@
           "createdAt": "2026-07-28T22:53:47.724Z"
         }
       ],
-      "email": "Tomas_OConnell@hotmail.com",
+      "email": "diana.komarova@yandex.ru",
       "password": "RGi6bEYU"
     }
   ],
@@ -6457,203 +6457,203 @@
   "cities": [
     {
       "id": "1",
-      "name": "Alisaburgh"
+      "name": "Москва"
     },
     {
       "id": "2",
-      "name": "Allenboro"
+      "name": "Санкт-Петербург"
     },
     {
       "id": "3",
-      "name": "Atlanta"
+      "name": "Новосибирск"
     },
     {
       "id": "4",
-      "name": "Attleboro"
+      "name": "Екатеринбург"
     },
     {
       "id": "5",
-      "name": "Blockboro"
+      "name": "Казань"
     },
     {
       "id": "6",
-      "name": "Champaign"
+      "name": "Нижний Новгород"
     },
     {
       "id": "7",
-      "name": "Considinetown"
+      "name": "Челябинск"
     },
     {
       "id": "8",
-      "name": "Crooksworth"
+      "name": "Красноярск"
     },
     {
       "id": "9",
-      "name": "Cummeratahaven"
+      "name": "Самара"
     },
     {
       "id": "10",
-      "name": "Darnellberg"
+      "name": "Уфа"
     },
     {
       "id": "11",
-      "name": "Daronshire"
+      "name": "Ростов-на-Дону"
     },
     {
       "id": "12",
-      "name": "Dublin"
+      "name": "Омск"
     },
     {
       "id": "13",
-      "name": "East Theodora"
+      "name": "Краснодар"
     },
     {
       "id": "14",
-      "name": "East Vesta"
+      "name": "Воронеж"
     },
     {
       "id": "15",
-      "name": "Emmietown"
+      "name": "Пермь"
     },
     {
       "id": "16",
-      "name": "Feestton"
+      "name": "Волгоград"
     },
     {
       "id": "17",
-      "name": "Fort Claytonchester"
+      "name": "Саратов"
     },
     {
       "id": "18",
-      "name": "Fort Vincenza"
+      "name": "Тюмень"
     },
     {
       "id": "19",
-      "name": "Garyport"
+      "name": "Тольятти"
     },
     {
       "id": "20",
-      "name": "Harrisonburg"
+      "name": "Ижевск"
     },
     {
       "id": "21",
-      "name": "Hettingerfield"
+      "name": "Барнаул"
     },
     {
       "id": "22",
-      "name": "Honolulu"
+      "name": "Ульяновск"
     },
     {
       "id": "23",
-      "name": "Hubertworth"
+      "name": "Иркутск"
     },
     {
       "id": "24",
-      "name": "Idaho Falls"
+      "name": "Хабаровск"
     },
     {
       "id": "25",
-      "name": "Irvinboro"
+      "name": "Ярославль"
     },
     {
       "id": "26",
-      "name": "Jonesmouth"
+      "name": "Владивосток"
     },
     {
       "id": "27",
-      "name": "Kovacekville"
+      "name": "Махачкала"
     },
     {
       "id": "28",
-      "name": "Kristiside"
+      "name": "Томск"
     },
     {
       "id": "29",
-      "name": "Lacey"
+      "name": "Оренбург"
     },
     {
       "id": "30",
-      "name": "Lake Charles"
+      "name": "Кемерово"
     },
     {
       "id": "31",
-      "name": "Lake Clintonstead"
+      "name": "Новокузнецк"
     },
     {
       "id": "32",
-      "name": "Lake Darin"
+      "name": "Рязань"
     },
     {
       "id": "33",
-      "name": "Lake Ridge"
+      "name": "Астрахань"
     },
     {
       "id": "34",
-      "name": "Mayeton"
+      "name": "Набережные Челны"
     },
     {
       "id": "35",
-      "name": "Murielberg"
+      "name": "Пенза"
     },
     {
       "id": "36",
-      "name": "New Bessie"
+      "name": "Липецк"
     },
     {
       "id": "37",
-      "name": "New Silviaberg"
+      "name": "Киров"
     },
     {
       "id": "38",
-      "name": "North Dannyland"
+      "name": "Чебоксары"
     },
     {
       "id": "39",
-      "name": "North Laurenceport"
+      "name": "Балашиха"
     },
     {
       "id": "40",
-      "name": "North Reymundohaven"
+      "name": "Калининград"
     },
     {
       "id": "41",
-      "name": "Port Erickafurt"
+      "name": "Тула"
     },
     {
       "id": "42",
-      "name": "Richland"
+      "name": "Курск"
     },
     {
       "id": "43",
-      "name": "Simi Valley"
+      "name": "Севастополь"
     },
     {
       "id": "44",
-      "name": "South Aurelia"
+      "name": "Сочи"
     },
     {
       "id": "45",
-      "name": "Tamarac"
+      "name": "Ставрополь"
     },
     {
       "id": "46",
-      "name": "Uptonhaven"
+      "name": "Улан-Удэ"
     },
     {
       "id": "47",
-      "name": "West Adaburgh"
+      "name": "Тверь"
     },
     {
       "id": "48",
-      "name": "West Babylon"
+      "name": "Магнитогорск"
     },
     {
       "id": "49",
-      "name": "West Denaland"
+      "name": "Иваново"
     },
     {
       "id": "50",
-      "name": "West Jasminehaven"
+      "name": "Брянск"
     }
   ]
 }
