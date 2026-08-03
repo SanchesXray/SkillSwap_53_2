@@ -15,14 +15,12 @@ import {
 import clsx from "clsx";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { getCategories, selectCategories } from "@/entities/categories/model/categoriesSlice";
-import { getSubCategories } from "@/entities/subCategories/model/subCategoriesSlice";
 import { CategoryBlock } from "../category-block";
 
 export function HeaderNav({ className }: { className?: string }) {
   const dispatch = useAppDispatch();
     React.useEffect(() => {
       dispatch(getCategories());
-      dispatch(getSubCategories());
     },[dispatch])
     const categories = useAppSelector(selectCategories);
 
@@ -41,7 +39,7 @@ export function HeaderNav({ className }: { className?: string }) {
           <NavigationMenuContent>
             <ul className="grid w-[800px] gap-2 p-4 md:w-[900px] md:grid-cols-2 lg:w-[1100px]">
               {categories.map((category) => (
-                <li key={category.id}>
+                <li key={`categories-in-nav-${category.id}`}>
                   <CategoryBlock category={category} />
                 </li>
               ))}

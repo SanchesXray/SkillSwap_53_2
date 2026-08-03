@@ -1,49 +1,44 @@
 import type { Category, Subcategory } from '@/shared/types'
 
-const BASE_URL = '/db'
+const API_URL = 'http://localhost:3001/api'
 
-type CategoryResponse = {
-  id: number | string
-  label?: string
-  name?: string
-  icon?: string
-  color?: string
+const CATEGORY_ICONS: Record<string, string> = {
+  businessIcon: '/assets/icons/categories/business.svg',
+  languagesIcon: '/assets/icons/categories/global.svg',
+  homeIcon: '/assets/icons/categories/home.svg',
+  creativityIcon: '/assets/icons/categories/palette.svg',
+  educationIcon: '/assets/icons/categories/book.svg',
+  healthIcon: '/assets/icons/categories/lifestyle.svg',
 }
 
-type SubcategoryResponse = {
+type CategoryResponse = Omit<Category, 'id' | 'subcategories'> & {
   id: number | string
-  label?: string
-  name?: string
-  categoryId: number | string
+  subcategories?: Array<Omit<Subcategory, 'id' | 'categoryId'> & { id: number | string }>
 }
 
 export async function fetchCategories(): Promise<Category[]> {
-  const response = await fetch(`${BASE_URL}/categories.json`)
+  const response = await fetch(`${API_URL}/categories`)
   if (!response.ok) throw new Error('Failed to fetch categories')
   const categories: CategoryResponse[] = await response.json()
 
   return categories.map((category) => ({
     ...category,
     id: String(category.id),
-    name: category.name ?? category.label ?? '',
-    label: category.label ?? category.name ?? '',
+    icon: CATEGORY_ICONS[category.icon] ?? category.icon,
+    subcategories: (category.subcategories ?? []).map((subcategory) => ({
+      ...subcategory,
+      id: String(subcategory.id),
+      categoryId: String(category.id),
+    })),
   }))
 }
 
-export async function fetchCategoriesById(id: number): Promise<Category | undefined> {
+export async function fetchCategoriesById(id: string): Promise<Category | undefined> {
   const categories = await fetchCategories()
-  return categories.find((category) => category.id === String(id))
+  return categories.find((category) => category.id === id)
 }
 
 export async function fetchSubcategories(): Promise<Subcategory[]> {
-  const response = await fetch(`${BASE_URL}/subCategories.json`)
-  if (!response.ok) throw new Error('Failed to fetch subcategories')
-  const subcategories: SubcategoryResponse[] = await response.json()
-  console.log(subcategories)
-
-  return subcategories.map((subcategory) => ({
-    id: String(subcategory.id),
-    name: subcategory.name ?? subcategory.label ?? '',
-    categoryId: String(subcategory.categoryId),
-  }))
+  const categories = await fetchCategories()
+  return categories.flatMap((category) => category.subcategories)
 }

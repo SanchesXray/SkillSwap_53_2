@@ -1,11 +1,11 @@
-import { SubCategory } from './types'
+import { Subcategory } from './types'
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 import { fetchSubCategories } from '@/api/subCategories'
 import type { RootState } from '@/store'
 import { createCachedSelector } from 're-reselect'
 
 type SubCategoryState = {
-  subCategories: SubCategory[]
+  subCategories: Subcategory[]
   error: string | null
   isLoading: boolean
 }

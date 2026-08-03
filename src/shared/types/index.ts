@@ -15,13 +15,6 @@ export interface Skill {
 }
 
 // ─── Category ────────────────────────────────────────────
-export interface Category {
-  id: string
-  name: string
-  label: string
-  icon?: string
-  color?: string
-}
 
 export interface Subcategory {
   id: string
@@ -107,18 +100,12 @@ export interface RegisterData {
   canTeachImage: File | string | null;
 }
 
-
 // ─── AuthUser ────────────────────────────────────────────
 export interface AuthUser {
   id: string;
   name: string;
   email: string;
   token: string;
-}
-
-// ─── Legacy aliases for category slices ─────────────────────────────────────
-export interface SubCategory extends Subcategory {
-  label: string
 }
 
 // ─── City (GET /api/cities) ──────────────────────────────
@@ -128,14 +115,15 @@ export interface City {
 }
 
 // --- Категории с подкатегориями ------------------------
-export interface CategoryWithSubcategories {
+export interface Category {
   id: string
   title: string
   icon: string
   color: string
   href: string
-  subcategories: { id: string; name: string }[]
+  subcategories: Subcategory[]
 }
+
 
 // ─── User filters ──────────────────────────────────────────
 export interface UserFilters {

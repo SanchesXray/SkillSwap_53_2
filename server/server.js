@@ -126,6 +126,12 @@ server.get('/api/users', (req, res) => {
   res.json(result);
 });
 
+// ========== ПОЛЬЗОВАТЕЛИ С ПАРОЛЕМ (только для мок-проверки логина на клиенте) ==========
+server.get('/api/users/raw', (req, res) => {
+  db = loadDb();
+  res.json(db.users);
+});
+
 // ========== ПОЛУЧИТЬ КОНКРЕТНОГО ПОЛЬЗОВАТЕЛЯ ==========
 server.get('/api/users/:id', (req, res) => {
   const id = req.params.id;
@@ -360,6 +366,7 @@ server.listen(3001, () => {
   console.log('POST   /api/login              - вход');
   console.log('GET    /api/users              - список пользователей');
   console.log('GET    /api/users/:id          - конкретный пользователь');
+  console.log('GET    /api/users/raw          - пользователи с паролем (моки для проверки логина)');
   console.log('PATCH  /api/users/:id          - обновить профиль');
   console.log('POST   /api/users/:userId/like - поставить лайк');
   console.log('DELETE /api/users/:userId/like - убрать лайк');
