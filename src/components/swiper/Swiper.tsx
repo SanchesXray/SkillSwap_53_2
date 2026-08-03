@@ -1,21 +1,22 @@
-import { Swiper, SwiperSlide } from 'swiper/react'
-import { Navigation } from 'swiper/modules'
-import 'swiper/css'
-import 'swiper/css/navigation'
-import Arrow from '@/components/swiper/icons/chevron-right.svg?react'
-import { useRef, useState } from 'react'
+import { SwiperSlide } from 'swiper/react'
+import { AppSwiper } from '@/shared/ui/swiper'
+import { useState } from 'react'
 
 type GallerySwiperProps = {
   images: string[]
-  initialIndex: number
+  initialIndex?: number
 }
 
 export const GallerySwiper = ({ images, initialIndex = 0 }: GallerySwiperProps) => {
-  const prevArrowRef = useRef<HTMLButtonElement>(null)
-  const nextArrowRef = useRef<HTMLButtonElement>(null)
-  const [activeIndex, setActiveIndex] = useState(Math.min(initialIndex, images.length - 1))
+  const [activeIndex, setActiveIndex] = useState(Math.min(initialIndex, Math.max(0, images.length - 1)))
 
-  if (images.length === 0) return null
+  if (images.length === 0) {
+    return (
+      <div className="flex h-image-l w-image-l items-center justify-center rounded-xl bg-muted border border-dashed border-muted-foreground/50">
+        <span className="text-sm text-muted-foreground">Изображения отсутствуют</span>
+      </div>
+    )
+  }
 
   const previewImages = []
   const imagesLength = images.length
@@ -45,19 +46,10 @@ export const GallerySwiper = ({ images, initialIndex = 0 }: GallerySwiperProps) 
 
   return (
     <div className="flex gap-6">
-      <Swiper
+      <AppSwiper
         direction="horizontal"
         loop
-        modules={[Navigation]}
         initialSlide={Math.min(initialIndex, images.length - 1)}
-        onBeforeInit={(swiper) => {
-          if (swiper.params.navigation) {
-            swiper.params.navigation.prevEl = prevArrowRef.current
-            swiper.params.navigation.nextEl = nextArrowRef.current
-          }
-          swiper.navigation.init()
-          swiper.navigation.update()
-        }}
         onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
         className="h-image-l w-image-l rounded-xl"
       >
@@ -70,31 +62,7 @@ export const GallerySwiper = ({ images, initialIndex = 0 }: GallerySwiperProps) 
             />
           </SwiperSlide>
         ))}
-        <button
-          ref={prevArrowRef}
-          className="swiper-button-prev
-            flex items-center justify-center
-            rounded-full
-            bg-muted
-            !text-muted-foreground
-            !left-4
-            [--swiper-navigation-size:32px]"
-        >
-          <Arrow className="!h-[11px]" />
-        </button>
-        <button
-          ref={nextArrowRef}
-          className="swiper-button-next
-            flex items-center justify-center
-            rounded-full
-            bg-muted
-            !text-muted-foreground
-            !right-4
-            [--swiper-navigation-size:32px]"
-        >
-          <Arrow className="!h-[11px] rotate-180" />
-        </button>
-      </Swiper>
+      </AppSwiper>
       <div className="flex flex-col gap-6">{previewImages}</div>
     </div>
   )
