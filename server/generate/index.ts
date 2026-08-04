@@ -4,6 +4,7 @@ import { generateUsers, saveUsers } from './users';
 import { generateNotifications, saveNotifications } from './notifications';
 import { saveCategories, categories } from './categories';
 import { generateCities, saveCities } from './cities';
+import type { User, Notification} from '../../src/shared/types';
 
 const USER_COUNT = 50;
 
@@ -20,7 +21,7 @@ try {
 
   // 2. Генерируем пользователей
   console.log('Генерация пользователей...');
-  let users: any[] = [];
+  let users: User[] = [];
 
   try {
     users = generateUsers(USER_COUNT);
@@ -36,7 +37,7 @@ try {
 
   // 3. Генерируем уведомления
   console.log('Генерация уведомлений...');
-  let notifications: any[] = [];
+  let notifications: Notification[] = [];
 
   try {
     if (users.length > 0) {
