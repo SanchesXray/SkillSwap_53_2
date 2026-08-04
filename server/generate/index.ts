@@ -58,7 +58,7 @@ try {
 
   // 4. Генерируем города
   console.log('Генерация городов...');
-  const cities = generateCities(users);
+  const cities = generateCities();
   saveCities(cities);
   console.log(`Создано ${cities.length} городов`);
   console.log('');
