@@ -1,0 +1,173 @@
+import React, { useState } from 'react';
+import { Heart } from 'lucide-react';
+import type { UserCardProps, Skill } from '@/shared/types';
+
+export const UserCard: React.FC<UserCardProps> = ({
+  user,
+  onLearnMore,
+  onClick,
+  className = '',
+  onLike,
+}) => {
+  const [isLoading, setIsLoading] = useState(false);
+  const [isLiked, setIsLiked] = useState(user.isLiked || false);
+
+  const canTeachSkill = user.skillCanTeach ?? null;
+  const wantToLearnSkills = user.subcategoriesWantToLearn ?? [];
+  const displaySkills = wantToLearnSkills.slice(0, 2);
+  const remainingCount = wantToLearnSkills.length - 2;
+
+  const handleCardClick = () => {
+    if (onClick) {
+      onClick(user.id);
+    }
+  };
+
+  const handleLearnMore = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (onLearnMore) {
+      onLearnMore(user.id);
+    }
+  };
+
+ const handleLike = async (e: React.MouseEvent) => {
+  e.stopPropagation();
+  if (isLoading) return;
+
+  setIsLoading(true);
+  try {
+    const newState = !isLiked;
+    setIsLiked(newState);
+
+    if (onLike) {
+      await onLike(user.id, newState);
+    }
+  } catch (error) {
+    setIsLiked(!isLiked);
+    console.error('Ошибка лайка:', error);
+  } finally {
+    setIsLoading(false);
+  }
+};
+
+  const getSkillColor = (skill: Skill | null): string => {
+    if (!skill) return '#6B7280';
+    return skill.color || '#6B7280';
+  };
+
+  return (
+    <div
+      className={`
+        w-[324px] rounded-2xl border border-gray-200 bg-white p-5
+        shadow-sm hover:shadow-md transition-all duration-200
+        flex flex-col
+        ${onClick ? 'cursor-pointer hover:shadow-lg' : ''}
+        ${className}
+      `}
+      onClick={handleCardClick}
+    >
+      <div className="flex items-start gap-4">
+        <img
+          src={user.avatarUrl || '/default-avatar.png'}
+          alt={user.name}
+          className="h-14 w-14 self-center rounded-full object-cover flex-shrink-0"
+          loading="lazy"
+        />
+        <div className="flex-1 min-w-0">
+          <button
+            onClick={handleLike}
+            disabled={isLoading}
+            className={`
+              flex w-full justify-end items-center gap-1.5 px-2 rounded-lg
+              transition-all duration-200
+              active:scale-95
+              ${isLiked ? 'text-red-500' : 'text-gray-400 hover:text-red-500'}
+              ${isLoading ? 'opacity-50 pointer-events-none' : ''}
+            `}
+            aria-label={isLiked ? 'Убрать лайк' : 'Поставить лайк'}
+          >
+            <Heart
+              className={`
+                size-5 transition-all duration-200
+                ${isLiked ? 'fill-red-500' : ''}
+              `}
+            />
+          </button>
+
+          <h3 className="text-lg font-semibold text-gray-900 truncate">
+            {user.name}
+          </h3>
+          <p className="text-sm text-gray-500 truncate">
+            {user.location}, {user.age}
+          </p>
+        </div>
+      </div>
+
+      <div className="mt-4">
+        <p className="py-2 text-sm font-medium text-[#253017]">
+          Может научить:
+        </p>
+        <span
+          className={`
+            font-normal text-xs truncate
+            inline-block px-3 py-1 rounded-full
+            text-[#253017]
+          `}
+          style={{
+            backgroundColor: getSkillColor(canTeachSkill),
+          }}
+        >
+          {canTeachSkill?.name || 'Не указано'}
+        </span>
+      </div>
+
+      <div className="mt-3 flex-1">
+        <p className="pb-2 text-sm font-medium text-[#253017]">
+          Хочет научиться:
+        </p>
+        <div className="mt-1 flex items-center gap-2">
+          {displaySkills.map((skill: Skill) => (
+            <span
+              key={skill.id}
+              className="
+                text-xs p-2 py-1 rounded-full font-normal
+                min-w-fit truncate
+                text-[#253017]
+              "
+              style={{
+                backgroundColor: getSkillColor(skill),
+              }}
+              title={skill.name}
+            >
+              {skill.name}
+            </span>
+          ))}
+          {remainingCount > 0 && (
+            <span className="text-sm px-3 py-1 rounded-full font-normal bg-blue-100">
+              +{remainingCount}
+            </span>
+          )}
+          {wantToLearnSkills.length === 0 && (
+            <span className="text-sm text-gray-400">
+              Не указано
+            </span>
+          )}
+        </div>
+      </div>
+
+      {onLearnMore && (
+        <button
+          onClick={handleLearnMore}
+          className="
+            mt-4 w-full rounded-lg text-gray-900
+            bg-[#ABD27A] hover:bg-[#DEEBC5]
+            px-4 py-2.5 text-sm font-medium
+            transition-colors
+          "
+        >
+          Подробнее
+        </button>
+      )}
+    </div>
+  );
+};
