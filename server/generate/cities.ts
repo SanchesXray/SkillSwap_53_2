@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import { City } from '../../src/shared/types';
+import { City, User } from '../../src/shared/types';
 
 // ─── ДЕФОЛТНЫЙ СПИСОК ГОРОДОВ ───
 const DEFAULT_CITY_NAMES = [
@@ -40,7 +40,7 @@ export const DEFAULT_CITIES: City[] = DEFAULT_CITY_NAMES.map(name => ({
   name
 }));
 
-export const extractCitiesFromUsers = (users: any[]): City[] => {
+export const extractCitiesFromUsers = (users: User[]): City[] => {
   const citiesSet = new Set<string>();
   
   users.forEach(user => {
@@ -59,7 +59,7 @@ export const extractCitiesFromUsers = (users: any[]): City[] => {
     }));
 };
 
-export const generateCities = (users: any[]): City[] => {
+export const generateCities = (users: User[]): City[] => {
   let cities: City[] = [];
   
   if (users && users.length > 0) {
