@@ -13,7 +13,9 @@ export interface IRegisterForm {
   skillName: string
   description: string
   skillCategoryId: string | null
+  skillCategoryName: string
   skillSubcategoryId: string | null
+  skillSubcategoryName: string
   images: File[]
 }
 
@@ -30,6 +32,8 @@ categoryId: null,
   skillName: '',
   description: '',
   skillCategoryId: null,
+  skillCategoryName: '',
   skillSubcategoryId: null,
+  skillSubcategoryName: '',
   images: [],
 }

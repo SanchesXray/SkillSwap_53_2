@@ -29,6 +29,7 @@ export const LOCAL_STORAGE_KEYS = {
   FAVORITES: 'skillswap_favorites',
   REQUESTS: 'skillswap_requests',
   THEME: 'skillswap_theme',
+  REGISTER_FORM: 'skillswap_register_form',
 } as const
 
 export const GENDER_OPTIONS = [
