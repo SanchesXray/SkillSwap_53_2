@@ -19,7 +19,7 @@ export function EndRegistrationModal({ open, onClose }: IRegistrationStep4): Rea
                 Ваше предложение создано
               </div>
               <div className="text-[#253017] font-[var(--font-sans)] font-normal text-[16px] leading-[28px]">
-                Теперь вы можете предложить обмен
+                Теперь вы можете предложить обмен
               </div>
             </div>
             <Button variant="default" size="lg" onClick={() => onClose()}>
