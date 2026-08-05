@@ -7,9 +7,18 @@ interface IRegistrationStep4 {
   onClose: () => void
   onSubmit: () => void
   form: IRegisterForm
+  isSubmitting?: boolean
+  error?: string
 }
 
-export function RegistrationStep4({ open, onClose, onSubmit, form }: IRegistrationStep4): React.JSX.Element {
+export function RegistrationStep4({
+  open,
+  onClose,
+  onSubmit,
+  form,
+  isSubmitting,
+  error,
+}: IRegistrationStep4): React.JSX.Element {
   const category = [form.skillCategoryName, form.skillSubcategoryName]
     .filter(Boolean)
     .join(' / ')
@@ -23,6 +32,11 @@ export function RegistrationStep4({ open, onClose, onSubmit, form }: IRegistrati
             Пожалуйста, проверьте и подтвердите правильность данных
           </div>
         </div>
+        {error && (
+          <p role="alert" className="text-center text-[12px] leading-[16px] text-destructive">
+            {error}
+          </p>
+        )}
         <SkillCard
           title={form.skillName}
           category={category}
@@ -31,6 +45,7 @@ export function RegistrationStep4({ open, onClose, onSubmit, form }: IRegistrati
           onClose={onClose}
           onSubmit={onSubmit}
           isRegistration
+          isSubmitting={isSubmitting}
         />
       </DialogContent>
     </Dialog>

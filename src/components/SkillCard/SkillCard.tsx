@@ -13,6 +13,7 @@ type SkillCardProps = {
   images?: File[]
   onSubmit?: () => void
   isRegistration?: boolean
+  isSubmitting?: boolean
   onClose?: () => void
 }
 
@@ -23,6 +24,7 @@ export function SkillCard({
   images,
   onSubmit,
   isRegistration,
+  isSubmitting,
   onClose
 }: SkillCardProps) {
   const [imageUrls, setImageUrls] = useState<string[]>([])
@@ -71,14 +73,24 @@ export function SkillCard({
           </div>
           <div className={cn('grid gap-2', isRegistration ? 'grid-cols-2' : 'grid-cols-1')}>
             {isRegistration && (
-              <Button variant="outline" className="min-h-12" onClick={onClose}>
+              <Button
+                variant="outline"
+                className="min-h-12"
+                onClick={onClose}
+                disabled={isSubmitting}
+              >
                 Редактировать
                 <img src="/assets/profile/edit.svg" alt="Редактирование данных" />
               </Button>
             )}
 
-            <Button variant="default" className="min-h-12" onClick={onSubmit}>
-              {isRegistration ? 'Готово' : 'Предложить обмен'}
+            <Button
+              variant="default"
+              className="min-h-12"
+              onClick={onSubmit}
+              disabled={isSubmitting}
+            >
+              {isRegistration ? (isSubmitting ? 'Сохраняем…' : 'Готово') : 'Предложить обмен'}
             </Button>
           </div>
         </div>
