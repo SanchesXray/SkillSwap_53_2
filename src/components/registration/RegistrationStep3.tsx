@@ -11,7 +11,8 @@ import { getCategories } from '@/api/userApi'
 import type { Category } from '@/shared/types'
 import type { IRegisterForm } from './types'
 import { RegistrationContentWrapper } from './RegistrationContentWrapper'
-import RegistrationImage from '../../../public/images/registration-step-3-image.png'
+
+const RegistrationImage = '/images/registration-step-3-image.png'
 
 interface IRegisterStep3Errors {
   skillName: string
@@ -161,8 +162,12 @@ export function RegistrationStep3({
           <Select
             value={form.skillCategoryId}
             onValueChange={(value) => {
+              const category = categories.find((item) => item.id === value)
+
               updateFormField('skillCategoryId', value)
+              updateFormField('skillCategoryName', category?.title ?? '')
               updateFormField('skillSubcategoryId', null)
+              updateFormField('skillSubcategoryName', '')
               setErrors((currentErrors) => ({
                 ...currentErrors,
                 categoryId: '',
@@ -206,13 +211,20 @@ export function RegistrationStep3({
               const subcategory = subcategories.find((item) => item.id === value)
 
               updateFormField('skillSubcategoryId', value)
+              updateFormField('skillSubcategoryName', subcategory?.name ?? '')
               setErrors((currentErrors) => ({
                 ...currentErrors,
+                categoryId: '',
                 subcategoryId: '',
               }))
 
               if (subcategory) {
+                const parentCategory = categories.find(
+                  (item) => item.id === subcategory.categoryId,
+                )
+
                 updateFormField('skillCategoryId', subcategory.categoryId)
+                updateFormField('skillCategoryName', parentCategory?.title ?? '')
               }
             }}
           >

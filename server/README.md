@@ -21,37 +21,76 @@ npm run server
 
 ### Регистрация и авторизация
 
+> Идентификация пользователя — по полю `email` (не `login`). Токенов/сессий сервер
+> не выдаёт: `/api/register` и `/api/login` возвращают объект пользователя без пароля,
+> клиент сам запоминает `id` в localStorage.
+
 ### Регистрация нового пользователя. POST /api/register
 
 Тело запроса:
 ```  json
 {
   "name": "Иван Петров",
-  "login": "ivan@mail.ru",
+  "email": "ivan@mail.ru",
   "password": "123456",
   "location": "Москва",
   "age": "25 лет",
   "gender": "Мужской",
-  "aboutMe": "Люблю программировать"
+  "aboutMe": "Люблю программировать",
+  "avatarUrl": "data:image/jpeg;base64,...",
+  "images": ["data:image/jpeg;base64,...", "data:image/jpeg;base64,..."],
+  "skillCanTeach": {
+    "name": "Игра на барабанах",
+    "description": "Научу играть с нуля",
+    "categoryId": "3",
+    "subcategoryId": "17"
+  },
+  "wantToLearn": { "categoryId": "1", "subcategoryId": "2" }
 }
 ```
 
-Ответ:
+Обязательны только `email` и `password`.
+
+Загрузки файлов нет: `avatarUrl` и элементы `images` передаются строками data URL
+(base64) и так же складываются в `db.json`. Клиент сжимает картинки перед отправкой,
+лимит тела запроса — 10 МБ. Если `avatarUrl` не передан, подставляется случайная
+заглушка с pravatar.
+
+`skillCanTeach` и `wantToLearn` содержат только id — сервер сам резолвит по ним
+названия категории/подкатегории из `db.categories` и собирает объект навыка.
+
+Ошибки: `400` — не передан email или пароль / пользователь с таким email уже есть.
+
+Ответ (`201`):
 ```json
 {
-  "id": 1234567890,
+  "id": "1234567890",
   "name": "Иван Петров",
-  "login": "ivan@mail.ru",
-  "avatarUrl": "https://i.pravatar.cc/200?img=42",
+  "email": "ivan@mail.ru",
+  "avatarUrl": "data:image/jpeg;base64,...",
   "location": "Москва",
   "age": "25 лет",
   "gender": "Мужской",
   "aboutMe": "Люблю программировать",
   "likeCount": 0,
+  "likedBy": [],
   "dateRegistration": "2026-07-28T10:30:00.000Z",
-  "skillCanTeach": null,
-  "images": [],
-  "subcategoriesWantToLearn": [],
+  "skillCanTeach": {
+    "id": "17",
+    "name": "Игра на барабанах",
+    "category": "Творчество и искусство",
+    "description": "Научу играть с нуля",
+    "type": "teach",
+    "color": "#F7EEE7",
+    "tags": [],
+    "imageUrl": null,
+    "authorId": "1234567890",
+    "createdAt": "2026-07-28T10:30:00.000Z"
+  },
+  "images": ["data:image/jpeg;base64,..."],
+  "subcategoriesWantToLearn": [
+    { "id": "2", "name": "Маркетинг и реклама", "category": "Бизнес и карьера" }
+  ],
   "favouriteSkills": []
 }
 ```
@@ -61,30 +100,15 @@ npm run server
 Тело запроса:
 ```json
 {
-  "login": "ivan@mail.ru",
+  "email": "ivan@mail.ru",
   "password": "123456"
 }
 ```
 
-Ответ:
-```json
-{
-  "id": 1234567890,
-  "name": "Иван Петров",
-  "login": "ivan@mail.ru",
-  "avatarUrl": "https://i.pravatar.cc/200?img=42",
-  "location": "Москва",
-  "age": "25 лет",
-  "gender": "Мужской",
-  "aboutMe": "Люблю программировать",
-  "likeCount": 0,
-  "dateRegistration": "2026-07-28T10:30:00.000Z",
-  "skillCanTeach": null,
-  "images": [],
-  "subcategoriesWantToLearn": [],
-  "favouriteSkills": []
-}
-```
+Регистр email не важен. Ошибки: `400` — не передан email или пароль,
+`401` — неверный email или пароль.
+
+Ответ — тот же объект пользователя без пароля, что и у `/api/register`.
 
 
 ### GET /api/users

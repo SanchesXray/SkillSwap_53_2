@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { ROUTES } from '@/shared/lib/constants'
 
+import { ROUTES } from '@/shared/lib/constants'
+import { useNavigate } from 'react-router-dom'
 import { HeaderNav } from '@/components/header-nav'
 import { NotificationsModal } from '@/components/notifications'
 import { Button } from '@/shared/ui/button'
