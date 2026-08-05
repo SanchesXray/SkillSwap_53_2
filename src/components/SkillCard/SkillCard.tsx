@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react'
 import { Button } from '@/shared/ui/button'
 import { cn } from '@/shared/lib/utils'
 
-import likeIcon from '/assets/skill-card/icons/like.svg'
-import shareIcon from '/assets/skill-card/icons/share.svg'
-import moreIcon from '/assets/skill-card/icons/more-square.svg'
+const likeIcon = '/assets/skill-card/icons/like.svg'
+const shareIcon = '/assets/skill-card/icons/share.svg'
+const moreIcon = '/assets/skill-card/icons/more-square.svg'
 
 type SkillCardProps = {
   title: string

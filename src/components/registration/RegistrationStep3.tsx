@@ -11,7 +11,8 @@ import { getCategories } from '@/api/userApi'
 import type { Category } from '@/shared/types'
 import type { IRegisterForm } from './types'
 import { RegistrationContentWrapper } from './RegistrationContentWrapper'
-import RegistrationImage from '../../../public/images/registration-step-3-image.png'
+
+const RegistrationImage = '/images/registration-step-3-image.png'
 
 interface IRegisterStep3Errors {
   skillName: string

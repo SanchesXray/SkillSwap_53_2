@@ -23,8 +23,9 @@ import { GENDER_OPTIONS, type Gender } from '@/shared/lib/constants'
 import { getCategories, getCities } from '@/api/userApi'
 import type { Category } from '@/shared/types'
 import type { IRegisterForm } from './types'
-import RegistrationImage from '../../../public/images/registration-step-2-image.png'
 import { RegistrationContentWrapper } from './RegistrationContentWrapper'
+
+const RegistrationImage = '/images/registration-step-2-image.png'
 
 export interface IRegisterStep2 {
   avatar: File | null

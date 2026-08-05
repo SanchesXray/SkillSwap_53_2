@@ -2,10 +2,11 @@ import { useState } from 'react'
 import { Input } from '@/shared/ui/input'
 import { Label } from '@/shared/ui/label'
 import { Eye, EyeOff } from 'lucide-react'
-import RegistrationImage from '../../../public/images/registration-step-1-image.png'
 import { Button } from '@/shared/ui/button'
 import { EMAIL_REGEX } from '@/shared/lib/constants'
 import { RegistrationContentWrapper } from './RegistrationContentWrapper'
+
+const RegistrationImage = '/images/registration-step-1-image.png'
 
 interface IRegistrationStep1 {
   email: string

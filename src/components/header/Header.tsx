@@ -1,14 +1,16 @@
-import { useState } from "react";
+import { useState } from 'react'
 
-import { HeaderNav } from "@/components/header-nav";
-import { NotificationsModal } from "@/components/notifications";
-import { Button } from "@/shared/ui/button";
-import { Input } from "@/shared/ui/input";
-import { Logo } from "@/shared/ui/logo";
+import { ROUTES } from '@/shared/lib/constants'
+import { useNavigate } from 'react-router-dom'
+import { HeaderNav } from '@/components/header-nav'
+import { NotificationsModal } from '@/components/notifications'
+import { Button } from '@/shared/ui/button'
+import { Input } from '@/shared/ui/input'
+import { Logo } from '@/shared/ui/logo'
 
 export function Header() {
-  const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
-
+  const [isNotificationsOpen, setIsNotificationsOpen] = useState(false)
+  const navigate = useNavigate()
   return (
     <div className="flex items-center justify-evenly gap-10 p-8 align-middle">
       <Logo />
@@ -23,11 +25,7 @@ export function Header() {
           alt="Поиск"
         />
 
-        <Input
-          placeholder="Искать навык"
-          type="search"
-          className="h-full pl-9"
-        />
+        <Input placeholder="Искать навык" type="search" className="h-full pl-9" />
       </div>
 
       <Button
@@ -43,20 +41,24 @@ export function Header() {
       </Button>
 
       <div className="flex gap-2">
-        <Button variant="outline" className="h-[48px] p-5">
+        <Button
+          variant="outline"
+          className="h-[48px] p-5"
+          onClick={() => navigate(ROUTES.REGISTER)}
+        >
           Войти
         </Button>
 
-        <Button variant="default" className="h-[48px] p-5">
+        <Button
+          variant="default"
+          className="h-[48px] p-5"
+          onClick={() => navigate(ROUTES.REGISTER)}
+        >
           Зарегистрироваться
         </Button>
       </div>
 
-      {isNotificationsOpen && (
-        <NotificationsModal
-          onClose={() => setIsNotificationsOpen(false)}
-        />
-      )}
+      {isNotificationsOpen && <NotificationsModal onClose={() => setIsNotificationsOpen(false)} />}
     </div>
-  );
+  )
 }
