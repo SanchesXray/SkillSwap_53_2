@@ -1,10 +1,8 @@
 import { FC, ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { cn } from '@/shared/lib/utils'
-import type { UserCardUser } from '@/shared/types'
+import type { CatalogUser } from './types'
 import { UserCard } from '../UserCard'
-
-type CatalogUser = UserCardUser
 
 type Props = {
   /** Заголовок блока: "Популярное" / "Новое" / "Точное совпадение" и т.д. */
