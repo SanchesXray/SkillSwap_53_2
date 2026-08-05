@@ -109,6 +109,11 @@ export default function RegisterPage() {
     }
   }
 
+  const handleEndRegistration = () => {
+    setIsSuccessModal(false)
+    navigate(ROUTES.HOME)
+  };
+
   return (
     <main className="flex min-h-screen flex-col bg-background px-space-md py-space-lg">
       <div className="mx-auto flex w-full max-w-4xl items-center justify-between">
@@ -165,7 +170,7 @@ export default function RegisterPage() {
         isSubmitting={isSumbitForm}
         error={registerError}
       />
-      <EndRegistrationModal open={isSuccessModal} onClose={() => setIsSuccessModal(false)} />
+      <EndRegistrationModal open={isSuccessModal} onClose={handleEndRegistration} />
     </main>
   )
 }
