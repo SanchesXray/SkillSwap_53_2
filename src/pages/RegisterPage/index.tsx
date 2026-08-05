@@ -10,6 +10,8 @@ import { Logo } from '@/shared/ui/logo'
 import { RegistrationStep1 } from '@/components/registration/RegistrationStep1'
 import { RegistrationStep2 } from '@/components/registration/RegistrationStep2'
 import { RegistrationStep3 } from '@/components/registration/RegistrationStep3'
+import { RegistrationStep4 } from '@/components/registration/RegistrationStep4'
+import { EndRegistrationModal } from '@/components/registration/EndRegistrationModal'
 import { type IRegisterForm, initialRegisterForm } from '@/components/registration/types'
 
 export default function RegisterPage() {
@@ -18,6 +20,8 @@ export default function RegisterPage() {
 
   const [formError, setFormError] = useState('')
   const [isSumbitForm, setIsSubmitForm] = useState(false)
+  const [isResultModal, setIsResultModal] = useState(false)
+  const [isSuccessModal, setIsSuccessModal] = useState(false)
 
   const navigate = useNavigate()
 
@@ -74,7 +78,12 @@ export default function RegisterPage() {
 
   const handleSubmitStep3 = () => {
     console.log('Данные регистрации:', form)
-    setStep(4)
+    setIsResultModal(true)
+  }
+
+  const handleCloseResultModal = () => {
+    setIsResultModal(false)
+    setIsSuccessModal(true)
   }
 
   return (
@@ -125,6 +134,13 @@ export default function RegisterPage() {
           onSubmitForm={handleSubmitStep3}
         />
       )}
+      <RegistrationStep4
+        open={isResultModal}
+        onSubmit={handleCloseResultModal}
+        onClose={() => setIsResultModal(false)}
+        form={form}
+      />
+      <EndRegistrationModal open={isSuccessModal} onClose={() => setIsSuccessModal(false)} />
     </main>
   )
 }
