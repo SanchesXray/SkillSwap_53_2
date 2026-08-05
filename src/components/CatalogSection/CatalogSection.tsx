@@ -26,7 +26,7 @@ type Props = {
   /** Кастомный slot вместо стандартной карточки (когда Dmitriy сделает свою). */
   renderCard?: (user: CatalogUser) => ReactNode
   /** Клик по избранному в карточке. */
-  onLike?: (userId: string, isLiked: boolean) => Promise<void> 
+  onLike?: (userId: string, isLiked: boolean) => Promise<void>
   className?: string
 }
 
@@ -77,7 +77,7 @@ export const CatalogSection: FC<Props> = ({
               {renderCard ? (
                 renderCard(user)
               ) : (
-               <UserCard
+                <UserCard
                   user={user}
                   onLearnMore={onCardClick}
                   onLike={onLike}
