@@ -2,10 +2,10 @@
 import { faker } from '@faker-js/faker';
 import fs from 'fs';
 import path from 'path';
-import type { User, Notification } from '../../src/shared/types';
+import type { User, Notification, Skill } from '../../src/shared/types';
 import { getAllSkills } from './categories';
 
-const generateNotificationsForUser = (user: User, allUsers: User[], allSkills: any[]): Notification[] => {
+const generateNotificationsForUser = (user: User, allUsers: User[], allSkills: Skill[]): Notification[] => {
   const notifications: Notification[] = [];
   let notificationId = 1;
 
