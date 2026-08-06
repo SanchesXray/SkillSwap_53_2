@@ -4287,6 +4287,48 @@
       "dateRegistration": "2026-08-05T18:22:36.637Z",
       "aboutMe": "dsadsadasd",
       "favouriteSkills": []
+    },
+    {
+      "id": "1786029188085",
+      "name": "Сергей",
+      "email": "karzanov-sergei@icloud.com",
+      "password": "123456789",
+      "avatarUrl": "https://i.pravatar.cc/200?img=27",
+      "location": "Санкт-Петербург",
+      "age": "22 года",
+      "gender": "male",
+      "skillCanTeach": {
+        "id": "17",
+        "name": "2312",
+        "category": "Дом и уют",
+        "description": "123213",
+        "type": "teach",
+        "color": "#F7EBE5",
+        "tags": [],
+        "imageUrl": null,
+        "authorId": "1786029188085",
+        "createdAt": "2026-08-06T15:13:08.085Z"
+      },
+      "images": [],
+      "subcategoriesWantToLearn": [
+        {
+          "id": "9",
+          "name": "Английский",
+          "category": "Иностранные языки",
+          "description": "",
+          "type": "learn",
+          "color": "#EBE5C5",
+          "tags": [],
+          "imageUrl": null,
+          "authorId": "",
+          "createdAt": "2026-08-06T15:13:08.085Z"
+        }
+      ],
+      "likeCount": 0,
+      "likedBy": [],
+      "dateRegistration": "2026-08-06T15:13:08.085Z",
+      "aboutMe": "123213",
+      "favouriteSkills": []
     }
   ],
   "notifications": [
@@ -4297,7 +4339,7 @@
       "type": "offer",
       "message": "Melanie Cummings предлагает вам обмен (Английский)",
       "details": "Перейти в профиль, чтобы обсудить детали",
-      "read": false,
+      "read": true,
       "createdAt": "2026-07-27T10:53:54.783Z"
     },
     {
@@ -4307,7 +4349,7 @@
       "type": "message",
       "message": "Louise Hackett отправил вам сообщение: \"Привет! Давай обменяемся опытом?\"",
       "details": "Перейти в профиль, чтобы обсудить детали",
-      "read": false,
+      "read": true,
       "createdAt": "2026-07-28T14:09:06.321Z"
     },
     {
@@ -4317,7 +4359,7 @@
       "type": "message",
       "message": "Bernie Hane отправил вам сообщение: \"Давай созвонимся?\"",
       "details": "Перейти в профиль, чтобы обсудить детали",
-      "read": false,
+      "read": true,
       "createdAt": "2026-07-22T06:26:33.343Z"
     },
     {
@@ -4327,7 +4369,7 @@
       "type": "message",
       "message": "Delpha Dickens отправил вам сообщение: \"Привет! Давай обменяемся опытом?\"",
       "details": "Перейти в профиль, чтобы обсудить детали",
-      "read": false,
+      "read": true,
       "createdAt": "2026-07-27T06:01:10.989Z"
     },
     {
