@@ -1,8 +1,8 @@
 import { FC, ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { cn } from '@/shared/lib/utils'
-import { SkillCardMock } from './SkillCardMock'
 import type { CatalogUser } from './types'
+import { UserCard } from '../UserCard'
 
 type Props = {
   /** Заголовок блока: "Популярное" / "Новое" / "Точное совпадение" и т.д. */
@@ -21,10 +21,10 @@ type Props = {
   emptyText?: string
   /** Клик по карточке — переход в профиль. */
   onCardClick?: (userId: string) => void
-  /** Клик по избранному в карточке. */
-  onFavoriteClick?: (userId: string) => void
   /** Кастомный slot вместо стандартной карточки (когда Dmitriy сделает свою). */
   renderCard?: (user: CatalogUser) => ReactNode
+  /** Клик по избранному в карточке. */
+  onLike?: (userId: string, isLiked: boolean) => Promise<void>
   className?: string
 }
 
@@ -43,7 +43,7 @@ export const CatalogSection: FC<Props> = ({
   isLoading = false,
   emptyText = 'Ничего не найдено',
   onCardClick,
-  onFavoriteClick,
+  onLike,
   renderCard,
   className,
 }) => {
@@ -75,10 +75,10 @@ export const CatalogSection: FC<Props> = ({
               {renderCard ? (
                 renderCard(user)
               ) : (
-                <SkillCardMock
+                <UserCard
                   user={user}
-                  onDetailsClick={onCardClick}
-                  onFavoriteClick={onFavoriteClick}
+                  onLearnMore={onCardClick}
+                  onLike={onLike}
                   className="w-full"
                 />
               )}
