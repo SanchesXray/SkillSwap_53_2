@@ -12,7 +12,6 @@ const fetchUsers = async (): Promise<CatalogUser[]> => {
 
 export default function CatalogPage() {
   const [users, setUsers] = useState<CatalogUser[]>([])
-  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     const loadData = async () => {
@@ -22,8 +21,6 @@ export default function CatalogPage() {
         setUsers(data)
       } catch (error) {
         console.error('Ошибка загрузки:', error)
-      } finally {
-        setLoading(false)
       }
     }
     loadData()
