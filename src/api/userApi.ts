@@ -11,7 +11,7 @@ import { calculateAge } from '@/utils/dateUtils';
 const API_URL = 'http://localhost:3001/api';
 
 // ─── Временная функция (пока нет авторизации) ──────────────
-const getCurrentUserId = (): string => {
+export const getCurrentUserId = (): string => {
   return '1'; // TODO: заменить на реального пользователя после авторизации
   /* const getCurrentUserId = (): string => {
   const user = JSON.parse(localStorage.getItem('user') || '{}');
