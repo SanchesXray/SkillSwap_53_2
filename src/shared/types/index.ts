@@ -82,7 +82,31 @@ export interface LoginData {
   password: string;
 }
 
-// ─── Register ──────────────────────────────────────────────
+// ─── Register: тело запроса POST /api/register ─────────────
+export interface RegisterPayload {
+  name: string;
+  email: string;
+  password: string;
+  location: string;
+  age: string;
+  gender: string;
+  aboutMe: string;
+  avatarUrl: string | null;
+  images: string[];
+  skillCanTeach: {
+    name: string;
+    description: string;
+    categoryId: string | null;
+    subcategoryId: string | null;
+  } | null;
+  /** Что пользователь хочет изучать — сервер сам резолвит имена по id */
+  wantToLearn: {
+    categoryId: string | null;
+    subcategoryId: string | null;
+  } | null;
+}
+
+// ─── Register (форма) ──────────────────────────────────────
 export interface RegisterData {
   name: string;
   birthDate: string;

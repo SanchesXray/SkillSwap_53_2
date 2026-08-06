@@ -2,12 +2,6 @@
 
 import * as React from "react"
 import { Link } from 'react-router-dom';
-const businessIcon = "/assets/nav-icons/business-icon.svg";
-const languagesIcon = "/assets/nav-icons/languages-icon.svg";
-const homeIcon = "/assets/nav-icons/home-icon.svg";
-const creativityIcon = "/assets/nav-icons/creativity-icon.svg";
-const educationIcon = "/assets/nav-icons/education-icon.svg";
-const healthIcon = "/assets/nav-icons/health-icon.svg";
 
 import {
   NavigationMenu,

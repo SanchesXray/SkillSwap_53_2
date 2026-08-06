@@ -1,11 +1,13 @@
 // Расширенный тип пользователя для карточки каталога.
 // Когда бэкенд/моки будут готовы — заменим на импорт из '@/shared/types'.
-export interface CatalogUser {
+import type { UserCardUser } from '@/shared/types'
+
+export interface CatalogUser  extends UserCardUser {
   id: string
   name: string
-  avatarUrl: string | null
+  avatarUrl: string
   city: string
-  age: number
+  age: string
   /** Навык, которому пользователь может научить (главный) */
   canTeach: {
     id: string
@@ -19,7 +21,6 @@ export interface CatalogUser {
     title: string
     colorKey?: TagColorKey
   }>
-  isFavorite?: boolean
 }
 
 export type TagColorKey =

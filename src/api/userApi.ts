@@ -1,57 +1,28 @@
 import type {
   SafeUser,
-  RegisterData,
+  RegisterPayload,
   UserFilters,
   Category,
   User,
   City,
 } from '@/shared/types'
-import { calculateAge } from '@/utils/dateUtils';
+import { getAuthUser } from '@/features/auth/model/authUtils';
 
 const API_URL = 'http://localhost:3001/api';
 
-// ─── Временная функция (пока нет авторизации) ──────────────
-export const getCurrentUserId = (): string => {
-  return '1'; // TODO: заменить на реального пользователя после авторизации
-  /* const getCurrentUserId = (): string => {
-  const user = JSON.parse(localStorage.getItem('user') || '{}');
-  return user?.id || ''; */
-
+const getCurrentUserId = (): string => {
+  return getAuthUser()?.id ?? '1';
 };
 
 // ============================================================
 // API-ЗАПРОСЫ
 // ============================================================
 
-export const registerUser = async (userData: RegisterData): Promise<SafeUser> => {
+export const registerUser = async (payload: RegisterPayload): Promise<SafeUser> => {
   try {
-    if (!userData.name || !userData.email || !userData.password) {
+    if (!payload.name || !payload.email || !payload.password) {
       throw new Error('Имя, email и пароль обязательны');
     }
-
-    const age = calculateAge(userData.birthDate);
-    const payload = {
-      name: userData.name,
-      email: userData.email,
-      password: userData.password,
-      location: userData.city,
-      age: age,
-      gender: userData.gender,
-      
-      wantToLearn: {
-        category: userData.wantToLearnCategory,
-        subcategory: userData.wantToLearnSubcategory,
-        name: userData.wantToLearnSkill,
-      },
-      
-      canTeach: {
-        category: userData.canTeachCategory,
-        subcategory: userData.canTeachSubcategory,
-        name: userData.canTeachSkill,
-        description: userData.canTeachDescription,
-        image: userData.canTeachImage,
-      },
-    };
 
     const response = await fetch(`${API_URL}/register`, {
       method: 'POST',

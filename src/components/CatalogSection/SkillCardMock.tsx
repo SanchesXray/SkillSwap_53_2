@@ -42,7 +42,7 @@ export const SkillCardMock: FC<Props> = ({
   onFavoriteClick,
   className,
 }) => {
-  const [isFav, setIsFav] = useState(user.isFavorite ?? false)
+  const [isFav, setIsFav] = useState(user.isLiked ?? false)
 
   const visibleLearn = user.wantsToLearn.slice(0, MAX_VISIBLE_LEARN_TAGS)
   const hiddenCount = user.wantsToLearn.length - visibleLearn.length
@@ -140,11 +140,16 @@ export const SkillCardMock: FC<Props> = ({
   )
 }
 
-/** Простое склонение "год/года/лет". */
-function getYearWord(age: number): string {
-  const mod10 = age % 10
-  const mod100 = age % 100
-  if (mod10 === 1 && mod100 !== 11) return 'год'
-  if ([2, 3, 4].includes(mod10) && ![12, 13, 14].includes(mod100)) return 'года'
-  return 'лет'
+function getYearWord(age: string): string {
+  if (!age || isNaN(parseInt(age, 10))) {
+    return 'лет';
+  }
+
+  const ageNumber = parseInt(age, 10);
+  const mod10 = ageNumber % 10;
+  const mod100 = ageNumber % 100;
+
+  if (mod10 === 1 && mod100 !== 11) return 'год';
+  if ([2, 3, 4].includes(mod10) && ![12, 13, 14].includes(mod100)) return 'года';
+  return 'лет';
 }
