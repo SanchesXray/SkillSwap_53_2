@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
 import { fn } from 'storybook/test'
-import { DatePicker } from './date-picker'
-import { Label } from './label'
+import { DatePicker } from '../shared/ui/date-picker'
+import { Label } from '../shared/ui/label'
 
 const meta = {
   title: 'Shared UI/DatePicker',

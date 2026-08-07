@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
 import { GENDER_OPTIONS } from '@/shared/lib/constants'
-import { Label } from './label'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './select'
+import { Label } from '../shared/ui/label'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../shared/ui/select'
 
 const meta = {
   title: 'Shared UI/Select',

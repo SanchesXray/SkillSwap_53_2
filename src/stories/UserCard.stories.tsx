@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { fn } from 'storybook/test'
 import type { Skill, UserCardUser } from '@/shared/types'
-import { UserCard } from './UserCard'
+import { UserCard } from '../components/UserCard'
 
 const avatar =
   'data:image/svg+xml;utf8,' +

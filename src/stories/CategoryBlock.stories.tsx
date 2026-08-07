@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import type { Category } from '@/shared/types'
-import { CategoryBlock } from './CategoryBlock'
+import { CategoryBlock } from '../components/CategoryBlock/CategoryBlock'
 
 const languagesCategory: Category = {
   id: 'languages',

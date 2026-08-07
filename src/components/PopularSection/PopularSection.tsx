@@ -12,23 +12,32 @@ function toCatalogUser(user: SafeUser): CatalogUser | null {
   return {
     id: user.id,
     name: user.name,
-    avatarUrl: user.avatarUrl || null,
+    avatarUrl: user.avatarUrl || '/default-avatar.png',
     city: user.location?.split(',')[0]?.trim() || 'Город не указан',
-    age: Number.parseInt(user.age, 10) || 0,
+    age: user.age || 'Возраст не указан',
 
-    canTeach: {
-      id: user.skillCanTeach.id,
-      title: user.skillCanTeach.name,
-    },
+    gender: user.gender || 'Не указан',
+    likeCount: user.likeCount || 0,
+    aboutMe: user.aboutMe || '',
+    email: user.email || '',
+    isLiked: user.isLiked || false,
 
-    wantsToLearn: user.subcategoriesWantToLearn.map((skill) => ({
-      id: skill.id,
-      title: skill.name,
-    })),
+    skillCanTeach: user.skillCanTeach,
+    subcategoriesWantToLearn: user.subcategoriesWantToLearn || [],
+    favouriteSkills: user.favouriteSkills || [],
 
-    isFavorite: user.isLiked,
+    canTeach: user.skillCanTeach ? {
+    id: user.skillCanTeach.id,
+    title: user.skillCanTeach.name,
+  } : { id: '0', title: 'Не указано' },
+
+    wantsToLearn: (user.subcategoriesWantToLearn || []).map((skill) => ({
+    id: skill.id,
+    title: skill.name,
+  })),
   }
 }
+
 
 export function PopularSection() {
   const [users, setUsers] = useState<SafeUser[]>([])

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Logo } from './logo'
+import { Logo } from '../shared/ui/logo'
 
 const meta = {
   title: 'Shared UI/Logo',

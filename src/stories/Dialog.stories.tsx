@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Button } from './button'
+import { Button } from '../shared/ui/button'
 import {
   Dialog,
   DialogClose,
@@ -9,9 +9,9 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from './dialog'
-import { Input } from './input'
-import { Label } from './label'
+} from '../shared/ui/dialog'
+import { Input } from '../shared/ui/input'
+import { Label } from '../shared/ui/label'
 
 const meta = {
   title: 'Shared UI/Dialog',

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { fn } from 'storybook/test'
-import { SkillCard } from './SkillCard'
+import { SkillCard } from '../components/SkillCard'
 
 async function loadImageFiles(paths: string[]): Promise<File[]> {
   const files = await Promise.all(

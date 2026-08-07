@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { NotificationBanner } from './NotificationBanner'
+import { NotificationBanner } from '../components/NotificationsBanner'
 
 const meta = {
   title: 'Components/NotificationBanner',

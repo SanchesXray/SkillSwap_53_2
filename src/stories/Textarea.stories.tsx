@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { Label } from './label'
-import { Textarea } from './textarea'
+import { Label } from '../shared/ui/label'
+import { Textarea } from '../shared/ui/textarea'
 
 const meta = {
   title: 'Shared UI/Textarea',

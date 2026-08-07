@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { SuccessModal } from './SuccessModal'
+import { SuccessModal } from '../components/SuccessModal'
 
 const meta = {
   title: 'Components/SuccessModal',

@@ -1,7 +1,7 @@
 // TODO: реализовать страницу CatalogPage
 
-import { FilterBlock } from "@/components/filter-block/FilterBlock";
-import { NotificationBanner } from "@/components/notifications-banner";
+import { FilterBlock } from "@/components/FilterBlock/FilterBlock";
+import { NotificationBanner } from "@/components/NotificationsBanner";
 
 export default function CatalogPage() {
   return (

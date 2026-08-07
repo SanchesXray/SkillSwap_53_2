@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Input } from './input'
-import { Label } from './label'
+import { Input } from '../shared/ui/input'
+import { Label } from '../shared/ui/label'
 
 const meta = {
   title: 'Shared UI/Input',

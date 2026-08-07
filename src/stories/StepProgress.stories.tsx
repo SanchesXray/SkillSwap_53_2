@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { StepProgress } from './step-progress'
+import { StepProgress } from '../shared/ui/step-progress'
 
 const meta = {
   title: 'Shared UI/StepProgress',

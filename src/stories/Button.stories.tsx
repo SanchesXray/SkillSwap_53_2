@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { HeartIcon, PlusIcon } from 'lucide-react'
-import { Button } from './button'
+import { Button } from '../shared/ui/button'
 
 const variants = ['default', 'outline', 'secondary', 'ghost', 'destructive', 'link'] as const
 const textSizes = ['xs', 'sm', 'default', 'lg'] as const
