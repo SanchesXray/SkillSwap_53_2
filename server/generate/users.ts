@@ -2,6 +2,7 @@ import { faker } from '@faker-js/faker';
 import fs from 'fs';
 import path from 'path';
 import { getAllSkills } from './categories';
+import { CITIES } from './cities'; 
 import type { User } from '../../src/shared/types';
 
 const generateUser = (id: string): User => {
@@ -10,7 +11,7 @@ const generateUser = (id: string): User => {
   const gender = faker.helpers.arrayElement(['Мужской', 'Женский']);
   const age = faker.number.int({ min: 18, max: 65 });
   const allSkills = getAllSkills();
-  
+  const randomCity = faker.helpers.arrayElement(CITIES);
   const canTeachSkill = faker.helpers.arrayElement(allSkills);
   const availableForLearn = allSkills.filter(s => s.id !== canTeachSkill.id);
   const learnCount = faker.number.int({ min: 1, max: 3 });
@@ -21,13 +22,12 @@ const generateUser = (id: string): User => {
   const images = Array.from({ length: imageCount }, (_, i) => 
     `https://picsum.photos/seed/user${id}_${i+1}/400/300`
   );
-  const city = faker.location.city();
 
   return {
     id,
     avatarUrl: faker.image.avatar(),
     name: `${firstName} ${lastName}`,
-    location: `${city}, Россия`,
+    location: `${randomCity.name}, Россия`,
     age: `${age} ${faker.helpers.arrayElement(['год', 'года', 'лет'])}`,
     gender,
     skillCanTeach: canTeachSkill,
