@@ -4,30 +4,59 @@ import { MemoryRouter } from 'react-router-dom'
 import { CatalogSection } from './CatalogSection'
 import type { CatalogUser } from './types'
 
-const mockUsers: CatalogUser[] = [
-  {
-    id: '1',
-    name: 'Иван',
-    avatarUrl: null,
-    city: 'Санкт-Петербург',
-    age: 34,
-    canTeach: { id: 's1', title: 'Игра на барабанах', colorKey: 'creativity' },
-    wantsToLearn: [
-      { id: 'l1', title: 'Тайм менеджмент' },
-      { id: 'l2', title: 'Медитация' },
-      { id: 'l3', title: 'Йога' },
-      { id: 'l4', title: 'Английский' },
-    ],
+const createMockUser = (overrides: Partial<CatalogUser> = {}): CatalogUser => ({
+  id: '1',
+  name: 'Иван',
+  avatarUrl: '/avatar.png',
+  city: 'Санкт-Петербург',
+  age: '34',
+  gender: 'Мужской',
+  likeCount: 10,
+  aboutMe: 'О себе',
+  email: 'ivan@mail.ru',
+  isLiked: false,
+  skillCanTeach: {
+    id: 's1',
+    name: 'Игра на барабанах',
+    description: '',
+    type: 'teach' as const,
+    category: 'creativity',
+    tags: [],
+    imageUrl: null,
+    authorId: '1',
+    createdAt: new Date().toISOString(),
   },
-  {
+  subcategoriesWantToLearn: [
+    { id: 'l1', name: 'Тайм менеджмент', description: '', type: 'learn' as const, category: 'business', tags: [], imageUrl: null, authorId: '1', createdAt: new Date().toISOString() },
+    { id: 'l2', name: 'Медитация', description: '', type: 'learn' as const, category: 'health', tags: [], imageUrl: null, authorId: '1', createdAt: new Date().toISOString() },
+    { id: 'l3', name: 'Йога', description: '', type: 'learn' as const, category: 'health', tags: [], imageUrl: null, authorId: '1', createdAt: new Date().toISOString() },
+    { id: 'l4', name: 'Английский', description: '', type: 'learn' as const, category: 'languages', tags: [], imageUrl: null, authorId: '1', createdAt: new Date().toISOString() },
+  ],
+  favouriteSkills: [],
+  canTeach: {
+    id: 's1',
+    title: 'Игра на барабанах',
+    colorKey: 'creativity',
+  },
+  wantsToLearn: [
+    { id: 'l1', title: 'Тайм менеджмент', colorKey: 'business' },
+    { id: 'l2', title: 'Медитация', colorKey: 'health' },
+    { id: 'l3', title: 'Йога', colorKey: 'health' },
+    { id: 'l4', title: 'Английский', colorKey: 'languages' },
+  ],
+  ...overrides,
+})
+
+const mockUsers: CatalogUser[] = [
+  createMockUser(),
+  createMockUser({
     id: '2',
     name: 'Анна',
-    avatarUrl: null,
     city: 'Казань',
-    age: 26,
-    canTeach: { id: 's2', title: 'Английский язык', colorKey: 'languages' },
-    wantsToLearn: [{ id: 'l1', title: 'Тайм менеджмент' }],
-  },
+    age: '26',
+    isLiked: true,
+    wantsToLearn: [{ id: 'l1', title: 'Тайм менеджмент', colorKey: 'business' }],
+  }),
 ]
 
 const renderWithRouter = (ui: React.ReactElement) =>
@@ -54,8 +83,16 @@ describe('CatalogSection', () => {
   })
 
   it('показывает "+N" для скрытых тегов "хочет научиться"', () => {
-    renderWithRouter(<CatalogSection title="Популярное" users={[mockUsers[0]]} />)
-    // По умолчанию видно 2, у Ивана всего 4 ---> должно быть +2
+    const userWithManySkills = createMockUser({
+      wantsToLearn: [
+        { id: 'l1', title: 'Тайм менеджмент', colorKey: 'business' },
+        { id: 'l2', title: 'Медитация', colorKey: 'health' },
+        { id: 'l3', title: 'Йога', colorKey: 'health' },
+        { id: 'l4', title: 'Английский', colorKey: 'languages' },
+      ],
+    })
+
+    renderWithRouter(<CatalogSection title="Популярное" users={[userWithManySkills]} />)
     expect(screen.getByText('+2')).toBeInTheDocument()
   })
 
