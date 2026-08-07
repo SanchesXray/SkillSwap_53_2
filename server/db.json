@@ -4092,18 +4092,60 @@
       "dateRegistration": "2026-08-05T18:22:36.637Z",
       "aboutMe": "dsadsadasd",
       "favouriteSkills": []
+    },
+    {
+      "id": "1786029188085",
+      "name": "Сергей",
+      "email": "karzanov-sergei@icloud.com",
+      "password": "123456789",
+      "avatarUrl": "https://i.pravatar.cc/200?img=27",
+      "location": "Санкт-Петербург",
+      "age": "22 года",
+      "gender": "male",
+      "skillCanTeach": {
+        "id": "17",
+        "name": "2312",
+        "category": "Дом и уют",
+        "description": "123213",
+        "type": "teach",
+        "color": "#F7EBE5",
+        "tags": [],
+        "imageUrl": null,
+        "authorId": "1786029188085",
+        "createdAt": "2026-08-06T15:13:08.085Z"
+      },
+      "images": [],
+      "subcategoriesWantToLearn": [
+        {
+          "id": "9",
+          "name": "Английский",
+          "category": "Иностранные языки",
+          "description": "",
+          "type": "learn",
+          "color": "#EBE5C5",
+          "tags": [],
+          "imageUrl": null,
+          "authorId": "",
+          "createdAt": "2026-08-06T15:13:08.085Z"
+        }
+      ],
+      "likeCount": 0,
+      "likedBy": [],
+      "dateRegistration": "2026-08-06T15:13:08.085Z",
+      "aboutMe": "123213",
+      "favouriteSkills": []
     }
   ],
   "notifications": [
     {
       "id": "1",
       "userid": "1",
-      "fromUserId": "42",
-      "type": "reject",
-      "message": "Agnes Bradtke отклонил ваш обмен",
-      "details": "Предложите другой вариант",
+      "fromUserId": "19",
+      "type": "offer",
+      "message": "Melanie Cummings предлагает вам обмен (Английский)",
+      "details": "Перейти в профиль, чтобы обсудить детали",
       "read": true,
-      "createdAt": "2026-08-02T09:50:11.571Z"
+      "createdAt": "2026-07-27T10:53:54.783Z"
     },
     {
       "id": "2",
@@ -4112,18 +4154,18 @@
       "type": "accept",
       "message": "Eugene Goldner принял ваш обмен: \"обмен навыками\"",
       "details": "Перейти в профиль, чтобы обсудить детали",
-      "read": false,
-      "createdAt": "2025-12-14T06:53:56.426Z"
+      "read": true,
+      "createdAt": "2026-07-28T14:09:06.321Z"
     },
     {
       "id": "3",
       "userid": "1",
       "fromUserId": "47",
-      "type": "reject",
-      "message": "Domingo Bode отклонил ваш обмен",
-      "details": "Предложите другой вариант",
+      "type": "message",
+      "message": "Bernie Hane отправил вам сообщение: \"Давай созвонимся?\"",
+      "details": "Перейти в профиль, чтобы обсудить детали",
       "read": true,
-      "createdAt": "2025-11-12T15:17:33.739Z"
+      "createdAt": "2026-07-22T06:26:33.343Z"
     },
     {
       "id": "4",
@@ -4132,8 +4174,8 @@
       "type": "accept",
       "message": "Benjamin Bogisich принял ваш обмен: \"обмен навыками\"",
       "details": "Перейти в профиль, чтобы обсудить детали",
-      "read": false,
-      "createdAt": "2026-08-03T11:22:17.633Z"
+      "read": true,
+      "createdAt": "2026-07-27T06:01:10.989Z"
     },
     {
       "id": "5",

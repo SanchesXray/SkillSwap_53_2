@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 
+import { getUserNotifications, markAllAsRead } from "@/api/notificationApi";
+import { getAuthUser } from "@/features/auth/model/authUtils";
+import type { Notification } from "@/shared/types";
 import { Button } from "@/shared/ui/button";
 
 import { NotificationItem } from "./NotificationItem";
-import { notifications as initialNotifications } from "./notifications.data";
 
 type NotificationsModalProps = {
   onClose: () => void;
@@ -12,9 +14,32 @@ type NotificationsModalProps = {
 export function NotificationsModal({
   onClose,
 }: NotificationsModalProps) {
-  const [notifications, setNotifications] = useState(initialNotifications);
+  const [notifications, setNotifications] = useState<Notification[]>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    const user = getAuthUser();
+
+    if (!user) {
+      onClose();
+      return;
+    }
+
+    const userId = user.id;
+
+    async function loadNotifications() {
+      try {
+        const response = await getUserNotifications(userId);
+        setNotifications(response.items);
+      } catch (error) {
+        console.error("Ошибка загрузки уведомлений:", error);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadNotifications();
+
     function handleEscape(event: KeyboardEvent) {
       if (event.key === "Escape") {
         onClose();
@@ -28,34 +53,36 @@ export function NotificationsModal({
     };
   }, [onClose]);
 
-  const { newNotifications, readNotifications } = notifications.reduce(
-    (acc, notification) => {
-      if (notification.isRead) {
-        acc.readNotifications.push(notification);
-      } else {
-        acc.newNotifications.push(notification);
-      }
-
-      return acc;
-    },
-    {
-      newNotifications: [] as typeof notifications,
-      readNotifications: [] as typeof notifications,
-    },
+  const newNotifications = notifications.filter(
+    (notification) => !notification.read,
   );
 
-  function readAll() {
-    setNotifications((prev) =>
-      prev.map((notification) => ({
-        ...notification,
-        isRead: true,
-      })),
-    );
+  const readNotifications = notifications.filter(
+    (notification) => notification.read,
+  );
+
+  async function readAll() {
+    const user = getAuthUser();
+
+    if (!user) return;
+
+    try {
+      await markAllAsRead(user.id);
+
+      setNotifications((prev) =>
+        prev.map((notification) => ({
+          ...notification,
+          read: true,
+        })),
+      );
+    } catch (error) {
+      console.error(error);
+    }
   }
 
   function clearRead() {
     setNotifications((prev) =>
-      prev.filter((notification) => !notification.isRead),
+      prev.filter((notification) => !notification.read),
     );
   }
 
@@ -75,40 +102,46 @@ export function NotificationsModal({
           </Button>
         </div>
 
-        <div className="flex flex-col gap-6">
-          {newNotifications.length ? (
-            newNotifications.map((notification) => (
-              <NotificationItem
-                key={`new-${notification.id}`}
-                notification={notification}
-                showButton
-              />
-            ))
-          ) : (
-            <p className="text-muted-foreground">
-              Нет новых уведомлений
-            </p>
-          )}
-        </div>
+        {loading ? (
+          <p>Загрузка...</p>
+        ) : (
+          <>
+            <div className="flex flex-col gap-6">
+              {newNotifications.length ? (
+                newNotifications.map((notification) => (
+                  <NotificationItem
+                    key={notification.id}
+                    notification={notification}
+                    showButton
+                  />
+                ))
+              ) : (
+                <p className="text-muted-foreground">
+                  Нет новых уведомлений
+                </p>
+              )}
+            </div>
 
-        <div className="mt-10 mb-6 flex items-center justify-between">
-          <h3 className="text-xl font-semibold">
-            Просмотренные
-          </h3>
+            <div className="mt-10 mb-6 flex items-center justify-between">
+              <h3 className="text-xl font-semibold">
+                Просмотренные
+              </h3>
 
-          <Button variant="link" onClick={clearRead}>
-            Очистить
-          </Button>
-        </div>
+              <Button variant="link" onClick={clearRead}>
+                Очистить
+              </Button>
+            </div>
 
-        <div className="flex flex-col gap-6">
-          {readNotifications.map((notification) => (
-            <NotificationItem
-              key={`read-${notification.id}`}
-              notification={notification}
-            />
-          ))}
-        </div>
+            <div className="flex flex-col gap-6">
+              {readNotifications.map((notification) => (
+                <NotificationItem
+                  key={notification.id}
+                  notification={notification}
+                />
+              ))}
+            </div>
+          </>
+        )}
       </div>
     </div>
   );
