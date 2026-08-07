@@ -32,12 +32,22 @@ export function Header() {
         variant="outline"
         className="h-[48px] w-[48px] p-0"
         onClick={() => setIsNotificationsOpen(true)}
+        aria-label="Уведомления"
       >
-        <img src="/assets/notification-icon.svg" alt="Уведомления" />
+        <img src="/assets/notification-icon.svg" alt="" />
       </Button>
 
-      <Button variant="link" className="h-[48px]">
-        <img src="/assets/dark-theme-icon.svg" alt="Переключить тему" />
+      <Button
+        variant="outline"
+        className="h-[48px] w-[48px] p-0"
+        onClick={() => navigate(ROUTES.FAVORITES)}
+        aria-label="Избранное"
+      >
+        <img src="/assets/heart-icon.svg" alt="" className="h-5 w-5" />
+      </Button>
+
+      <Button variant="link" className="h-[48px]" aria-label="Переключить тему">
+        <img src="/assets/dark-theme-icon.svg" alt="" />
       </Button>
 
       <div className="flex gap-2">
