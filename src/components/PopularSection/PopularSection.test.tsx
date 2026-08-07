@@ -5,6 +5,7 @@ import type { SafeUser, Skill } from '@/shared/types'
 import { getUsers } from '@/api/userApi'
 
 import { PopularSection } from './PopularSection'
+import { calculateAge } from '@/utils/dateUtils'
 
 vi.mock('@/api/userApi', () => ({
   getUsers: vi.fn(),
@@ -25,13 +26,16 @@ function makeSkill(id: string, name: string): Skill {
 }
 
 function makeUser(id: string, name: string, likeCount: number): SafeUser {
+  const birthDate = '1995-06-15'; // TODO добавляем дату рождения
+  const age = calculateAge(birthDate); // TODO "29 лет"
   return {
     id,
     name,
     likeCount,
     avatarUrl: '',
     location: 'Москва',
-    age: '25',
+    age,
+    birthDate,
     gender: 'Мужской',
     skillCanTeach: makeSkill(`teach-${id}`, 'Тестовый навык'),
     subcategoriesWantToLearn: [makeSkill(`learn-${id}`, 'Другой навык')],

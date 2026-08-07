@@ -14,10 +14,11 @@ function toCatalogUser(user: SafeUser): CatalogUser | null {
     avatarUrl: user.avatarUrl || '',
     city: user.location?.split(',')[0]?.trim() || 'Город не указан',
 
-    canTeach: {
-      id: user.skillCanTeach.id,
-      title: user.skillCanTeach.name,
-    },
+    gender: user.gender || 'Не указан',
+    likeCount: user.likeCount || 0,
+    aboutMe: user.aboutMe || '',
+    email: user.email || '',
+    isLiked: user.isLiked || false,
 
     wantsToLearn: user.subcategoriesWantToLearn.map((skill) => ({
       id: skill.id,
@@ -25,6 +26,7 @@ function toCatalogUser(user: SafeUser): CatalogUser | null {
     })),
   }
 }
+
 
 export function PopularSection() {
   const [users, setUsers] = useState<SafeUser[]>([])
