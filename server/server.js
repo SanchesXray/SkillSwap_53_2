@@ -97,7 +97,8 @@ server.post('/api/register', (req, res) => {
     likedBy: [],
     dateRegistration: new Date().toISOString(),
     aboutMe: aboutMe || '',
-    favouriteSkills: []
+    favouriteSkills: [],
+    age: calculateAge(birthDate),
   };
 
   db.users.push(newUser);
@@ -216,8 +217,7 @@ server.patch('/api/users/:id', (req, res) => {
   const updatedUser = {
     ...db.users[userIndex],
     ...updates,
-    id: db.users[userIndex].id,
-    password: db.users[userIndex].password
+    id: db.users[userIndex].id
   };
 
   db.users[userIndex] = updatedUser;
