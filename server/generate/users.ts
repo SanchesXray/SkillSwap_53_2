@@ -4,12 +4,12 @@ import path from 'path';
 import { getAllSkills } from './categories';
 import { CITIES } from './cities'; 
 import type { User } from '../../src/shared/types';
+import { calculateAge } from '../../src/utils/dateUtils.js';
 
 const generateUser = (id: string): User => {
   const firstName = faker.person.firstName();
   const lastName = faker.person.lastName();
   const gender = faker.helpers.arrayElement(['Мужской', 'Женский']);
-  const age = faker.number.int({ min: 18, max: 65 });
   const allSkills = getAllSkills();
   const randomCity = faker.helpers.arrayElement(CITIES);
   const canTeachSkill = faker.helpers.arrayElement(allSkills);
@@ -23,6 +23,13 @@ const generateUser = (id: string): User => {
     `https://picsum.photos/seed/user${id}_${i+1}/400/300`
   );
 
+  const birthDate = faker.date.birthdate({ 
+    mode: 'age', 
+    min: 18, 
+    max: 65 
+  }).toISOString().split('T')[0];
+  const age = calculateAge(birthDate);
+
   return {
     id,
     avatarUrl: faker.image.avatar(),
@@ -30,6 +37,7 @@ const generateUser = (id: string): User => {
     location: `${randomCity.name}, Россия`,
     age: `${age} ${faker.helpers.arrayElement(['год', 'года', 'лет'])}`,
     gender,
+    birthDate,
     skillCanTeach: canTeachSkill,
     images,
     likedBy: [],
