@@ -8,17 +8,17 @@ import { checkCredentials } from '@/features/auth/model/checkCredentials'
 import { saveAuthUser } from '@/features/auth/model/authUtils'
 import { registerUser } from '@/api/userApi'
 import { Logo } from '@/shared/ui/logo'
-import { RegistrationStep1 } from '@/components/registration/RegistrationStep1'
-import { RegistrationStep2 } from '@/components/registration/RegistrationStep2'
-import { RegistrationStep3 } from '@/components/registration/RegistrationStep3'
-import { RegistrationStep4 } from '@/components/registration/RegistrationStep4'
-import { EndRegistrationModal } from '@/components/registration/EndRegistrationModal'
-import { type IRegisterForm, initialRegisterForm } from '@/components/registration/types'
+import { RegistrationStep1 } from '@/components/Registration/RegistrationStep1'
+import { RegistrationStep2 } from '@/components/Registration/RegistrationStep2'
+import { RegistrationStep3 } from '@/components/Registration/RegistrationStep3'
+import { RegistrationStep4 } from '@/components/Registration/RegistrationStep4'
+import { EndRegistrationModal } from '@/components/Registration/EndRegistrationModal'
+import { type IRegisterForm, initialRegisterForm } from '@/components/Registration/types'
 import {
   saveRegisterFormDraft,
   clearRegisterFormDraft,
-} from '@/components/registration/registerFormStorage'
-import { buildRegisterPayload } from '@/components/registration/buildRegisterPayload'
+} from '@/components/Registration/registerFormStorage'
+import { buildRegisterPayload } from '@/components/Registration/buildRegisterPayload'
 
 export default function RegisterPage() {
   const [form, setForm] = useState<IRegisterForm>(initialRegisterForm)

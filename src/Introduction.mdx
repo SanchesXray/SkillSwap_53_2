@@ -1,0 +1,133 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Introduction" />
+
+# SkillSwap - библиотека компонентов
+
+Здесь собраны компоненты интерфейса SkillSwap: базовый UI-кит из `src/shared/ui`
+и составные компоненты из `src/components`.
+
+- **Shared UI** - примитивы на `@base-ui/react` + Tailwind v4: кнопки, поля, списки, диалоги.
+- **Components** - блоки страниц: карточки навыка и пользователя, шапка, подвал, уведомления.
+
+## Как запустить
+
+```bash
+npm run storybook
+```
+
+Часть компонентов ходит в мок-API (`json-server`). Чтобы они показывали данные,
+параллельно запустите сервер:
+
+```bash
+npm run server
+```
+
+## Как добавить историю
+
+Файл кладётся рядом с компонентом и называется `ComponentName.stories.tsx`:
+
+```tsx
+import type { Meta, StoryObj } from '@storybook/react-vite'
+
+import { Button } from './button'
+
+const meta = {
+  title: 'Shared UI/Button',
+  component: Button,
+  args: { children: 'Кнопка' },
+} satisfies Meta<typeof Button>
+
+export default meta
+
+type Story = StoryObj<typeof meta>
+
+export const Default: Story = {}
+```
+
+Роутер и redux-store подключены глобально в `.storybook/preview.tsx`,
+поэтому отдельные декораторы для них не нужны.
+
+## Цвета
+
+<div
+  style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: 12 }}
+>
+  {[
+    ['--primary', '#ABD27A'],
+    ['--secondary', '#DEEBC5'],
+    ['--foreground', '#253017'],
+    ['--background', '#F9FAF7'],
+    ['--muted', '#E4E8DF'],
+    ['--muted-foreground', '#69735D'],
+    ['--ring', '#508826'],
+    ['--destructive', '#BF3920'],
+  ].map(([token, value]) => (
+    <div key={token} style={{ border: '1px solid #E4E8DF', borderRadius: 12, overflow: 'hidden' }}>
+      <div style={{ background: value, height: 56 }} />
+      <div style={{ padding: '8px 10px', fontSize: 12, fontFamily: 'monospace' }}>
+        <div>{token}</div>
+        <div style={{ color: '#69735D' }}>{value}</div>
+      </div>
+    </div>
+  ))}
+</div>
+
+## Теги категорий
+
+<div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+  {[
+    ['Бизнес', '#EEE7F7'],
+    ['Творчество', '#F7E7F2'],
+    ['Языки', '#EBE5C5'],
+    ['Образование', '#E7F2F6'],
+    ['Дом', '#F7EBE5'],
+    ['Здоровье', '#E9F7E7'],
+  ].map(([label, value]) => (
+    <span
+      key={label}
+      style={{
+        background: value,
+        color: '#253017',
+        borderRadius: 999,
+        padding: '4px 12px',
+        fontSize: 12,
+      }}
+    >
+      {label}
+    </span>
+  ))}
+</div>
+
+## Типографика
+
+<table style={{ borderCollapse: 'collapse', width: '100%', fontSize: 14 }}>
+  <thead>
+    <tr style={{ textAlign: 'left', borderBottom: '1px solid #E4E8DF' }}>
+      <th style={{ padding: '8px 12px' }}>Стиль</th>
+      <th style={{ padding: '8px 12px' }}>Шрифт</th>
+      <th style={{ padding: '8px 12px' }}>Размер / интерлиньяж</th>
+      <th style={{ padding: '8px 12px' }}>Класс</th>
+    </tr>
+  </thead>
+  <tbody>
+    {[
+      ['H1', 'Jost', '32 / 40', 'text-h1'],
+      ['H2', 'Jost', '24 / 32', 'text-h2'],
+      ['H3', 'Jost', '20 / 24', 'text-h3'],
+      ['H4', 'Roboto', '16 / 24', 'text-h4'],
+      ['Body', 'Roboto', '16 / 24', 'text-body'],
+      ['Caption', 'Roboto', '12 / 16', 'text-caption'],
+    ].map(([style, font, size, className]) => (
+      <tr key={style} style={{ borderBottom: '1px solid #F0F2ED' }}>
+        <td style={{ padding: '8px 12px' }}>{style}</td>
+        <td style={{ padding: '8px 12px' }}>{font}</td>
+        <td style={{ padding: '8px 12px' }}>{size}</td>
+        <td style={{ padding: '8px 12px', fontFamily: 'monospace' }}>{className}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+Отступы и скругления заданы токенами: `space-xs … space-2xl`,
+`rounded-radius-sm | md | lg`.

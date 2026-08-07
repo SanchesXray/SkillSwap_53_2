@@ -15,7 +15,7 @@ import {
 import clsx from "clsx";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { getCategories, selectCategories } from "@/entities/categories/model/categoriesSlice";
-import { CategoryBlock } from "../category-block";
+import { CategoryBlock } from "../CategoryBlock";
 
 export function HeaderNav({ className }: { className?: string }) {
   const dispatch = useAppDispatch();
