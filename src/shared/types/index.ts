@@ -40,11 +40,12 @@ export interface User {
   favouriteSkills: Skill[];
   email: string;
   password: string;
+  birthDate: string;
 }
 
 // ─── Safe User (пользователь без пароля) ─────────────────────────────────────────────
 export type SafeUser = Omit<User, 'password'> & {
-  isLiked?: boolean;        // 👈 добавляем
+  isLiked?: boolean;
 };
 
 
