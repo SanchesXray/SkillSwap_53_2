@@ -34,7 +34,7 @@ const Tag: FC<{ label: string; colorKey?: TagColorKey }> = ({ label, colorKey = 
 )
 
 export const SkillCardMock: FC<Props> = ({ user, onDetailsClick, onFavoriteClick, className }) => {
-  const [isFav, setIsFav] = useState(user.isFavorite ?? false)
+  const [isFav, setIsFav] = useState(user.isLiked ?? false)
 
   const wantsToLearn = Array.isArray(user.wantsToLearn) ? user.wantsToLearn : []
   const visibleLearn = wantsToLearn.slice(0, MAX_VISIBLE_LEARN_TAGS)
