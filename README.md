@@ -73,6 +73,31 @@ public/
 | `npm run test` | Запуск тестов |
 | `npm run test:watch` | Тесты в watch-режиме |
 | `npm run test:coverage` | Покрытие (цель ≥ 70%) |
+| `npm run storybook` | Storybook на [http://localhost:6006](http://localhost:6006) |
+| `npm run build-storybook` | Статическая сборка Storybook в `storybook-static/` |
+
+---
+
+## Storybook
+
+Каталог компонентов: UI-кит из `src/shared/ui` (раздел **Shared UI**) и блоки страниц из
+`src/components` (раздел **Components**). Начать стоит со страницы **Introduction** —
+там же токены цветов и типографики.
+
+```bash
+npm run storybook
+```
+
+Компоненты, которые ходят в мок-API (шапка, фильтры), покажут данные только если
+параллельно запущен `npm run server`.
+
+Конфигурация лежит в `.storybook/`:
+
+- `main.ts` — какие файлы считаются историями, аддоны, статика из `public/`;
+- `preview.tsx` — импорт `global.css`, фоны, глобальные декораторы (`MemoryRouter` + redux `Provider`),
+  поэтому в самих историях подключать роутер и store не нужно.
+
+Новая история кладётся рядом с компонентом: `ComponentName.stories.tsx`.
 
 ---
 
