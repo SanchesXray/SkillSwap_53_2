@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { FilterBlock } from '@/components/FilterBlock'
-import { RecommendedSection } from '@/components/recommendedSection/RecommendedSection'
+import { RecommendedSection } from '@/components/RecommendedSection/RecommendedSection'
 import type { CatalogUser } from '@/components/CatalogSection/types'
 
 const fetchUsers = async (): Promise<CatalogUser[]> => {
