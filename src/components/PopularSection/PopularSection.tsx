@@ -10,11 +10,9 @@ function toCatalogUser(user: SafeUser): CatalogUser | null {
   }
 
   return {
-    id: user.id,
-    name: user.name,
-    avatarUrl: user.avatarUrl || null,
+    ...user,
+    avatarUrl: user.avatarUrl || '',
     city: user.location?.split(',')[0]?.trim() || 'Город не указан',
-    age: Number.parseInt(user.age, 10) || 0,
 
     canTeach: {
       id: user.skillCanTeach.id,
@@ -25,8 +23,6 @@ function toCatalogUser(user: SafeUser): CatalogUser | null {
       id: skill.id,
       title: skill.name,
     })),
-
-    isFavorite: user.isLiked,
   }
 }
 

@@ -36,6 +36,12 @@ export const RecommendedSection = ({
     setRecommendedUsers(shuffled)
   }, [users])
 
+  const handleLike = onFavoriteClick
+    ? async (userId: string) => {
+        onFavoriteClick(userId)
+      }
+    : undefined
+
   return (
     <CatalogSection
       title="Рекомендуем"
@@ -43,7 +49,7 @@ export const RecommendedSection = ({
       visibleCount={recommendedUsers.length}
       emptyText="Пока нет рекомендаций"
       onCardClick={onCardClick}
-      onFavoriteClick={onFavoriteClick}
+      onLike={handleLike}
     />
   )
 }
