@@ -10,9 +10,11 @@ function toCatalogUser(user: SafeUser): CatalogUser | null {
   }
 
   return {
-    ...user,
-    avatarUrl: user.avatarUrl || '',
+    id: user.id,
+    name: user.name,
+    avatarUrl: user.avatarUrl || '/default-avatar.png',
     city: user.location?.split(',')[0]?.trim() || 'Город не указан',
+    age: user.age || 'Возраст не указан',
 
     gender: user.gender || 'Не указан',
     likeCount: user.likeCount || 0,
@@ -20,10 +22,19 @@ function toCatalogUser(user: SafeUser): CatalogUser | null {
     email: user.email || '',
     isLiked: user.isLiked || false,
 
-    wantsToLearn: user.subcategoriesWantToLearn.map((skill) => ({
-      id: skill.id,
-      title: skill.name,
-    })),
+    skillCanTeach: user.skillCanTeach,
+    subcategoriesWantToLearn: user.subcategoriesWantToLearn || [],
+    favouriteSkills: user.favouriteSkills || [],
+
+    canTeach: user.skillCanTeach ? {
+    id: user.skillCanTeach.id,
+    title: user.skillCanTeach.name,
+  } : { id: '0', title: 'Не указано' },
+
+    wantsToLearn: (user.subcategoriesWantToLearn || []).map((skill) => ({
+    id: skill.id,
+    title: skill.name,
+  })),
   }
 }
 
