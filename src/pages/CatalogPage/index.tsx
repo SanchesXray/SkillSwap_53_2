@@ -1,7 +1,6 @@
-// TODO: реализовать страницу CatalogPage
-
 import { FilterBlock } from "@/components/filter-block/FilterBlock";
 import { NotificationBanner } from "@/components/notifications-banner";
+import { RecommendedSection } from "@/components/RecommendedSection";
 
 export default function CatalogPage() {
   return (
@@ -11,8 +10,8 @@ export default function CatalogPage() {
         <NotificationBanner />
       </div>
 
-      <div className="flex-1">
-        {/* Здесь позже будет каталог навыков */}
+      <div className="flex-1 flex flex-col gap-space-2xl">
+        <RecommendedSection />
       </div>
     </main>
   );
