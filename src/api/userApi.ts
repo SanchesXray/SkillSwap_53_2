@@ -96,6 +96,26 @@ export const getUsers = async (filters: UserFilters = {}): Promise<SafeUser[]> =
   }
 };
 
+export const getNewestUsers = async (count: number): Promise<SafeUser[]> => {
+  try {
+    const params = new URLSearchParams();
+    params.append('count', count.toString());
+    params.append('currentUserId', getCurrentUserId());
+
+    const url = `${API_URL}/users/newest?${params.toString()}`;
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error('Ошибка загрузки пользователей');
+    }
+
+    return response.json();
+  } catch (error) {
+    console.error('Ошибка загрузки пользователей:', error);
+    throw error;
+  }
+};
+
 export const getUserById = async (id: string): Promise<SafeUser> => {
   try {
     const response = await fetch(`${API_URL}/users/${id}`);
@@ -194,7 +214,7 @@ export const toggleLike = async (userId: string, isLiked: boolean): Promise<void
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ 
+      body: JSON.stringify({
         currentUserId: getCurrentUserId()
       }),
     });

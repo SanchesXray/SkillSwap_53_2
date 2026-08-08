@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { FilterBlock } from '@/components/FilterBlock'
 import { RecommendedSection } from '@/components/RecommendedSection/RecommendedSection'
 import type { CatalogUser } from '@/components/CatalogSection/types'
+import { NewSection } from '@/components/NewSection'
 
 const fetchUsers = async (): Promise<CatalogUser[]> => {
   const res = await fetch('http://localhost:3001/api/users')
@@ -41,6 +42,11 @@ export default function CatalogPage() {
       </aside>
 
       <section className="py-space-xl">
+        <NewSection
+          initialCount={3}
+          maxCount={6}
+          onCardClick={handleCardClick}
+        />
         {/* Блок "Рекомендуем" */}
         <RecommendedSection
           users={users}
