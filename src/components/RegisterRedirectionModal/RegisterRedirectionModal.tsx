@@ -7,6 +7,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/shared/ui/dialog'
+import { XIcon } from 'lucide-react'
 
 type RegisterRedirectionModalProps = {
   open: boolean
@@ -23,12 +24,25 @@ export function RegisterRedirectionModal({ open, onOpenChange }: RegisterRedirec
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-sm md:max-w-md lg:max-w-lg flex flex-col gap-13 items-center text-center py-20 px-15">
+      <DialogContent
+        showCloseButton={false}
+        className="sm:max-w-sm md:max-w-md lg:max-w-lg flex flex-col gap-13 items-center text-center py-20 px-15"
+      >
+        <button
+          type="button"
+          onClick={() => onOpenChange(false)}
+          aria-label="Закрыть"
+          className="absolute top-2 right-2 flex size-7 items-center justify-center rounded-[min(var(--radius-md),12px)] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+        >
+          <XIcon className="size-4" />
+        </button>
+
         <div className="flex flex-col gap-8">
           <DialogHeader>
             <DialogTitle className="text-h2">Вы не авторизованы</DialogTitle>
             <DialogDescription className="text-body">
-              Войдите в аккаунт или зарегистрируйтесь, чтобы добавлять понравившиеся карточки в избанное!
+              Войдите в аккаунт или зарегистрируйтесь, чтобы добавлять понравившиеся карточки в
+              избранное!
             </DialogDescription>
           </DialogHeader>
 
