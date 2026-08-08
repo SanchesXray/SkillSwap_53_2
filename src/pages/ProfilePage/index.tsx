@@ -62,7 +62,7 @@ export default function ProfilePage() {
   const [errors, setErrors] = useState<TErrorsProfileForm>({})
 
   const fieldValidate = (name: string, value: string): string | undefined => {
-    //покажет ошибку при исчезновении фокуса с поля (дату и пол пока не валидируем)
+    //покажет ошибку при исчезновении фокуса с поля (дату валидируем отдельно, пол валидировать не надо)
     if (name === 'name' && value.length < 2) {
       return 'Имя должно содержать минимум 2 символа'
     }
@@ -70,7 +70,6 @@ export default function ProfilePage() {
       return 'Некорректный email'
     }
     if (name === 'password' && value.length < 8 && value.length > 0) {
-      //проверки желательно сделать такими же, как в регистрации
       return 'Пароль должен содержать минимум 8 символов'
     }
     return undefined
@@ -91,7 +90,7 @@ export default function ProfilePage() {
     setErrors((prev) => ({ ...prev, [name]: error }))
   }
 
-  const hasError = Object.values(errors).some((err) => err !== undefined) //оставляем в errors только реальные ошибки (из-за подхода с onBlur)
+  const hasError = Object.values(errors).some((err) => err !== undefined) //оставляем в errors только реальные ошибки (из-за подхода с onBlur, т.к. ошибки появляются и попадают в errors при потере фокуса)
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     if (!hasError) {
@@ -116,7 +115,6 @@ export default function ProfilePage() {
     }
     const dateString = date ? date.toLocaleDateString('en-CA') : ''
     setFormData((prev) => ({ ...prev, birthDate: dateString }))
-    //setErrors((prev) => ({ ...prev, birthDate: undefined }))
 
     const { minDate, maxDate } = birthDateLimits()
     if (date < minDate || date > maxDate) {
