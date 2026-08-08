@@ -27,6 +27,7 @@ type TProfilePageUIProps = {
   isNewPasswordVisible: boolean
   openPassword: () => void
   closePassword: () => void
+  onDateChange: (date: Date | undefined | null) => void
 }
 
 export function ProfilePageUI({
@@ -47,6 +48,7 @@ export function ProfilePageUI({
   openPassword,
   isNewPasswordVisible,
   closePassword,
+  onDateChange,
 }: TProfilePageUIProps) {
   return (
     <main className="min-h-screen bg-gray-50">
@@ -189,9 +191,12 @@ export function ProfilePageUI({
                     <div className="relative">
                       <DatePicker
                         value={birthDate ? new Date(birthDate) : null}
-                        onChange={() => {} /**поставить обработчик */}
+                        onChange={onDateChange}
                         className="w-full px-3 py-3 border border-[#69735D] rounded-md"
                       />
+                      {errors.birthDate && (
+                        <p className="text-red-600 text-sm mt-1">{errors.birthDate}</p>
+                      )}
                     </div>
                   </div>
 
@@ -215,9 +220,10 @@ export function ProfilePageUI({
                             <SelectItem
                               className="text-base"
                               key={genderItem.value}
-                              value={genderItem.label}
+                              value={
+                                genderItem.label /*ориентируюсь на то, что приходит с сервера */
+                              }
                             >
-                              {/*ориентируюсь на то, что приходит с сервера */}
                               {genderItem.label}
                             </SelectItem>
                           ))}
@@ -240,7 +246,9 @@ export function ProfilePageUI({
                         const syntheticEvent = {
                           target: { name: 'location', value },
                         } as React.ChangeEvent<HTMLSelectElement>
-                        handleChange(syntheticEvent) //т.к. работаем с shadcn, и у Selecta нет пропа name
+                        handleChange(
+                          syntheticEvent,
+                        ) /* т.к. работаем с shadcn, и у Selecta нет пропа name */
                       }}
                     >
                       <SelectTrigger className="w-full pl-3 py-3 border border-[#69735D] rounded-md text-base [&>svg]:hidden">

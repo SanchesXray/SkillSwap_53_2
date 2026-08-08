@@ -18,7 +18,7 @@ export const getAllCities = createAsyncThunk('cities/getAll', async (_, { reject
   try {
     return await getCities()
   } catch (err) {
-    return rejectWithValue(err)
+    return rejectWithValue((err as Error).message || 'Ошибка получения городов')
   }
 })
 

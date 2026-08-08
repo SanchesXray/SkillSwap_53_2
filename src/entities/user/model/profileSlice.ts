@@ -14,17 +14,17 @@ type TProfileState = {
 const initialProfileState: TProfileState = {
   currentUser: null,
   isLoading: false,
-  error: '',
+  error: null,
 }
 
 export const getCurrentUserById = createAsyncThunk(
   'user/getCurrent',
   async (_, { rejectWithValue }) => {
     try {
-      const userId = getCurrentUserId() //сейчас там пока заглушка, приходит только пользователь с id:1
+      const userId = getCurrentUserId()
       return await getUserById(userId)
     } catch (err) {
-      return rejectWithValue(err)
+      return rejectWithValue((err as Error).message || 'Ошибка получения данных пользователя')
     }
   },
 )

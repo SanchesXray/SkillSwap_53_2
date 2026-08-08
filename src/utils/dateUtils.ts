@@ -272,3 +272,13 @@ export function formatChatTime(dateString: string): string {
 
   return `${day}, ${time}`;
 }
+
+/**ограничения даты рождения с 18 до 100 лет. 
+ * Границы можно поменять, но у пользователя не должна быть возможность установить сегодняшнюю дату рождения (или другие логически невозможные даты) */
+export const birthDateLimits = () => {
+  const today = new Date(); //сегодняшняя дата
+  today.setHours(0, 0, 0, 0); //меняем отсчет - от полночи текущего дня
+  const minDate = new Date(today.getFullYear() - 100, today.getMonth(), today.getDate()); //самая ранняя допустимая дата (на 100 лет раньше сегодняшней)
+  const maxDate = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate()) // минимальный возраст на сегодняшний момент
+  return { minDate, maxDate }
+}

@@ -10,6 +10,7 @@ import { AppDispatch } from '@/store'
 import { getAllCities, getCitiesSelectors } from '@/entities/cities/model/citiesSlice'
 import { EMAIL_REGEX, GENDER_OPTIONS } from '@/shared/lib/constants'
 import { User } from '@/shared/types'
+import { birthDateLimits } from '@/utils/dateUtils'
 
 export type TErrorsProfileForm = {
   name?: string
@@ -48,7 +49,7 @@ export default function ProfilePage() {
       setFormData({
         name: currentUser?.name ?? '',
         email: currentUser?.email ?? '',
-        birthDate: '',
+        birthDate: currentUser.birthDate ?? '',
         gender: currentUser?.gender ?? '',
         location: currentUser?.location ?? '',
         aboutMe: currentUser?.aboutMe ?? '',
@@ -94,13 +95,12 @@ export default function ProfilePage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     if (!hasError) {
-      const { birthDate, ...rest } = formData //FIXME: удалить, когда появится дата
-      const payload = rest as Partial<User> //FIXME: когда появится дата, переписать на const payload = { ...formData } as Partial<User>
+      const payload = { ...formData } as Partial<User>
 
       if (!payload.password) {
         delete payload.password //если пароль пуст, удаляем это поле из формы и отправляем без него (иначе пароль перезапишется на пустой)
       }
-      dispatch(updateCurrentUser(payload)) //сейчас дата рождения на сервер не отправляется, чтобы не поломать db.json
+      dispatch(updateCurrentUser(payload))
         .unwrap()
         .then(() => {
           closePassword() //при успешном сохранении пароль очистился и закрылся
@@ -108,16 +108,37 @@ export default function ProfilePage() {
     }
   }
 
-  //TODO: сделать обработчик для даты, и передать его в пропсы
+  const handleDateChange = (date: Date | undefined | null) => {
+    if (!date) {
+      setFormData((prev) => ({ ...prev, birthDate: '' }))
+      setErrors((prev) => ({ ...prev, birthDate: undefined }))
+      return
+    }
+    const dateString = date ? date.toLocaleDateString('en-CA') : ''
+    setFormData((prev) => ({ ...prev, birthDate: dateString }))
+    //setErrors((prev) => ({ ...prev, birthDate: undefined }))
+
+    const { minDate, maxDate } = birthDateLimits()
+    if (date < minDate || date > maxDate) {
+      //если установленная дата выходит за установленные границы - позволяем выбрать, но ставим ошибку => кнопка заблокирована, пока не введут корректную дату
+      setErrors((prev) => ({
+        ...prev,
+        birthDate: 'Некорректная дата рождения. Допустимый возраст от 18 лет.',
+      }))
+    } else {
+      setErrors((prev) => ({ ...prev, birthDate: undefined }))
+    }
+  }
 
   const enableButton =
     (formData.name !== (currentUser?.name ?? '') ||
       formData.email !== (currentUser?.email ?? '') ||
       formData.location !== (currentUser?.location ?? '') ||
       formData.aboutMe !== (currentUser?.aboutMe ?? '') ||
-      formData.password !== '') &&
+      formData.password !== '' ||
+      formData.birthDate !== (currentUser?.birthDate ?? '') ||
+      formData.gender !== (currentUser?.gender ?? '')) &&
     !hasError
-  //дата и пол пока не проверяются
 
   const openPassword = () => setIsNewPasswordVisible(true)
   const closePassword = () => {
@@ -129,12 +150,14 @@ export default function ProfilePage() {
       return newError
     })
   }
+
   const genderOptions = GENDER_OPTIONS.filter((option) => option.value !== 'unspecified') //в верстку лучше не зашивать, должен быть единый источник данных
+
   return (
     <ProfilePageUI
       name={formData.name}
       email={formData.email}
-      birthDate={''} //FIXME: поставить formData.birthDate
+      birthDate={formData.birthDate}
       gender={formData.gender}
       genders={genderOptions}
       location={formData.location} //в текущем пользователе в location находится "город, старна", а с сервера приходит только список городов, без стран.
@@ -149,6 +172,7 @@ export default function ProfilePage() {
       isNewPasswordVisible={isNewPasswordVisible}
       openPassword={openPassword}
       closePassword={closePassword}
+      onDateChange={handleDateChange}
     />
   )
 }
