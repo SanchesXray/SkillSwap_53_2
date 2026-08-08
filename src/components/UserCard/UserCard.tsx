@@ -55,6 +55,12 @@ export const UserCard: React.FC<UserCardProps> = ({
     return skill.color || '#6B7280';
   };
 
+  const tagClassName = `
+    inline-block truncate rounded-full
+    px-3 py-1.5 text-xs font-normal leading-4
+    text-[#253017]
+  `;
+
   return (
     <div
       className={`
@@ -108,11 +114,7 @@ export const UserCard: React.FC<UserCardProps> = ({
           Может научить:
         </p>
         <span
-          className={`
-            font-normal text-xs truncate
-            inline-block px-3 py-1 rounded-full
-            text-[#253017]
-          `}
+          className={`${tagClassName} max-w-full`}
           style={{
             backgroundColor: getSkillColor(canTeachSkill),
           }}
@@ -129,11 +131,7 @@ export const UserCard: React.FC<UserCardProps> = ({
           {displaySkills.map((skill: Skill) => (
             <span
               key={skill.id}
-              className="
-                text-xs p-2 py-1 rounded-full font-normal
-                min-w-fit truncate
-                text-[#253017]
-              "
+              className={`${tagClassName} min-w-0`}
               style={{
                 backgroundColor: getSkillColor(skill),
               }}
@@ -143,7 +141,7 @@ export const UserCard: React.FC<UserCardProps> = ({
             </span>
           ))}
           {remainingCount > 0 && (
-            <span className="text-sm px-3 py-1 rounded-full font-normal bg-blue-100">
+            <span className={`${tagClassName} shrink-0 bg-blue-100`}>
               +{remainingCount}
             </span>
           )}
