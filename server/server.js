@@ -201,7 +201,7 @@ server.get('/api/users/:id', (req, res) => {
   res.json(userWithoutPass);
 });
 
-// ========== ПОЛУЧИТЬ ПОСЛЕДНИХ N ПОЛЬЗОВАТЕЛЕЙ ==========
+// ========== ПОЛУЧИТЬ НОВЫХ N ПОЛЬЗОВАТЕЛЕЙ ==========
 server.get('/api/users/newest', (req, res) => {
   const count = parseInt(req.query.count) || 3;
   const currentUserId = req.query.currentUserId || '1';
@@ -439,7 +439,7 @@ server.listen(3001, () => {
   console.log('GET    /api/users              - список пользователей');
   console.log('GET    /api/users/:id          - конкретный пользователь');
   console.log('GET    /api/users/raw          - пользователи с паролем (моки для проверки логина)');
-  console.log('GET    /api/users/latest/:count - список пользователей')
+  console.log('GET    /api/users/newest       - список новых N пользователей')
   console.log('PATCH  /api/users/:id          - обновить профиль');
   console.log('POST   /api/users/:userId/like - поставить лайк');
   console.log('DELETE /api/users/:userId/like - убрать лайк');
