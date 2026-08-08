@@ -8,6 +8,7 @@ import {
   DialogTitle,
 } from '@/shared/ui/dialog'
 import { XIcon } from 'lucide-react'
+import { ROUTES } from '@/shared/lib/constants'
 
 type RegisterRedirectionModalProps = {
   open: boolean
@@ -17,9 +18,9 @@ type RegisterRedirectionModalProps = {
 export function RegisterRedirectionModal({ open, onOpenChange }: RegisterRedirectionModalProps) {
   const navigate = useNavigate()
 
-  const handleRedirect = (path: string) => {
+  const handleRedirect = () => {
     onOpenChange(false)
-    navigate(path)
+    navigate(ROUTES.REGISTER)
   }
 
   return (
@@ -50,14 +51,14 @@ export function RegisterRedirectionModal({ open, onOpenChange }: RegisterRedirec
             <Button
               variant="outline"
               className="h-[48px] p-5"
-              onClick={() => handleRedirect('/register')}
+              onClick={handleRedirect}
             >
               Войти
             </Button>
             <Button
               variant="default"
               className="h-[48px] p-5"
-              onClick={() => handleRedirect('/register')}
+              onClick={handleRedirect}
             >
               Регистрация
             </Button>
