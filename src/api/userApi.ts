@@ -7,6 +7,7 @@ import type {
   City,
 } from '@/shared/types'
 import { getAuthUser } from '@/features/auth/model/authUtils';
+import { CatalogUser } from '@/components/CatalogSection';
 
 const API_URL = 'http://localhost:3001/api';
 
@@ -68,7 +69,7 @@ export const loginUser = async (email: string, password: string): Promise<SafeUs
   }
 };
 
-export const getUsers = async (filters: UserFilters = {}): Promise<SafeUser[]> => {
+export const getUsers = async (filters: UserFilters = {}): Promise<CatalogUser[]> => {
   try {
     const params = new URLSearchParams();
     if (filters.gender) params.append('gender', filters.gender);

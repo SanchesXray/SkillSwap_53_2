@@ -1,84 +1,77 @@
-import { render, screen } from '@testing-library/react'
+import { describe, it, expect } from 'vitest'
+import { render, screen, fireEvent } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
-import type { SafeUser, Skill } from '@/shared/types'
-
-import { getUsers } from '@/api/userApi'
-
 import { PopularSection } from './PopularSection'
-import { calculateAge } from '@/utils/dateUtils'
+import type { CatalogUser } from '@/components/CatalogSection/types'
 
-vi.mock('@/api/userApi', () => ({
-  getUsers: vi.fn(),
-}))
-
-function makeSkill(id: string, name: string): Skill {
-  return {
-    id,
-    name,
-    description: '',
-    type: 'teach',
-    category: 'Тест',
-    tags: [],
-    imageUrl: null,
-    authorId: 'test-author',
-    createdAt: '2026-01-01',
-  }
-}
-
-function makeUser(id: string, name: string, likeCount: number): SafeUser {
-  const birthDate = '1995-06-15' // TODO добавляем дату рождения
-  const age = calculateAge(birthDate) // TODO "29 лет"
-  return {
-    id,
-    name,
-    likeCount,
-    avatarUrl: '',
-    location: 'Москва',
-    age,
-    birthDate,
-    gender: 'Мужской',
-    skillCanTeach: makeSkill(`teach-${id}`, 'Тестовый навык'),
-    subcategoriesWantToLearn: [makeSkill(`learn-${id}`, 'Другой навык')],
-    images: [],
-    likedBy: [],
-    dateRegistration: '2026-01-01',
-    aboutMe: '',
-    favouriteSkills: [],
-    email: `${id}@example.com`,
-    isLiked: false,
-  }
-}
-
-const mockedGetUsers = vi.mocked(getUsers)
+const makeUser = (id: string, name: string, likeCount: number): CatalogUser => ({
+  id,
+  name,
+  avatarUrl: '/default-avatar.png',
+  city: 'Москва',
+  age: '30 лет',
+  gender: 'Мужской',
+  likeCount,
+  aboutMe: '',
+  email: `${id}@example.com`,
+  isLiked: false,
+  skillCanTeach: null,
+  subcategoriesWantToLearn: [],
+  favouriteSkills: [],
+  canTeach: { id: '0', title: 'Не указано' },
+  wantsToLearn: [],
+})
 
 describe('PopularSection', () => {
-  beforeEach(() => {
-    vi.clearAllMocks()
-  })
-
-  it('показывает трёх пользователей с наибольшим количеством лайков', async () => {
-    mockedGetUsers.mockResolvedValue([
+  it('показывает трёх пользователей с наибольшим количеством лайков', () => {
+    const users: CatalogUser[] = [
       makeUser('4', 'Четвёртое имя', 10),
       makeUser('2', 'Второе имя', 80),
       makeUser('1', 'Имя самого популярного', 100),
       makeUser('3', 'Третье имя', 50),
-    ])
+    ]
 
     render(
       <MemoryRouter>
-        <PopularSection />
+        <PopularSection users={users} />
       </MemoryRouter>
     )
 
-    const userHeadings = await screen.findAllByRole('heading', { level: 3 })
-
-    expect(userHeadings.map((heading) => heading.textContent)).toEqual([
-      'Имя самого популярного',
-      'Второе имя',
-      'Третье имя',
-    ])
-
+    expect(screen.getByText('Имя самого популярного')).toBeInTheDocument()
+    expect(screen.getByText('Второе имя')).toBeInTheDocument()
+    expect(screen.getByText('Третье имя')).toBeInTheDocument()
     expect(screen.queryByText('Четвёртое имя')).not.toBeInTheDocument()
+  })
+
+  it('показывает "Популярных пользователей пока нет" если users пустой', () => {
+    render(
+      <MemoryRouter>
+        <PopularSection users={[]} />
+      </MemoryRouter>
+    )
+
+    expect(screen.getByText('Популярных пользователей пока нет')).toBeInTheDocument()
+  })
+
+  it('показывает всех пользователей после клика на "Смотреть все"', () => {
+    const users: CatalogUser[] = [
+      makeUser('1', 'Первый', 100),
+      makeUser('2', 'Второй', 90),
+      makeUser('3', 'Третий', 80),
+      makeUser('4', 'Четвёртый', 70),
+    ]
+
+    render(
+      <MemoryRouter>
+        <PopularSection users={users} />
+      </MemoryRouter>
+    )
+
+    expect(screen.queryByText('Четвёртый')).not.toBeInTheDocument()
+
+    const showAllButton = screen.getByText('Смотреть все')
+    fireEvent.click(showAllButton)
+
+    expect(screen.getByText('Четвёртый')).toBeInTheDocument()
   })
 })
