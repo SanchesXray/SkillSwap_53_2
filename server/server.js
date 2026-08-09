@@ -98,7 +98,6 @@ server.post('/api/register', (req, res) => {
     dateRegistration: new Date().toISOString(),
     aboutMe: aboutMe || '',
     favouriteSkills: [],
-    age: calculateAge(birthDate),
   };
 
   db.users.push(newUser);
