@@ -4,6 +4,7 @@ import { RecommendedSection } from '@/components/RecommendedSection/RecommendedS
 import { PopularSection } from '@/components/PopularSection/PopularSection'
 import type { CatalogUser } from '@/components/CatalogSection/types'
 import { toggleLike, getUsers, getCurrentUserId } from '@/api/userApi'
+import { NewSection } from '@/components/NewSection'
 
 export default function CatalogPage() {
   const [users, setUsers] = useState<CatalogUser[]>([])
@@ -56,7 +57,6 @@ export default function CatalogPage() {
         />
 
         <NewSection
-          users={users}
           initialCount={3}
           maxCount={6}
           onCardClick={handleCardClick}
