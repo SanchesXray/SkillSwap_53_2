@@ -11,7 +11,7 @@ import { getAuthUser } from '@/features/auth/model/authUtils';
 const API_URL = 'http://localhost:3001/api';
 
 export const getCurrentUserId = (): string => {
-  return getAuthUser()?.id ?? '1';
+  return getAuthUser()?.id ?? '1'; //в будущем для надежности '1' поменять на '', чтобы везде, где вызывается getCurrentUserId(), случйно не отобразились данные юзера с id:1
 };
 
 // ============================================================
