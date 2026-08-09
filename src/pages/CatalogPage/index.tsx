@@ -55,6 +55,13 @@ export default function CatalogPage() {
           onLike={handleLike}
         />
 
+         <NewSection
+          users={users}
+          initialCount={3}
+          maxCount={6}
+          onCardClick={handleCardClick}
+        />
+
         <RecommendedSection
           users={users}
           currentUserId={currentUserId}
