@@ -84,7 +84,6 @@ export default function RegisterPage() {
   }
 
   const handleSubmitStep3 = () => {
-    console.log('Данные регистрации:', form)
     setIsResultModal(true)
   }
 
@@ -112,7 +111,7 @@ export default function RegisterPage() {
   const handleEndRegistration = () => {
     setIsSuccessModal(false)
     navigate(ROUTES.HOME)
-  };
+  }
 
   return (
     <main className="flex min-h-screen flex-col bg-background px-space-md py-space-lg">
