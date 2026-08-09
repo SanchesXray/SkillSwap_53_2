@@ -36,7 +36,17 @@ export default function CatalogPage() {
   }
 
   return (
-    <main className="flex-1 grid grid-cols-[300px_1fr] lg:grid-cols-[360px_1fr] gap-space-xl">
+    <main 
+      className="
+        flex-1 
+        grid 
+        grid-cols-[300px_1fr] 
+        lg:grid-cols-[360px_1fr] 
+        gap-space-xl 
+        px-6 
+        lg:pr-9
+      "
+    >
       <aside>
         <FilterBlock />
       </aside>
