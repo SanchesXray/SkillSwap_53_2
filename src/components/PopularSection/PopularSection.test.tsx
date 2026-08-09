@@ -8,7 +8,7 @@ const makeUser = (id: string, name: string, likeCount: number): CatalogUser => (
   id,
   name,
   avatarUrl: '/default-avatar.png',
-  city: 'Москва',
+  location: 'Москва',
   age: '30 лет',
   gender: 'Мужской',
   likeCount,
