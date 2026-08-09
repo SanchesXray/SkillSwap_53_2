@@ -2,6 +2,7 @@ import jsonServer from 'json-server';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { getRegistrationTime } from '../src/utils/dateUtils.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -185,6 +186,28 @@ server.get('/api/users/raw', (req, res) => {
   res.json(db.users);
 });
 
+// ========== ПОЛУЧИТЬ НОВЫХ N ПОЛЬЗОВАТЕЛЕЙ ==========
+// ВАЖНО: необходимо объявлять до '/api/users/:id', иначе 'newest' будет принят за идентификатор.
+server.get('/api/users/newest', (req, res) => {
+  const count = parseInt(req.query.count) || 3;
+  const currentUserId = req.query.currentUserId || '1';
+
+  db = loadDb();
+
+  const users = [...db.users].sort(
+    (curr, next) =>
+      getRegistrationTime(next.dateRegistration) - getRegistrationTime(curr.dateRegistration)
+  );
+
+  const newestUsers = count ? users.slice(0, count) : users;
+  const result = newestUsers.map(({ password, ...user }) => ({
+    ...user,
+    isLiked: user.likedBy?.includes(currentUserId) || false,
+  }))
+
+  res.json(result);
+})
+
 // ========== ПОЛУЧИТЬ КОНКРЕТНОГО ПОЛЬЗОВАТЕЛЯ ==========
 server.get('/api/users/:id', (req, res) => {
   const id = req.params.id;
@@ -200,26 +223,6 @@ server.get('/api/users/:id', (req, res) => {
   const { password: _, ...userWithoutPass } = user;
   res.json(userWithoutPass);
 });
-
-// ========== ПОЛУЧИТЬ НОВЫХ N ПОЛЬЗОВАТЕЛЕЙ ==========
-server.get('/api/users/newest', (req, res) => {
-  const count = parseInt(req.query.count) || 3;
-  const currentUserId = req.query.currentUserId || '1';
-
-  db = loadDb();
-  let users = db.users;
-
-  // так как нет даты создания, используем для сортировки инкрементный идентификатор
-  users.sort((curr, next) => Number(next.id) - Number(curr.id));
-
-  const newestUsers = count ? users.slice(0, count) : users;
-  const result = newestUsers.map(({ password, ...user }) => ({
-    ...user,
-    isLiked: user.likedBy?.includes(currentUserId) || false,
-  }))
-
-  res.json(result);
-})
 
 // ========== ОБНОВЛЕНИЕ ПРОФИЛЯ ==========
 server.patch('/api/users/:id', (req, res) => {
