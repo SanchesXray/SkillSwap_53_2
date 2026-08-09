@@ -10,8 +10,7 @@ import { getAuthUser } from '@/features/auth/model/authUtils';
 
 const API_URL = 'http://localhost:3001/api';
 
-
-const getCurrentUserId = (): string => {
+export const getCurrentUserId = (): string => {
   return getAuthUser()?.id ?? '1';
 };
 
