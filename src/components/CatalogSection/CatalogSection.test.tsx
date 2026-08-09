@@ -8,7 +8,7 @@ const createMockUser = (overrides: Partial<CatalogUser> = {}): CatalogUser => ({
   id: '1',
   name: 'Иван',
   avatarUrl: '/avatar.png',
-  city: 'Санкт-Петербург',
+  location: 'Санкт-Петербург',
   age: '34',
   gender: 'Мужской',
   likeCount: 10,
@@ -52,7 +52,7 @@ const mockUsers: CatalogUser[] = [
   createMockUser({
     id: '2',
     name: 'Анна',
-    city: 'Казань',
+    location: 'Казань',
     age: '26',
     isLiked: true,
     wantsToLearn: [{ id: 'l1', title: 'Тайм менеджмент', colorKey: 'business' }],

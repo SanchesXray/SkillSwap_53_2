@@ -13,7 +13,7 @@ function toCatalogUser(user: SafeUser): CatalogUser | null {
     id: user.id,
     name: user.name,
     avatarUrl: user.avatarUrl || '/default-avatar.png',
-    city: user.location?.split(',')[0]?.trim() || 'Город не указан',
+    location: user.location?.split(',')[0]?.trim() || 'Город не указан',
     age: user.age || 'Возраст не указан',
 
     gender: user.gender || 'Не указан',

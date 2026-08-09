@@ -6,7 +6,7 @@ export interface CatalogUser  extends UserCardUser {
   id: string
   name: string
   avatarUrl: string
-  city: string
+  location: string
   age: string
   /** Навык, которому пользователь может научить (главный) */
   canTeach: {

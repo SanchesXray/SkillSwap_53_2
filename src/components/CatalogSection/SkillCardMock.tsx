@@ -77,7 +77,7 @@ export const SkillCardMock: FC<Props> = ({ user, onDetailsClick, onFavoriteClick
           <div className="flex flex-col">
             <h3 className="text-h3 leading-tight">{user.name ?? 'Аноним'}</h3>
             <span className="caption">
-              {user.city ?? 'Город не указан'},{' '}
+              {user.location ?? 'Город не указан'},{' '}
               {user.age != null ? `${user.age} ${getYearWord(user.age)}` : 'возраст не указан'}
             </span>
           </div>
