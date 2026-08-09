@@ -11,6 +11,7 @@ import { getAllCities, getCitiesSelectors } from '@/entities/cities/model/cities
 import { EMAIL_REGEX, GENDER_OPTIONS } from '@/shared/lib/constants'
 import { User } from '@/shared/types'
 import { birthDateLimits } from '@/utils/dateUtils'
+import { getAuthUser } from '@/features/auth/model/authUtils'
 
 export type TErrorsProfileForm = {
   name?: string
@@ -27,7 +28,10 @@ export default function ProfilePage() {
   const cities = useAppSelector(getCitiesSelectors)
   const dispatch: AppDispatch = useAppDispatch()
   useEffect(() => {
-    dispatch(getCurrentUserById())
+    const user = getAuthUser()
+    if (user) {
+      dispatch(getCurrentUserById())
+    }
   }, [dispatch])
 
   useEffect(() => {
