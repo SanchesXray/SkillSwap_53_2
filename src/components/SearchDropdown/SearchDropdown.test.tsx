@@ -79,6 +79,13 @@ describe('SearchDropdown', () => {
       />
     )
 
-    expect(screen.getByText('Иностранные языки')).toBeInTheDocument()
+    // Используем getAllByText, так как категория повторяется
+    const categories = screen.getAllByText('Иностранные языки')
+    expect(categories).toHaveLength(3)
+    
+    // Проверяем, что каждый навык отображается с категорией
+    expect(screen.getByText('Английский')).toBeInTheDocument()
+    expect(screen.getByText('Французский')).toBeInTheDocument()
+    expect(screen.getByText('Испанский')).toBeInTheDocument()
   })
 })
