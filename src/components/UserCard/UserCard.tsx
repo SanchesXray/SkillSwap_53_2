@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Heart } from 'lucide-react';
 import type { UserCardProps, Skill } from '@/shared/types';
+import { getAuthUser } from "@/features/auth/model/authUtils";
+import { RegisterRedirectionModal } from '@/components/RegisterRedirectionModal';
 
 export const UserCard: React.FC<UserCardProps> = ({
   user,
@@ -11,6 +13,7 @@ export const UserCard: React.FC<UserCardProps> = ({
 }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [isLiked, setIsLiked] = useState(user.isLiked || false);
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
 
   const canTeachSkill = user.skillCanTeach ?? null;
   const wantToLearnSkills = user.subcategoriesWantToLearn ?? [];
@@ -33,6 +36,11 @@ export const UserCard: React.FC<UserCardProps> = ({
  const handleLike = async (e: React.MouseEvent) => {
   e.stopPropagation();
   if (isLoading) return;
+
+  if (!getAuthUser()) {
+    setIsAuthModalOpen(true);
+    return;
+  }
 
   setIsLoading(true);
   try {
@@ -166,6 +174,11 @@ export const UserCard: React.FC<UserCardProps> = ({
           Подробнее
         </button>
       )}
+
+      <RegisterRedirectionModal
+        open={isAuthModalOpen}
+        onOpenChange={setIsAuthModalOpen}
+      />
     </div>
   );
 };

@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { SafeUser, Skill } from '@/shared/types'
 
@@ -26,8 +27,8 @@ function makeSkill(id: string, name: string): Skill {
 }
 
 function makeUser(id: string, name: string, likeCount: number): SafeUser {
-  const birthDate = '1995-06-15'; // TODO добавляем дату рождения
-  const age = calculateAge(birthDate); // TODO "29 лет"
+  const birthDate = '1995-06-15' // TODO добавляем дату рождения
+  const age = calculateAge(birthDate) // TODO "29 лет"
   return {
     id,
     name,
@@ -64,7 +65,11 @@ describe('PopularSection', () => {
       makeUser('3', 'Третье имя', 50),
     ])
 
-    render(<PopularSection />)
+    render(
+      <MemoryRouter>
+        <PopularSection />
+      </MemoryRouter>
+    )
 
     const userHeadings = await screen.findAllByRole('heading', { level: 3 })
 
