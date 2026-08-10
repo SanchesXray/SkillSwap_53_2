@@ -1,45 +1,10 @@
 import { useMemo, useState } from 'react'
 import { CatalogSection, type CatalogUser } from '@/components/CatalogSection'
 
-<<<<<<< HEAD
 interface PopularSectionProps {
   users: CatalogUser[]
   onCardClick?: (userId: string) => void
   onLike?: (userId: string, isLiked: boolean) => Promise<void>
-=======
-function toCatalogUser(user: SafeUser): CatalogUser | null {
-  if (!user.skillCanTeach) {
-    return null
-  }
-
-  return {
-    id: user.id,
-    name: user.name,
-    avatarUrl: user.avatarUrl || '/default-avatar.png',
-    location: user.location?.split(',')[0]?.trim() || 'Город не указан',
-    age: user.age || 'Возраст не указан',
-
-    gender: user.gender || 'Не указан',
-    likeCount: user.likeCount || 0,
-    aboutMe: user.aboutMe || '',
-    email: user.email || '',
-    isLiked: user.isLiked || false,
-
-    skillCanTeach: user.skillCanTeach,
-    subcategoriesWantToLearn: user.subcategoriesWantToLearn || [],
-    favouriteSkills: user.favouriteSkills || [],
-
-    canTeach: user.skillCanTeach ? {
-    id: user.skillCanTeach.id,
-    title: user.skillCanTeach.name,
-  } : { id: '0', title: 'Не указано' },
-
-    wantsToLearn: (user.subcategoriesWantToLearn || []).map((skill) => ({
-    id: skill.id,
-    title: skill.name,
-  })),
-  }
->>>>>>> develop
 }
 
 export function PopularSection({ 
