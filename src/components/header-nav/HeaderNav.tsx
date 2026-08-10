@@ -17,6 +17,7 @@ import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { getCategories, selectCategories } from "@/entities/categories/model/categoriesSlice";
 import { getSubCategories } from "@/entities/subCategories/model/subCategoriesSlice";
 import { CategoryBlock } from "../category-block";
+import {UserProfile} from '../../entities/user/ui/UserProfile';
 
 export function HeaderNav({ className }: { className?: string }) {
   const dispatch = useAppDispatch();
@@ -35,11 +36,10 @@ export function HeaderNav({ className }: { className?: string }) {
             render={<Link to="/">О проекте</Link>}
           />
         </NavigationMenuItem>
-
         <NavigationMenuItem>
           <NavigationMenuTrigger>Все навыки</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <ul className="grid w-[800px] gap-2 md:w-[900px] md:grid-cols-2 lg:w-[1100px]">
+            {/* {<ul className="grid w-[800px] gap-2 md:w-[900px] md:grid-cols-2 lg:w-[1100px]">
               {categories.map((category) => (
                 <ListItem
                   key={category.title}
@@ -63,8 +63,11 @@ export function HeaderNav({ className }: { className?: string }) {
                   )}
                 </ListItem>
               ))}
-            </ul>
+            </ul>} */}
           </NavigationMenuContent>
+        </NavigationMenuItem>
+        <NavigationMenuItem>
+          <UserProfile/>
         </NavigationMenuItem>
       </NavigationMenuList>
     </NavigationMenu>
