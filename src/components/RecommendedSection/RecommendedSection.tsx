@@ -1,5 +1,8 @@
-import { FC, useMemo } from 'react'
+import { FC, useMemo, useState, useEffect, useCallback } from 'react'
 import { CatalogSection, type CatalogUser } from '@/components/CatalogSection'
+import { useInfiniteScroll } from '@/shared/hooks/useInfiniteScroll'
+
+const PAGE_SIZE = 21
 
 interface RecommendedSectionProps {
   users: CatalogUser[]
@@ -14,6 +17,7 @@ export const RecommendedSection: FC<RecommendedSectionProps> = ({
   onCardClick,
   onLike,
 }) => {
+  // ─── Рекомендации на основе навыков ──────────────────────────
   const recommendedUsers = useMemo(() => {
     if (!currentUserId || !users || users.length === 0) {
       return users || []
@@ -53,7 +57,7 @@ export const RecommendedSection: FC<RecommendedSectionProps> = ({
         score += commonCategories.length * 10
 
         // 4. Совпадение по городу
-         if (currentCity && userCity && currentCity === userCity) {
+        if (currentCity && userCity && currentCity === userCity) {
           score += 40
         }
 
@@ -64,15 +68,65 @@ export const RecommendedSection: FC<RecommendedSectionProps> = ({
     return scoredUsers
   }, [users, currentUserId])
 
+  // ─── Пагинация (бесконечный скролл) ──────────────────────────
+  const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE)
+  const [isLoadingMore, setIsLoadingMore] = useState(false)
+
+  // Сбрасываем счётчик при изменении списка пользователей
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE)
+  }, [users])
+
+  const hasMore = visibleCount < recommendedUsers.length
+
+  const loadMore = useCallback(() => {
+    if (isLoadingMore || !hasMore) return
+
+    setIsLoadingMore(true)
+    setTimeout(() => {
+      setVisibleCount((prev) => Math.min(prev + PAGE_SIZE, recommendedUsers.length))
+      setIsLoadingMore(false)
+    }, 300)
+  }, [isLoadingMore, hasMore, recommendedUsers.length])
+
+  const triggerRef = useInfiniteScroll({
+    hasMore,
+    isLoading: isLoadingMore,
+    onLoadMore: loadMore,
+  })
+
+  // ─── Отображаемые пользователи ────────────────────────────────
+  const visibleUsers = useMemo(
+    () => recommendedUsers.slice(0, visibleCount),
+    [recommendedUsers, visibleCount],
+  )
+
   return (
-    <CatalogSection
-      title="Рекомендуем"
-      users={recommendedUsers}
-      visibleCount={recommendedUsers.length}
-      emptyText="Пока нет рекомендаций"
-      onCardClick={onCardClick}
-      onLike={onLike}
-    />
+    <div className="flex flex-col gap-space-md">
+      <CatalogSection
+        title="Рекомендуем"
+        users={visibleUsers}
+        visibleCount={visibleUsers.length}
+        emptyText="Пока нет рекомендаций"
+        onCardClick={onCardClick}
+        onLike={onLike}
+      />
+
+      {/* Триггер бесконечного скролла */}
+      {hasMore && (
+        <div
+          ref={triggerRef}
+          className="flex h-16 items-center justify-center"
+          aria-hidden="true"
+        >
+          {isLoadingMore && (
+            <span className="text-muted-foreground text-caption">
+              Загружаем ещё...
+            </span>
+          )}
+        </div>
+      )}
+    </div>
   )
 }
 

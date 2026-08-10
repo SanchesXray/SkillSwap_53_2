@@ -79,6 +79,7 @@ describe('SearchDropdown', () => {
       />
     )
 
-    expect(screen.getByText('Иностранные языки')).toBeInTheDocument()
+    const categories = screen.getAllByText('Иностранные языки')
+    expect(categories).toHaveLength(3)
   })
 })
