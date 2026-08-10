@@ -37,7 +37,7 @@ export function HeaderNav({ className }: { className?: string }) {
         <NavigationMenuItem>
           <NavigationMenuTrigger>Все навыки</NavigationMenuTrigger>
           <NavigationMenuContent>
-            {/* {<ul className="grid w-[800px] gap-2 md:w-[900px] md:grid-cols-2 lg:w-[1100px]">
+            {/*
             <ul className="grid w-[800px] gap-2 p-4 md:w-[900px] md:grid-cols-2 lg:w-[1100px]">
               {categories.map((category) => (
                 <li key={`categories-in-nav-${category.id}`}>
