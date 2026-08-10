@@ -1,57 +1,28 @@
-import type { 
-  SafeUser, 
-  RegisterData, 
-  UserFilters, 
+import type {
+  SafeUser,
+  RegisterPayload,
+  UserFilters,
   Category,
   User,
   City,
 } from '@/shared/types'
-import { calculateAge } from '@/utils/dateUtils';
+import { getAuthUser } from '@/features/auth/model/authUtils';
 
 const API_URL = 'http://localhost:3001/api';
 
-// ─── Временная функция (пока нет авторизации) ──────────────
-const getCurrentUserId = (): string => {
-  return '1'; // TODO: заменить на реального пользователя после авторизации
-  /* const getCurrentUserId = (): string => {
-  const user = JSON.parse(localStorage.getItem('user') || '{}');
-  return user?.id || ''; */
-
+export const getCurrentUserId = (): string => {
+  return getAuthUser()?.id ?? '1'; //в будущем для надежности '1' поменять на '', чтобы везде, где вызывается getCurrentUserId(), случйно не отобразились данные юзера с id:1
 };
 
 // ============================================================
 // API-ЗАПРОСЫ
 // ============================================================
 
-export const registerUser = async (userData: RegisterData): Promise<SafeUser> => {
+export const registerUser = async (payload: RegisterPayload): Promise<SafeUser> => {
   try {
-    if (!userData.name || !userData.email || !userData.password) {
+    if (!payload.name || !payload.email || !payload.password) {
       throw new Error('Имя, email и пароль обязательны');
     }
-
-    const age = calculateAge(userData.birthDate);
-    const payload = {
-      name: userData.name,
-      email: userData.email,
-      password: userData.password,
-      location: userData.city,
-      age: age,
-      gender: userData.gender,
-      
-      wantToLearn: {
-        category: userData.wantToLearnCategory,
-        subcategory: userData.wantToLearnSubcategory,
-        name: userData.wantToLearnSkill,
-      },
-      
-      canTeach: {
-        category: userData.canTeachCategory,
-        subcategory: userData.canTeachSubcategory,
-        name: userData.canTeachSkill,
-        description: userData.canTeachDescription,
-        image: userData.canTeachImage,
-      },
-    };
 
     const response = await fetch(`${API_URL}/register`, {
       method: 'POST',
@@ -124,6 +95,26 @@ export const getUsers = async (filters: UserFilters = {}): Promise<SafeUser[]> =
   }
 };
 
+export const getNewestUsers = async (count: number): Promise<SafeUser[]> => {
+  try {
+    const params = new URLSearchParams();
+    params.append('count', count.toString());
+    params.append('currentUserId', getCurrentUserId());
+
+    const url = `${API_URL}/users/newest?${params.toString()}`;
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error('Ошибка загрузки пользователей');
+    }
+
+    return response.json();
+  } catch (error) {
+    console.error('Ошибка загрузки пользователей:', error);
+    throw error;
+  }
+};
+
 export const getUserById = async (id: string): Promise<SafeUser> => {
   try {
     const response = await fetch(`${API_URL}/users/${id}`);
@@ -168,7 +159,17 @@ export const getCategories = async (): Promise<Category[]> => {
       throw new Error('Ошибка загрузки категорий');
     }
 
-    return response.json();
+    const categories = await response.json() as Category[];
+
+    return categories.map((category) => ({
+      ...category,
+      id: String(category.id),
+      subcategories: category.subcategories.map((subcategory) => ({
+        ...subcategory,
+        id: String(subcategory.id),
+        categoryId: subcategory.categoryId ?? String(category.id),
+      })),
+    }));
   } catch (error) {
     console.error('Ошибка загрузки категорий:', error);
     throw error;
@@ -212,7 +213,7 @@ export const toggleLike = async (userId: string, isLiked: boolean): Promise<void
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ 
+      body: JSON.stringify({
         currentUserId: getCurrentUserId()
       }),
     });

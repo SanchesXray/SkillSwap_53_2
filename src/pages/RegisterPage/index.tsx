@@ -6,18 +6,29 @@ import { StepProgress } from '@/shared/ui/step-progress'
 import { ROUTES } from '@/shared/lib/constants'
 import { checkCredentials } from '@/features/auth/model/checkCredentials'
 import { saveAuthUser } from '@/features/auth/model/authUtils'
+import { registerUser } from '@/api/userApi'
 import { Logo } from '@/shared/ui/logo'
-import { RegistrationStep1 } from '@/components/registration/RegistrationStep1'
-import { RegistrationStep2 } from '@/components/registration/RegistrationStep2'
-import { RegistrationStep3 } from '@/components/registration/RegistrationStep3'
-import { type IRegisterForm, initialRegisterForm } from '@/components/registration/types'
+import { RegistrationStep1 } from '@/components/Registration/RegistrationStep1'
+import { RegistrationStep2 } from '@/components/Registration/RegistrationStep2'
+import { RegistrationStep3 } from '@/components/Registration/RegistrationStep3'
+import { RegistrationStep4 } from '@/components/Registration/RegistrationStep4'
+import { EndRegistrationModal } from '@/components/Registration/EndRegistrationModal'
+import { type IRegisterForm, initialRegisterForm } from '@/components/Registration/types'
+import {
+  saveRegisterFormDraft,
+  clearRegisterFormDraft,
+} from '@/components/Registration/registerFormStorage'
+import { buildRegisterPayload } from '@/components/Registration/buildRegisterPayload'
 
 export default function RegisterPage() {
   const [form, setForm] = useState<IRegisterForm>(initialRegisterForm)
   const [step, setStep] = useState(1)
 
   const [formError, setFormError] = useState('')
+  const [registerError, setRegisterError] = useState('')
   const [isSumbitForm, setIsSubmitForm] = useState(false)
+  const [isResultModal, setIsResultModal] = useState(false)
+  const [isSuccessModal, setIsSuccessModal] = useState(false)
 
   const navigate = useNavigate()
 
@@ -73,8 +84,33 @@ export default function RegisterPage() {
   }
 
   const handleSubmitStep3 = () => {
-    console.log('Данные регистрации:', form)
-    setStep(4)
+    setIsResultModal(true)
+  }
+
+  const handleCloseResultModal = async () => {
+    saveRegisterFormDraft(form)
+    setRegisterError('')
+    setIsSubmitForm(true)
+
+    try {
+      const payload = await buildRegisterPayload(form)
+      const user = await registerUser(payload)
+
+      saveAuthUser({ id: user.id, name: user.name, email: user.email })
+      clearRegisterFormDraft()
+
+      setIsResultModal(false)
+      setIsSuccessModal(true)
+    } catch (error) {
+      setRegisterError(error instanceof Error ? error.message : 'Не удалось завершить регистрацию')
+    } finally {
+      setIsSubmitForm(false)
+    }
+  }
+
+  const handleEndRegistration = () => {
+    setIsSuccessModal(false)
+    navigate(ROUTES.HOME)
   }
 
   return (
@@ -125,6 +161,15 @@ export default function RegisterPage() {
           onSubmitForm={handleSubmitStep3}
         />
       )}
+      <RegistrationStep4
+        open={isResultModal}
+        onSubmit={handleCloseResultModal}
+        onClose={() => setIsResultModal(false)}
+        form={form}
+        isSubmitting={isSumbitForm}
+        error={registerError}
+      />
+      <EndRegistrationModal open={isSuccessModal} onClose={handleEndRegistration} />
     </main>
   )
 }

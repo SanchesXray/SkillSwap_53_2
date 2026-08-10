@@ -49,6 +49,10 @@
   /* Тени (создадут классы shadow-shadow-sm и т.д.) */
   --shadow-shadow-sm: 0 1px 2px rgb(0 0 0 / 5%);
   --shadow-shadow-md: 0 4px 6px rgb(0 0 0 / 7%);
+
+  /* Размеры изображений */
+  --spacing-image-s: 92px;
+  --spacing-image-l: 324px;
 }
 
 /* ─── Тёмная тема ──────────────────────────────────────────

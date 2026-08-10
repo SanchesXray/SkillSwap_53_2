@@ -1,1 +1,1 @@
-export type { SubCategory } from '@/shared/types'
+export type { Subcategory } from '@/shared/types'

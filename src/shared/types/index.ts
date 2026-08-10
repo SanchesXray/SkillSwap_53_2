@@ -15,13 +15,6 @@ export interface Skill {
 }
 
 // ─── Category ────────────────────────────────────────────
-export interface Category {
-  id: string
-  name: string
-  label: string
-  icon?: string
-  color?: string
-}
 
 export interface Subcategory {
   id: string
@@ -47,11 +40,12 @@ export interface User {
   favouriteSkills: Skill[];
   email: string;
   password: string;
+  birthDate: string;
 }
 
 // ─── Safe User (пользователь без пароля) ─────────────────────────────────────────────
 export type SafeUser = Omit<User, 'password'> & {
-  isLiked?: boolean;        // 👈 добавляем
+  isLiked?: boolean;
 };
 
 
@@ -89,7 +83,31 @@ export interface LoginData {
   password: string;
 }
 
-// ─── Register ──────────────────────────────────────────────
+// ─── Register: тело запроса POST /api/register ─────────────
+export interface RegisterPayload {
+  name: string;
+  email: string;
+  password: string;
+  location: string;
+  age: string;
+  gender: string;
+  aboutMe: string;
+  avatarUrl: string | null;
+  images: string[];
+  skillCanTeach: {
+    name: string;
+    description: string;
+    categoryId: string | null;
+    subcategoryId: string | null;
+  } | null;
+  /** Что пользователь хочет изучать — сервер сам резолвит имена по id */
+  wantToLearn: {
+    categoryId: string | null;
+    subcategoryId: string | null;
+  } | null;
+}
+
+// ─── Register (форма) ──────────────────────────────────────
 export interface RegisterData {
   name: string;
   birthDate: string;
@@ -107,7 +125,6 @@ export interface RegisterData {
   canTeachImage: File | string | null;
 }
 
-
 // ─── AuthUser ────────────────────────────────────────────
 export interface AuthUser {
   id: string;
@@ -116,8 +133,60 @@ export interface AuthUser {
   token: string;
 }
 
-// ─── Legacy aliases for category slices ─────────────────────────────────────
-export interface SubCategory extends Subcategory {
-  label: string
+// ─── City (GET /api/cities) ──────────────────────────────
+export interface City {
+  id: string
+  name: string
+}
+
+// --- Категории с подкатегориями ------------------------
+export interface Category {
+  id: string
+  title: string
+  icon: string
+  color: string
+  href: string
+  subcategories: Subcategory[]
+}
+
+
+// ─── User filters ──────────────────────────────────────────
+export interface UserFilters {
+  gender?: string
+  location?: string
+  canTeach?: string
+  wantToLearn?: string
+  category?: string
+  q?: string
+}
+
+// ─── Notifications ───────────────────────────────────────
+export interface Notification {
+  id: string
+  userid: string
+  fromUserId: string
+  type: string
+  message: string
+  details: string
+  read: boolean
+  createdAt: string
+  fromUser?: { id: string; name: string; avatarUrl: string } | null
+}
+
+export interface NotificationResponse {
+  items: Notification[]
+  total: number
+  unreadCount: number
+}
+
+// ─── Swap request ────────────────────────────────────────
+export type RequestStatus = 'pending' | 'accepted' | 'rejected' | 'completed'
+
+export interface SwapRequest {
+  id: string
+  fromUserId: string
+  toUserId: string
+  status: RequestStatus
+  createdAt: string
 }
 

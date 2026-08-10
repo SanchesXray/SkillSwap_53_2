@@ -2,17 +2,10 @@ import { fetchUsers } from '@/api/users'
 import type { User } from '@/shared/types'
 
 /**
- * Запись пользователя в моках `public/db/users.json`.
- *
- * Общий тип `User` (см. `@/shared/types`) намеренно не содержит поле `password` —
- * он используется по всему приложению для публичных данных профиля (карточки
- * навыков, авторы и т.д.), и хранить там пароль было бы небезопасной практикой.
- * Здесь же, только для проверки моковой авторизации на этапе регистрации,
- * мы ожидаем, что объекты в users.json дополнительно содержат `password`.
+ * Запись пользователя в моках `public/db/users.json`, минимально нужная
+ * для проверки моковой авторизации на этапе регистрации.
  */
-export interface MockUserRecord extends User {
-  password: string
-}
+export type MockUserRecord = Pick<User, 'id' | 'name' | 'email' | 'password'>
 
 export type CredentialsCheckResult =
   | { status: 'authorized'; user: MockUserRecord }

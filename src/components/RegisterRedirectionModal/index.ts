@@ -1,0 +1,1 @@
+export { RegisterRedirectionModal } from "./RegisterRedirectionModal";

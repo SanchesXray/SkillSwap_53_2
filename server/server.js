@@ -2,6 +2,7 @@ import jsonServer from 'json-server';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { getRegistrationTime } from '../src/utils/dateUtils.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -26,34 +27,78 @@ let db = loadDb();
 server.use(middlewares);
 server.use(jsonServer.bodyParser);
 
+const buildSkill = (categoryId, subcategoryId, extra = {}) => {
+  const category = db.categories.find(c => String(c.id) === String(categoryId));
+  const subcategory = category?.subcategories.find(s => String(s.id) === String(subcategoryId));
+
+  if (!subcategory) return null;
+
+  return {
+    id: String(subcategory.id),
+    name: extra.name || subcategory.name,
+    category: category.title,
+    description: extra.description || '',
+    type: extra.type || 'learn',
+    color: category.color || '',
+    tags: [],
+    imageUrl: null,
+    authorId: extra.authorId || '',
+    createdAt: new Date().toISOString()
+  };
+};
+
 // ========== РЕГИСТРАЦИЯ ==========
 server.post('/api/register', (req, res) => {
-  const { name, login, password, location, age, gender, aboutMe } = req.body;
+  const {
+    name, email, password, location, age, gender, aboutMe,
+    avatarUrl, images, skillCanTeach, wantToLearn
+  } = req.body;
 
   db = loadDb();
 
-  const existing = db.users.find(u => u.login === login);
-  if (existing) {
-    return res.status(400).json({ error: 'Пользователь с таким login уже существует' });
+  if (!email || !password) {
+    return res.status(400).json({ error: 'email и пароль обязательны' });
   }
 
+  const normalizedEmail = String(email).trim().toLowerCase();
+
+  const existing = db.users.find(u => u.email?.trim().toLowerCase() === normalizedEmail);
+  if (existing) {
+    return res.status(400).json({ error: 'Пользователь с таким email уже существует' });
+  }
+
+  const id = String(Date.now());
+
+  const teachSkill = skillCanTeach
+    ? buildSkill(skillCanTeach.categoryId, skillCanTeach.subcategoryId, {
+        name: skillCanTeach.name,
+        description: skillCanTeach.description,
+        type: 'teach',
+        authorId: id
+      })
+    : null;
+
+  const learnSkill = wantToLearn
+    ? buildSkill(wantToLearn.categoryId, wantToLearn.subcategoryId)
+    : null;
+
   const newUser = {
-    id: String(Date.now()),
+    id,
     name: name || 'Новый пользователь',
-    login,
+    email: normalizedEmail,
     password,
-    avatarUrl: `https://i.pravatar.cc/200?img=${Math.floor(Math.random() * 70)}`,
+    avatarUrl: avatarUrl || `https://i.pravatar.cc/200?img=${Math.floor(Math.random() * 70)}`,
     location: location || 'Не указан',
     age: age || 'Не указан',
     gender: gender || 'Не указан',
-    skillCanTeach: null,
-    images: [],
-    subcategoriesWantToLearn: [],
+    skillCanTeach: teachSkill,
+    images: Array.isArray(images) ? images : [],
+    subcategoriesWantToLearn: learnSkill ? [learnSkill] : [],
     likeCount: 0,
     likedBy: [],
     dateRegistration: new Date().toISOString(),
     aboutMe: aboutMe || '',
-    favouriteSkills: []
+    favouriteSkills: [],
   };
 
   db.users.push(newUser);
@@ -65,14 +110,22 @@ server.post('/api/register', (req, res) => {
 
 // ========== ЛОГИН ==========
 server.post('/api/login', (req, res) => {
-  const { login, password } = req.body;
+  const { email, password } = req.body;
 
   db = loadDb();
 
-  const user = db.users.find(u => u.login === login && u.password === password);
+  if (!email || !password) {
+    return res.status(400).json({ error: 'email и пароль обязательны' });
+  }
+
+  const normalizedEmail = String(email).trim().toLowerCase();
+
+  const user = db.users.find(
+    u => u.email?.trim().toLowerCase() === normalizedEmail && u.password === password
+  );
 
   if (!user) {
-    return res.status(401).json({ error: 'Неверный login или пароль' });
+    return res.status(401).json({ error: 'Неверный email или пароль' });
   }
 
   const { password: _, ...userWithoutPass } = user;
@@ -126,6 +179,34 @@ server.get('/api/users', (req, res) => {
   res.json(result);
 });
 
+// ========== ПОЛЬЗОВАТЕЛИ С ПАРОЛЕМ (только для мок-проверки логина на клиенте) ==========
+server.get('/api/users/raw', (req, res) => {
+  db = loadDb();
+  res.json(db.users);
+});
+
+// ========== ПОЛУЧИТЬ НОВЫХ N ПОЛЬЗОВАТЕЛЕЙ ==========
+// ВАЖНО: необходимо объявлять до '/api/users/:id', иначе 'newest' будет принят за идентификатор.
+server.get('/api/users/newest', (req, res) => {
+  const count = parseInt(req.query.count) || 3;
+  const currentUserId = req.query.currentUserId || '1';
+
+  db = loadDb();
+
+  const users = [...db.users].sort(
+    (curr, next) =>
+      getRegistrationTime(next.dateRegistration) - getRegistrationTime(curr.dateRegistration)
+  );
+
+  const newestUsers = count ? users.slice(0, count) : users;
+  const result = newestUsers.map(({ password, ...user }) => ({
+    ...user,
+    isLiked: user.likedBy?.includes(currentUserId) || false,
+  }))
+
+  res.json(result);
+})
+
 // ========== ПОЛУЧИТЬ КОНКРЕТНОГО ПОЛЬЗОВАТЕЛЯ ==========
 server.get('/api/users/:id', (req, res) => {
   const id = req.params.id;
@@ -158,8 +239,7 @@ server.patch('/api/users/:id', (req, res) => {
   const updatedUser = {
     ...db.users[userIndex],
     ...updates,
-    id: db.users[userIndex].id,
-    password: db.users[userIndex].password
+    id: db.users[userIndex].id
   };
 
   db.users[userIndex] = updatedUser;
@@ -360,6 +440,8 @@ server.listen(3001, () => {
   console.log('POST   /api/login              - вход');
   console.log('GET    /api/users              - список пользователей');
   console.log('GET    /api/users/:id          - конкретный пользователь');
+  console.log('GET    /api/users/raw          - пользователи с паролем (моки для проверки логина)');
+  console.log('GET    /api/users/newest       - список новых N пользователей')
   console.log('PATCH  /api/users/:id          - обновить профиль');
   console.log('POST   /api/users/:userId/like - поставить лайк');
   console.log('DELETE /api/users/:userId/like - убрать лайк');

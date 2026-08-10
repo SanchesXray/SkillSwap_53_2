@@ -1,0 +1,74 @@
+import { useState } from 'react'
+
+import { ROUTES } from '@/shared/lib/constants'
+import { useNavigate } from 'react-router-dom'
+import { HeaderNav } from '@/components/HeaderNav'
+import { NotificationsModal } from '@/components/Notifications'
+import { Button } from '@/shared/ui/button'
+import { Input } from '@/shared/ui/input'
+import { Logo } from '@/shared/ui/logo'
+
+export function Header() {
+  const [isNotificationsOpen, setIsNotificationsOpen] = useState(false)
+  const navigate = useNavigate()
+  return (
+    <div className="flex items-center justify-evenly gap-10 p-8 align-middle">
+      <Logo />
+
+      <HeaderNav className="flex-col" />
+
+      <div className="relative h-[48px] w-full min-w-[400px]">
+        <img
+          src="/assets/search-icon.svg"
+          className="-translate-y-1/2 absolute top-1/2 left-3 h-4 w-4"
+          draggable="false"
+          alt="Поиск"
+        />
+
+        <Input placeholder="Искать навык" type="search" className="h-full pl-9" />
+      </div>
+
+      <Button
+        variant="outline"
+        className="h-[48px] w-[48px] p-0"
+        onClick={() => setIsNotificationsOpen(true)}
+        aria-label="Уведомления"
+      >
+        <img src="/assets/notification-icon.svg" alt="" />
+      </Button>
+
+      <Button
+        variant="outline"
+        className="h-[48px] w-[48px] p-0"
+        onClick={() => navigate(ROUTES.FAVORITES)}
+        aria-label="Избранное"
+      >
+        <img src="/assets/heart-icon.svg" alt="" className="h-5 w-5" />
+      </Button>
+
+      <Button variant="link" className="h-[48px]" aria-label="Переключить тему">
+        <img src="/assets/dark-theme-icon.svg" alt="" />
+      </Button>
+
+      <div className="flex gap-2">
+        <Button
+          variant="outline"
+          className="h-[48px] p-5"
+          onClick={() => navigate(ROUTES.REGISTER)}
+        >
+          Войти
+        </Button>
+
+        <Button
+          variant="default"
+          className="h-[48px] p-5"
+          onClick={() => navigate(ROUTES.REGISTER)}
+        >
+          Зарегистрироваться
+        </Button>
+      </div>
+
+      {isNotificationsOpen && <NotificationsModal onClose={() => setIsNotificationsOpen(false)} />}
+    </div>
+  )
+}
