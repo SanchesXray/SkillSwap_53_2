@@ -1,76 +1,101 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
-import { CatalogSection } from '../CatalogSection'
-import type { CatalogUser } from '../CatalogSection/types'
+import { FC, useMemo, useState, useEffect, useCallback } from 'react'
+import { CatalogSection, type CatalogUser } from '@/components/CatalogSection'
 import { useInfiniteScroll } from '@/shared/hooks/useInfiniteScroll'
 
-/** Сколько карточек подгружаем за один шаг. По ТЗ #84: 21 (7 рядов × 3). */
 const PAGE_SIZE = 21
-
-// Перемешивание массива (из версии Валерии)
-function shuffleArray<T>(array: T[]): T[] {
-  const shuffled = [...array]
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
-  }
-  return shuffled
-}
 
 interface RecommendedSectionProps {
   users: CatalogUser[]
+  currentUserId?: string
   onCardClick?: (userId: string) => void
-  onFavoriteClick?: (userId: string) => void
+  onLike?: (userId: string, isLiked: boolean) => Promise<void>
 }
 
-export const RecommendedSection = ({
+export const RecommendedSection: FC<RecommendedSectionProps> = ({
   users,
+  currentUserId,
   onCardClick,
-  onFavoriteClick,
-}: RecommendedSectionProps) => {
-  const [recommendedUsers, setRecommendedUsers] = useState<CatalogUser[]>([])
+  onLike,
+}) => {
+  // ─── Рекомендации на основе навыков ──────────────────────────
+  const recommendedUsers = useMemo(() => {
+    if (!currentUserId || !users || users.length === 0) {
+      return users || []
+    }
+
+    const currentUser = users.find(u => u.id === currentUserId)
+    if (!currentUser) {
+      return users
+    }
+
+    const currentCanTeach = currentUser.canTeach?.title || ''
+    const currentWantsToLearn = currentUser.wantsToLearn?.map(s => s.title) || []
+    const currentCity = currentUser.location || ''
+
+    const scoredUsers = users
+      .filter(user => user.id !== currentUserId)
+      .map(user => {
+        let score = 0
+        const userCanTeach = user.canTeach?.title || ''
+        const userWantsToLearn = user.wantsToLearn?.map(s => s.title) || []
+        const userCity = user.location || ''
+
+        // 1. Пользователь хочет научиться тому, что я могу научить
+        if (userWantsToLearn.includes(currentCanTeach)) {
+          score += 50
+        }
+
+        // 2. Пользователь может научить тому, что я хочу изучить
+        if (currentWantsToLearn.includes(userCanTeach)) {
+          score += 50
+        }
+
+        // 3. Совпадение по категориям
+        const userCategories = user.wantsToLearn?.map(s => s.colorKey || '') || []
+        const currentCategories = currentUser.wantsToLearn?.map(s => s.colorKey || '') || []
+        const commonCategories = userCategories.filter(c => currentCategories.includes(c))
+        score += commonCategories.length * 10
+
+        // 4. Совпадение по городу
+        if (currentCity && userCity && currentCity === userCity) {
+          score += 40
+        }
+
+        return { ...user, score }
+      })
+      .sort((a, b) => (b.score || 0) - (a.score || 0))
+
+    return scoredUsers
+  }, [users, currentUserId])
+
+  // ─── Пагинация (бесконечный скролл) ──────────────────────────
   const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE)
   const [isLoadingMore, setIsLoadingMore] = useState(false)
 
-  // Перемешиваем и сбрасываем счётчик при изменении users
+  // Сбрасываем счётчик при изменении списка пользователей
   useEffect(() => {
-    if (!users.length) {
-      setRecommendedUsers([])
-      setVisibleCount(PAGE_SIZE)
-      return
-    }
-    const shuffled = shuffleArray(users)
-    setRecommendedUsers(shuffled)
     setVisibleCount(PAGE_SIZE)
   }, [users])
 
   const hasMore = visibleCount < recommendedUsers.length
 
-  // Подгрузка следующей "страницы" по 21
   const loadMore = useCallback(() => {
     if (isLoadingMore || !hasMore) return
 
     setIsLoadingMore(true)
-    // Небольшая задержка для плавности UX
     setTimeout(() => {
       setVisibleCount((prev) => Math.min(prev + PAGE_SIZE, recommendedUsers.length))
       setIsLoadingMore(false)
     }, 300)
   }, [isLoadingMore, hasMore, recommendedUsers.length])
 
-  // IntersectionObserver триггер
   const triggerRef = useInfiniteScroll({
     hasMore,
     isLoading: isLoadingMore,
     onLoadMore: loadMore,
   })
 
-  const handleLike = onFavoriteClick
-    ? async (userId: string) => {
-        onFavoriteClick(userId)
-      }
-    : undefined
-
-  // useMemo, чтобы избежать лишних рендеров при том же массиве
+  // ─── Отображаемые пользователи ────────────────────────────────
   const visibleUsers = useMemo(
     () => recommendedUsers.slice(0, visibleCount),
     [recommendedUsers, visibleCount],
@@ -84,7 +109,7 @@ export const RecommendedSection = ({
         visibleCount={visibleUsers.length}
         emptyText="Пока нет рекомендаций"
         onCardClick={onCardClick}
-        onLike={handleLike}
+        onLike={onLike}
       />
 
       {/* Триггер бесконечного скролла */}
@@ -104,3 +129,5 @@ export const RecommendedSection = ({
     </div>
   )
 }
+
+export default RecommendedSection
