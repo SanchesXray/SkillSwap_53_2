@@ -15,6 +15,7 @@ export async function buildRegisterPayload(form: IRegisterForm): Promise<Registe
     password: form.password,
     location: form.city ?? 'Не указан',
     age: form.birthDate ? calculateAge(form.birthDate.toISOString()) : 'Не указан',
+    birthDate: form.birthDate ? form.birthDate.toLocaleDateString('en-CA') : null,
     gender: form.gender ?? 'Не указан',
     aboutMe: form.description,
     avatarUrl,
