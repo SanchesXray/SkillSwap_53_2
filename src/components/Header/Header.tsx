@@ -37,8 +37,9 @@ export function Header() {
   const handleSelectSuggestion = (skill: string) => {
     setIsSearchOpen(false)
     setSearchQuery('')
-   
-    navigate(`/search?skill=${encodeURIComponent(skill)}`)
+    console.log(`Выбран навык: ${skill}`)
+    // TODO: перейти на страницу с результатами поиска
+    // navigate(`/search?skill=${encodeURIComponent(skill)}`)
   }
 
   return (
