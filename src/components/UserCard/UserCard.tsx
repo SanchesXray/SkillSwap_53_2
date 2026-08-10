@@ -14,6 +14,7 @@ export const UserCard: React.FC<UserCardProps> = ({
   const [isLoading, setIsLoading] = useState(false);
   const [isLiked, setIsLiked] = useState(user.isLiked || false);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const [likeCount, setLikeCount] = useState(user.likeCount || 0);
 
   const canTeachSkill = user.skillCanTeach ?? null;
   const wantToLearnSkills = user.subcategoriesWantToLearn ?? [];
@@ -45,7 +46,9 @@ export const UserCard: React.FC<UserCardProps> = ({
   setIsLoading(true);
   try {
     const newState = !isLiked;
+    const newCount = newState ? likeCount + 1 : likeCount - 1;
     setIsLiked(newState);
+    setLikeCount(newCount);
 
     if (onLike) {
       await onLike(user.id, newState);
@@ -106,6 +109,9 @@ export const UserCard: React.FC<UserCardProps> = ({
                 ${isLiked ? 'fill-red-500' : ''}
               `}
             />
+              <span className="text-sm font-medium tabular-nums text-gray-700">
+              {likeCount}
+            </span>
           </button>
 
           <h3 className="text-lg font-semibold text-gray-900 truncate">
