@@ -16,8 +16,6 @@ import clsx from "clsx";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { getCategories, selectCategories } from "@/entities/categories/model/categoriesSlice";
 import { getSubCategories } from "@/entities/subCategories/model/subCategoriesSlice";
-import { CategoryBlock } from "../category-block";
-import {UserProfile} from '../../entities/user/ui/UserProfile';
 import { CategoryBlock } from "../CategoryBlock";
 
 export function HeaderNav({ className }: { className?: string }) {
@@ -48,9 +46,6 @@ export function HeaderNav({ className }: { className?: string }) {
               ))}
             </ul>} */}
           </NavigationMenuContent>
-        </NavigationMenuItem>
-        <NavigationMenuItem>
-          <UserProfile/>
         </NavigationMenuItem>
       </NavigationMenuList>
     </NavigationMenu>

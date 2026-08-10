@@ -4134,6 +4134,48 @@
       "dateRegistration": "2026-08-06T15:13:08.085Z",
       "aboutMe": "123213",
       "favouriteSkills": []
+    },
+    {
+      "id": "1786351399522",
+      "name": "Мария",
+      "email": "test.maria@yandex.ru",
+      "password": "12345678a",
+      "avatarUrl": "https://i.pravatar.cc/200?img=0",
+      "location": "Ростов-на-Дону",
+      "age": "25 лет",
+      "gender": "female",
+      "skillCanTeach": {
+        "id": "25",
+        "name": "Искусство",
+        "category": "Творчество и искусство",
+        "description": "Писать музыку",
+        "type": "teach",
+        "color": "#F7E7F2",
+        "tags": [],
+        "imageUrl": null,
+        "authorId": "1786351399522",
+        "createdAt": "2026-08-10T08:43:19.522Z"
+      },
+      "images": [],
+      "subcategoriesWantToLearn": [
+        {
+          "id": "25",
+          "name": "Музыка и звук",
+          "category": "Творчество и искусство",
+          "description": "",
+          "type": "learn",
+          "color": "#F7E7F2",
+          "tags": [],
+          "imageUrl": null,
+          "authorId": "",
+          "createdAt": "2026-08-10T08:43:19.523Z"
+        }
+      ],
+      "likeCount": 0,
+      "likedBy": [],
+      "dateRegistration": "2026-08-10T08:43:19.523Z",
+      "aboutMe": "Писать музыку",
+      "favouriteSkills": []
     }
   ],
   "notifications": [
