@@ -5,6 +5,7 @@ import { Button } from '@/shared/ui/button'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select'
 import { DatePicker } from '@/shared/ui/date-picker'
 import { GENDER_OPTIONS } from '@/shared/lib/constants'
+import { AvatarUpload } from '@/shared/ui/AvatarUpload'
 
 type TProfilePageUIProps = {
   name: string
@@ -254,22 +255,7 @@ export function ProfilePageUI({
             </div>
           </form>
 
-          <div className="w-[320px] shrink-0 ml-30">
-            <div className="relative">
-              <img src="" className="w-60 h-60 rounded-full border border-gray-300" />
-
-              <button
-                type="button"
-                className="absolute bottom-2 right-18 w-15 h-15 rounded-full shadow-md bg-[#DEEBC5] flex items-center justify-center"
-              >
-                <img
-                  src="/assets/profile/gallery-edit.svg"
-                  alt="Редактировать фото"
-                  className="w-6 h-6"
-                />
-              </button>
-            </div>
-          </div>
+              <AvatarUpload></AvatarUpload>
         </div>
       </section>
     </main>
