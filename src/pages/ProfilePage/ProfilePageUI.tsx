@@ -17,6 +17,9 @@ type TProfilePageUIProps = {
   cities: City[]
   aboutMe: string
   password: string
+  avatarUrl: string
+  onAvatarChange: (file: File) => void
+  onAvatarError: (message: string) => void
   errors: TErrorsProfileForm
   handleSubmit: (e: React.FormEvent) => void
   handleChange: (
@@ -40,6 +43,9 @@ export function ProfilePageUI({
   cities,
   aboutMe,
   password,
+  avatarUrl,
+  onAvatarChange,
+  onAvatarError,
   errors,
   handleChange,
   handleSubmit,
@@ -255,7 +261,15 @@ export function ProfilePageUI({
             </div>
           </form>
 
-              <AvatarUpload></AvatarUpload>
+          <div className="flex justify-center">
+            <AvatarUpload
+              size="lg"
+              avatarUrl={avatarUrl || null}
+              onChange={onAvatarChange}
+              onError={onAvatarError}
+              error={errors.avatarUrl}
+            />
+          </div>
         </div>
       </section>
     </main>
