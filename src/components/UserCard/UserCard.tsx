@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Heart } from 'lucide-react';
 import type { UserCardProps, Skill } from '@/shared/types';
+import { getAuthUser } from "@/features/auth/model/authUtils";
+import { RegisterRedirectionModal } from '@/components/RegisterRedirectionModal';
 
 export const UserCard: React.FC<UserCardProps> = ({
   user,
@@ -11,6 +13,7 @@ export const UserCard: React.FC<UserCardProps> = ({
 }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [isLiked, setIsLiked] = useState(user.isLiked || false);
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
 
   const canTeachSkill = user.skillCanTeach ?? null;
   const wantToLearnSkills = user.subcategoriesWantToLearn ?? [];
@@ -34,6 +37,11 @@ export const UserCard: React.FC<UserCardProps> = ({
   e.stopPropagation();
   if (isLoading) return;
 
+  if (!getAuthUser()) {
+    setIsAuthModalOpen(true);
+    return;
+  }
+
   setIsLoading(true);
   try {
     const newState = !isLiked;
@@ -54,6 +62,12 @@ export const UserCard: React.FC<UserCardProps> = ({
     if (!skill) return '#6B7280';
     return skill.color || '#6B7280';
   };
+
+  const tagClassName = `
+    inline-block truncate rounded-full
+    px-3 py-1.5 text-xs font-normal leading-4
+    text-[#253017]
+  `;
 
   return (
     <div
@@ -108,11 +122,7 @@ export const UserCard: React.FC<UserCardProps> = ({
           Может научить:
         </p>
         <span
-          className={`
-            font-normal text-xs truncate
-            inline-block px-3 py-1 rounded-full
-            text-[#253017]
-          `}
+          className={`${tagClassName} max-w-full`}
           style={{
             backgroundColor: getSkillColor(canTeachSkill),
           }}
@@ -129,11 +139,7 @@ export const UserCard: React.FC<UserCardProps> = ({
           {displaySkills.map((skill: Skill) => (
             <span
               key={skill.id}
-              className="
-                text-xs p-2 py-1 rounded-full font-normal
-                min-w-fit truncate
-                text-[#253017]
-              "
+              className={`${tagClassName} min-w-0`}
               style={{
                 backgroundColor: getSkillColor(skill),
               }}
@@ -143,7 +149,7 @@ export const UserCard: React.FC<UserCardProps> = ({
             </span>
           ))}
           {remainingCount > 0 && (
-            <span className="text-sm px-3 py-1 rounded-full font-normal bg-blue-100">
+            <span className={`${tagClassName} shrink-0 bg-blue-100`}>
               +{remainingCount}
             </span>
           )}
@@ -168,6 +174,11 @@ export const UserCard: React.FC<UserCardProps> = ({
           Подробнее
         </button>
       )}
+
+      <RegisterRedirectionModal
+        open={isAuthModalOpen}
+        onOpenChange={setIsAuthModalOpen}
+      />
     </div>
   );
 };

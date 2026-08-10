@@ -2,6 +2,7 @@ import jsonServer from 'json-server';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { getRegistrationTime } from '../src/utils/dateUtils.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -97,7 +98,7 @@ server.post('/api/register', (req, res) => {
     likedBy: [],
     dateRegistration: new Date().toISOString(),
     aboutMe: aboutMe || '',
-    favouriteSkills: []
+    favouriteSkills: [],
   };
 
   db.users.push(newUser);
@@ -184,6 +185,28 @@ server.get('/api/users/raw', (req, res) => {
   res.json(db.users);
 });
 
+// ========== ПОЛУЧИТЬ НОВЫХ N ПОЛЬЗОВАТЕЛЕЙ ==========
+// ВАЖНО: необходимо объявлять до '/api/users/:id', иначе 'newest' будет принят за идентификатор.
+server.get('/api/users/newest', (req, res) => {
+  const count = parseInt(req.query.count) || 3;
+  const currentUserId = req.query.currentUserId || '1';
+
+  db = loadDb();
+
+  const users = [...db.users].sort(
+    (curr, next) =>
+      getRegistrationTime(next.dateRegistration) - getRegistrationTime(curr.dateRegistration)
+  );
+
+  const newestUsers = count ? users.slice(0, count) : users;
+  const result = newestUsers.map(({ password, ...user }) => ({
+    ...user,
+    isLiked: user.likedBy?.includes(currentUserId) || false,
+  }))
+
+  res.json(result);
+})
+
 // ========== ПОЛУЧИТЬ КОНКРЕТНОГО ПОЛЬЗОВАТЕЛЯ ==========
 server.get('/api/users/:id', (req, res) => {
   const id = req.params.id;
@@ -216,8 +239,7 @@ server.patch('/api/users/:id', (req, res) => {
   const updatedUser = {
     ...db.users[userIndex],
     ...updates,
-    id: db.users[userIndex].id,
-    password: db.users[userIndex].password
+    id: db.users[userIndex].id
   };
 
   db.users[userIndex] = updatedUser;
@@ -419,6 +441,7 @@ server.listen(3001, () => {
   console.log('GET    /api/users              - список пользователей');
   console.log('GET    /api/users/:id          - конкретный пользователь');
   console.log('GET    /api/users/raw          - пользователи с паролем (моки для проверки логина)');
+  console.log('GET    /api/users/newest       - список новых N пользователей')
   console.log('PATCH  /api/users/:id          - обновить профиль');
   console.log('POST   /api/users/:userId/like - поставить лайк');
   console.log('DELETE /api/users/:userId/like - убрать лайк');

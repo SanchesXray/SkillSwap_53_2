@@ -1,120 +1,90 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-
-import { getUsers } from '@/api/userApi'
-import { CatalogSection, type CatalogUser } from '@/components/CatalogSection'
+import { CatalogSection } from '../CatalogSection'
+import type { CatalogUser } from '../CatalogSection/types'
 import { useInfiniteScroll } from '@/shared/hooks/useInfiniteScroll'
-import type { SafeUser } from '@/shared/types'
 
-/** Сколько карточек подгружаем за один шаг. По ТЗ: 21 (7 рядов × 3). */
+/** Сколько карточек подгружаем за один шаг. По ТЗ #84: 21 (7 рядов × 3). */
 const PAGE_SIZE = 21
 
-function toCatalogUser(user: SafeUser): CatalogUser | null {
-  if (!user.skillCanTeach) {
-    return null
+// Перемешивание массива (из версии Валерии)
+function shuffleArray<T>(array: T[]): T[] {
+  const shuffled = [...array]
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
   }
-
-  return {
-    // Поля из UserCardUser (унаследовано через extends)
-    id: user.id,
-    name: user.name,
-    avatarUrl: user.avatarUrl,
-    location: user.location,
-    age: user.age,
-    gender: user.gender,
-    likeCount: user.likeCount,
-    aboutMe: user.aboutMe,
-    email: user.email,
-    skillCanTeach: user.skillCanTeach,
-    subcategoriesWantToLearn: user.subcategoriesWantToLearn,
-    favouriteSkills: user.favouriteSkills,
-    isLiked: user.isLiked,
-
-    // Поля из самого CatalogUser
-    city: user.location?.split(',')[0]?.trim() || 'Город не указан',
-    canTeach: {
-      id: user.skillCanTeach.id,
-      title: user.skillCanTeach.name,
-    },
-    wantsToLearn: user.subcategoriesWantToLearn.map((skill) => ({
-      id: skill.id,
-      title: skill.name,
-    })),
-  }
+  return shuffled
 }
 
-export function RecommendedSection() {
-  const [allUsers, setAllUsers] = useState<SafeUser[]>([])
+interface RecommendedSectionProps {
+  users: CatalogUser[]
+  onCardClick?: (userId: string) => void
+  onFavoriteClick?: (userId: string) => void
+}
+
+export const RecommendedSection = ({
+  users,
+  onCardClick,
+  onFavoriteClick,
+}: RecommendedSectionProps) => {
+  const [recommendedUsers, setRecommendedUsers] = useState<CatalogUser[]>([])
   const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE)
-  const [isInitialLoading, setIsInitialLoading] = useState(true)
   const [isLoadingMore, setIsLoadingMore] = useState(false)
-  const [error, setError] = useState<string | null>(null)
 
-  // Первичная загрузка всех пользователей
+  // Перемешиваем и сбрасываем счётчик при изменении users
   useEffect(() => {
-    let isCancelled = false
-
-    async function loadUsers() {
-      try {
-        const loaded = await getUsers()
-        if (!isCancelled) {
-          setAllUsers(loaded)
-        }
-      } catch {
-        if (!isCancelled) {
-          setError('Не удалось загрузить рекомендации')
-        }
-      } finally {
-        if (!isCancelled) {
-          setIsInitialLoading(false)
-        }
-      }
+    if (!users.length) {
+      setRecommendedUsers([])
+      setVisibleCount(PAGE_SIZE)
+      return
     }
-
-    loadUsers()
-
-    return () => {
-      isCancelled = true
-    }
-  }, [])
-
-  // Преобразуем в формат CatalogUser
-  const recommendedUsers = useMemo(
-    () =>
-      allUsers
-        .map(toCatalogUser)
-        .filter((user): user is CatalogUser => user !== null),
-    [allUsers],
-  )
+    const shuffled = shuffleArray(users)
+    setRecommendedUsers(shuffled)
+    setVisibleCount(PAGE_SIZE)
+  }, [users])
 
   const hasMore = visibleCount < recommendedUsers.length
 
-  // Подгрузка следующей "страницы"
+  // Подгрузка следующей "страницы" по 21
   const loadMore = useCallback(() => {
     if (isLoadingMore || !hasMore) return
 
     setIsLoadingMore(true)
-    // Имитация задержки, чтобы UX ощущался (когда бэк будет — уберём)
+    // Небольшая задержка для плавности UX
     setTimeout(() => {
       setVisibleCount((prev) => Math.min(prev + PAGE_SIZE, recommendedUsers.length))
       setIsLoadingMore(false)
     }, 300)
   }, [isLoadingMore, hasMore, recommendedUsers.length])
 
-  // Хук IntersectionObserver
+  // IntersectionObserver триггер
   const triggerRef = useInfiniteScroll({
     hasMore,
     isLoading: isLoadingMore,
     onLoadMore: loadMore,
   })
 
+  const handleLike = onFavoriteClick
+    ? async (userId: string) => {
+        onFavoriteClick(userId)
+      }
+    : undefined
+
+  // useMemo, чтобы избежать лишних рендеров при том же массиве
+  const visibleUsers = useMemo(
+    () => recommendedUsers.slice(0, visibleCount),
+    [recommendedUsers, visibleCount],
+  )
+
   return (
     <div className="flex flex-col gap-space-md">
       <CatalogSection
         title="Рекомендуем"
-        users={recommendedUsers}
-        visibleCount={visibleCount}
-        isLoading={isInitialLoading}
-        emptyText={error ?? 'Рекомендаций пока нет'}
+        users={visibleUsers}
+        visibleCount={visibleUsers.length}
+        emptyText="Пока нет рекомендаций"
+        onCardClick={onCardClick}
+        onLike={handleLike}
       />
 
       {/* Триггер бесконечного скролла */}

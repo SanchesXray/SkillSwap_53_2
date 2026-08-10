@@ -1,221 +1,180 @@
-import React, { useState } from 'react'
-import { Link } from 'react-router-dom'
+import React, { useEffect, useState } from 'react'
+import { ProfilePageUI } from './ProfilePageUI'
+import { useAppDispatch, useAppSelector } from '@/store/hooks'
+import {
+  getCurrentUserById,
+  getCurrentUserSelector,
+  updateCurrentUser,
+} from '@/entities/user/model/profileSlice'
+import { AppDispatch } from '@/store'
+import { getAllCities, getCitiesSelectors } from '@/entities/cities/model/citiesSlice'
+import { EMAIL_REGEX, GENDER_OPTIONS } from '@/shared/lib/constants'
+import { User } from '@/shared/types'
+import { birthDateLimits } from '@/utils/dateUtils'
+import { getAuthUser } from '@/features/auth/model/authUtils'
+
+export type TErrorsProfileForm = {
+  name?: string
+  email?: string
+  birthDate?: string
+  gender?: string
+  location?: string
+  aboutMe?: string
+  password?: string
+}
 
 export default function ProfilePage() {
+  const currentUser = useAppSelector(getCurrentUserSelector)
+  const cities = useAppSelector(getCitiesSelectors)
+  const dispatch: AppDispatch = useAppDispatch()
+  useEffect(() => {
+    const user = getAuthUser()
+    if (user) {
+      dispatch(getCurrentUserById())
+    }
+  }, [dispatch])
+
+  useEffect(() => {
+    dispatch(getAllCities())
+  }, [dispatch])
+
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    birthDate: '',
-    gender: '',
-    city: '',
-    about: '',
+    name: currentUser?.name ?? '',
+    email: currentUser?.email ?? '',
+    birthDate: currentUser?.age ?? '',
+    gender: currentUser?.gender ?? '',
+    location: currentUser?.location ?? '',
+    aboutMe: currentUser?.aboutMe ?? '',
+    password: '',
   })
+
+  useEffect(() => {
+    if (currentUser) {
+      setFormData({
+        name: currentUser?.name ?? '',
+        email: currentUser?.email ?? '',
+        birthDate: currentUser.birthDate ?? '',
+        gender: currentUser?.gender ?? '',
+        location: currentUser?.location ?? '',
+        aboutMe: currentUser?.aboutMe ?? '',
+        password: '',
+      })
+    }
+  }, [currentUser])
+
+  const [isNewPasswordVisible, setIsNewPasswordVisible] = useState(false)
+  const [errors, setErrors] = useState<TErrorsProfileForm>({})
+
+  const fieldValidate = (name: string, value: string): string | undefined => {
+    //покажет ошибку при исчезновении фокуса с поля (дату валидируем отдельно, пол валидировать не надо)
+    if (name === 'name' && value.length < 2) {
+      return 'Имя должно содержать минимум 2 символа'
+    }
+    if (name === 'email' && (!EMAIL_REGEX.test(value) || value.length === 0)) {
+      return 'Некорректный email'
+    }
+    if (name === 'password' && value.length < 8 && value.length > 0) {
+      return 'Пароль должен содержать минимум 8 символов'
+    }
+    return undefined
+  }
+
+  const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
+    const { name, value } = e.target
+    const fieldError = fieldValidate(name, value)
+    setErrors((prev) => ({ ...prev, [name]: fieldError }))
+  }
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
   ) => {
     const { name, value } = e.target
     setFormData((prev) => ({ ...prev, [name]: value }))
+    const error = fieldValidate(name, value)
+    setErrors((prev) => ({ ...prev, [name]: error }))
   }
 
+  const hasError = Object.values(errors).some((err) => err !== undefined) //оставляем в errors только реальные ошибки (из-за подхода с onBlur, т.к. ошибки появляются и попадают в errors при потере фокуса)
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    console.log('Отправляем данные:', formData)
+    if (!hasError) {
+      const payload = { ...formData } as Partial<User>
+
+      if (!payload.password) {
+        delete payload.password //если пароль пуст, удаляем это поле из формы и отправляем без него (иначе пароль перезапишется на пустой)
+      }
+      dispatch(updateCurrentUser(payload))
+        .unwrap()
+        .then(() => {
+          closePassword() //при успешном сохранении пароль очистился и закрылся
+        })
+    }
   }
 
+  const handleDateChange = (date: Date | undefined | null) => {
+    if (!date) {
+      setFormData((prev) => ({ ...prev, birthDate: '' }))
+      setErrors((prev) => ({ ...prev, birthDate: undefined }))
+      return
+    }
+    const dateString = date ? date.toLocaleDateString('en-CA') : ''
+    setFormData((prev) => ({ ...prev, birthDate: dateString }))
+
+    const { minDate, maxDate } = birthDateLimits()
+    if (date < minDate || date > maxDate) {
+      //если установленная дата выходит за установленные границы - позволяем выбрать, но ставим ошибку => кнопка заблокирована, пока не введут корректную дату
+      setErrors((prev) => ({
+        ...prev,
+        birthDate: 'Некорректная дата рождения. Допустимый возраст от 18 лет.',
+      }))
+    } else {
+      setErrors((prev) => ({ ...prev, birthDate: undefined }))
+    }
+  }
+
+  const enableButton =
+    (formData.name !== (currentUser?.name ?? '') ||
+      formData.email !== (currentUser?.email ?? '') ||
+      formData.location !== (currentUser?.location ?? '') ||
+      formData.aboutMe !== (currentUser?.aboutMe ?? '') ||
+      formData.password !== '' ||
+      formData.birthDate !== (currentUser?.birthDate ?? '') ||
+      formData.gender !== (currentUser?.gender ?? '')) &&
+    !hasError
+
+  const openPassword = () => setIsNewPasswordVisible(true)
+  const closePassword = () => {
+    setIsNewPasswordVisible(false)
+    setFormData((prev) => ({ ...prev, password: '' }))
+    setErrors((prev) => {
+      const newError = { ...prev }
+      delete newError.password //при закрытии поля удаляем ошибку пароля, если она была (т.к. несохраненный пароль при закрытии поля становится "")
+      return newError
+    })
+  }
+
+  const genderOptions = GENDER_OPTIONS.filter((option) => option.value !== 'unspecified') //в верстку лучше не зашивать, должен быть единый источник данных
+
   return (
-    <main className="min-h-screen bg-gray-50">
-      <div className="px-6 py-8 md:px-10 lg:px-12">
-        <div className="flex gap-8">
-          <aside className="w-70 bg-white p-6 rounded-xl sticky top-8 h-[calc(100vh-3rem)]">
-            <nav className="space-y-2">
-              <Link
-                to="/"
-                className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition-colors"
-              >
-                <img src="/assets/profile/request.svg" className="h-6 w-6" alt="Заявки" />
-                <span>Заявки</span>
-              </Link>
-
-              <Link
-                to="/"
-                className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition-colors"
-              >
-                <img src="/assets/profile/message-text.svg" className="h-6 w-6" alt="Мои обмены" />
-                <span>Мои обмены</span>
-              </Link>
-
-              <Link
-                to="/"
-                className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition-colors"
-              >
-                <img src="/assets/profile/like.svg" className="h-6 w-6" alt="Избранное" />
-                <span>Избранное</span>
-              </Link>
-
-              <Link
-                to="/"
-                className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition-colors"
-              >
-                <img src="/assets/profile/idea.svg" className="h-6 w-6" alt="Мои навыки" />
-                <span>Мои навыки</span>
-              </Link>
-
-              <span className="flex items-center gap-3 px-4 py-3 rounded-lg bg-[#DEEBC5]">
-                <img src="/assets/profile/user.svg" className="h-6 w-6" alt="Личные данные" />
-                <span>Личные данные</span>
-              </span>
-            </nav>
-          </aside>
-
-          <section className="flex-1 bg-white p-8 rounded-xl">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
-              <form onSubmit={handleSubmit} className="w-full">
-                <div className="mb-6">
-                  <label className="block text-m mb-1">Почта</label>
-                  <div className="relative">
-                    <input
-                      type="email"
-                      name="email"
-                      value={formData.email}
-                      placeholder="Введите адрес электронной почты..."
-                      onChange={handleChange}
-                      className="w-full px-3 py-3 pr-10 border border-[#69735D] rounded-md"
-                    />
-                    <img
-                      src="/assets/profile/edit.svg"
-                      alt="Редактировать"
-                      className="absolute inset-y-3 right-4 w-6 h-6 flex items-center justify-center"
-                    />
-                  </div>
-
-                  <p className="mt-3 text-m text-[#508826] cursor-pointer hover:underline">
-                    Изменить пароль
-                  </p>
-                </div>
-
-                <div className="mb-6">
-                  <label className="block text-m mb-1">Имя</label>
-                  <div className="relative">
-                    <input
-                      type="text"
-                      name="name"
-                      value={formData.name}
-                      placeholder="Введите имя..."
-                      onChange={handleChange}
-                      className="w-full px-3 py-3 pr-10 border border-[#69735D] rounded-md"
-                    />
-                    <img
-                      src="/assets/profile/edit.svg"
-                      alt="Редактировать"
-                      className="absolute inset-y-3 right-4 w-6 h-6 flex items-center justify-center"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-4 mb-6">
-                  <div>
-                    <label className="block text-m mb-1">Дата рождения</label>
-                    <div className="relative">
-                      <input
-                        type="date"
-                        name="birthDate"
-                        value={formData.birthDate}
-                        onChange={handleChange}
-                        className="w-full px-3 py-3 border border-[#69735D] rounded-md"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-m mb-1">Пол</label>
-                    <div className="relative">
-                      <select
-                        name="gender"
-                        value={formData.gender}
-                        onChange={handleChange}
-                        className="w-full pl-3 py-3 border border-[#69735D] rounded-md appearance-none"
-                      >
-                        <option value="">Выберите пол</option>
-                        <option value="Мужской">Мужской</option>
-                        <option value="Женский">Женский</option>
-                      </select>
-
-                      <div className="absolute inset-y-0 right-3 flex items-center pointer-events-none">
-                        <img src="/assets/Vector.svg" className="w-5 h-5" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mb-6">
-                  <label className="block text-m mb-1">Город</label>
-                  <div className="relative">
-                    <select
-                      name="city"
-                      value={formData.city}
-                      onChange={handleChange}
-                      className="w-full pl-3 py-3 border border-[#69735D] rounded-md appearance-none"
-                    >
-                      <option value="">Выберите город</option>
-                      <option value="Москва">Москва</option>
-                    </select>
-
-                    <div className="absolute inset-y-0 right-3 flex items-center pointer-events-none">
-                      <img src="/assets/Vector.svg" className="w-5 h-5" />
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mb-6">
-                  <label className="block text-m mb-1">О себе</label>
-                  <div className="relative">
-                    <textarea
-                      name="about"
-                      rows={4}
-                      placeholder="Расскажите о себе..."
-                      value={formData.about}
-                      onChange={handleChange}
-                      className="w-full px-3 py-3 pr-12 border border-[#69735D] rounded-md resize-none"
-                    />
-                    <img
-                      src="/assets/profile/edit.svg"
-                      alt="Редактировать"
-                      className="absolute inset-y-3 right-4 w-6 h-6 flex items-center justify-center"
-                    />
-                  </div>
-                </div>
-
-                <div className="mt-8">
-                  <button
-                    type="submit"
-                    className="w-full px-6 py-2.5 rounded-md text-[#69735D] bg-[#E4E8DF]"
-                  >
-                    Сохранить
-                  </button>
-                </div>
-              </form>
-
-              <div className="w-[320px] shrink-0 ml-30">
-                <div className="relative">
-                  <img src="" className="w-60 h-60 rounded-full border border-gray-300" />
-
-                  <button
-                    type="button"
-                    className="absolute bottom-2 right-18 w-15 h-15 rounded-full shadow-md bg-[#DEEBC5] flex items-center justify-center"
-                  >
-                    <img
-                      src="/assets/profile/gallery-edit.svg"
-                      alt="Редактировать фото"
-                      className="w-6 h-6"
-                    />
-                  </button>
-                </div>
-              </div>
-            </div>
-          </section>
-        </div>
-      </div>
-    </main>
+    <ProfilePageUI
+      name={formData.name}
+      email={formData.email}
+      birthDate={formData.birthDate}
+      gender={formData.gender}
+      genders={genderOptions}
+      location={formData.location} //в текущем пользователе в location находится "город, старна", а с сервера приходит только список городов, без стран.
+      cities={cities}
+      aboutMe={formData.aboutMe}
+      password={formData.password}
+      handleChange={handleChange}
+      handleSubmit={handleSubmit}
+      handleBLur={handleBlur}
+      errors={errors}
+      isButtonEnabled={enableButton}
+      isNewPasswordVisible={isNewPasswordVisible}
+      openPassword={openPassword}
+      closePassword={closePassword}
+      onDateChange={handleDateChange}
+    />
   )
 }

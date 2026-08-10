@@ -1,11 +1,8 @@
+import type { Notification } from "@/shared/types";
 import { Button } from "@/shared/ui/button";
 
 type NotificationItemProps = {
-  notification: {
-    user: string;
-    message: string;
-    date: string;
-  };
+  notification: Notification;
   showButton?: boolean;
 };
 
@@ -16,23 +13,25 @@ export function NotificationItem({
   return (
     <div className="flex gap-4">
       <div className="flex size-10 shrink-0 items-center justify-center">
-        <img src="/assets/light-bulb-icon.svg" alt="Иконка уведомления" />
+        <img
+          src="/assets/light-bulb-icon.svg"
+          alt="Иконка уведомления"
+        />
       </div>
 
       <div className="flex-1">
         <div className="flex justify-between gap-4">
           <p className="text-sm">
-            <span className="font-semibold">{notification.user}</span>{" "}
             {notification.message}
           </p>
 
           <span className="text-sm text-muted-foreground">
-            {notification.date}
+            {new Date(notification.createdAt).toLocaleDateString("ru-RU")}
           </span>
         </div>
 
         <p className="mt-1 text-sm text-muted-foreground">
-          Перейдите в профиль, чтобы обсудить детали
+          {notification.details}
         </p>
 
         {showButton && (

@@ -241,6 +241,21 @@ export function formatRegistrationDate(dateString: string): string {
 }
 
 /**
+ * Возвращает дату регистрации в миллисекундах — для сортировки "сначала новые".
+ * Некорректные и отсутствующие даты дают -Infinity, поэтому уходят в конец списка.
+ * @param dateString - дата в формате ISO
+ * @returns время в миллисекундах или -Infinity
+ *
+ * @example
+ * users.sort((a, b) => getRegistrationTime(b.dateRegistration) - getRegistrationTime(a.dateRegistration))
+ */
+export function getRegistrationTime(dateString: string): number {
+  const time = new Date(dateString).getTime();
+
+  return isNaN(time) ? -Infinity : time;
+}
+
+/**
  * Форматирует дату с временем для чата
  * @param dateString - дата в формате ISO
  * @returns строка "28 июл, 10:30"
@@ -271,4 +286,14 @@ export function formatChatTime(dateString: string): string {
   });
 
   return `${day}, ${time}`;
+}
+
+/**ограничения даты рождения с 18 до 100 лет. 
+ * Границы можно поменять, но у пользователя не должна быть возможность установить сегодняшнюю дату рождения (или другие логически невозможные даты) */
+export const birthDateLimits = () => {
+  const today = new Date(); //сегодняшняя дата
+  today.setHours(0, 0, 0, 0); //меняем отсчет - от полночи текущего дня
+  const minDate = new Date(today.getFullYear() - 100, today.getMonth(), today.getDate()); //самая ранняя допустимая дата (на 100 лет раньше сегодняшней)
+  const maxDate = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate()) // минимальный возраст на сегодняшний момент
+  return { minDate, maxDate }
 }
