@@ -29,6 +29,8 @@ export interface AvatarUploadProps {
   onFileSelect?: (file: File) => void
   /** Called when the selected file does not pass validation. */
   onError?: (message: string) => void
+  /** Ошибка извне (например, форма не смогла обработать выбранный файл). */
+  error?: string | null
   className?: string
   disabled?: boolean
   size?: AvatarUploadSize
@@ -40,28 +42,38 @@ export function AvatarUpload({
   onChange,
   onFileSelect,
   onError,
+  error,
   className,
   disabled = false,
   size = 'sm',
 }: AvatarUploadProps) {
   const inputRef = useRef<HTMLInputElement>(null)
   const inputId = useId()
+  const objectUrlRef = useRef<string>()
   const [previewUrl, setPreviewUrl] = useState<string | undefined>(avatarUrl ?? undefined)
-  const [error, setError] = useState<string>()
+  const [internalError, setInternalError] = useState<string>()
 
   // Вычисляем размер в пикселях
   const pixelSize = typeof size === 'number' ? size : SIZE_MAP[size] || 54
 
+  // Аватар приходит асинхронно (и меняется после сохранения) — синхронизируем превью
+  useEffect(() => {
+    setPreviewUrl(avatarUrl ?? undefined)
+  }, [avatarUrl])
+
+  // Освобождаем blob-ссылку последнего выбранного файла при размонтировании
   useEffect(() => {
     return () => {
-      if (previewUrl) {
-        URL.revokeObjectURL(previewUrl)
+      if (objectUrlRef.current) {
+        URL.revokeObjectURL(objectUrlRef.current)
       }
     }
-  }, [previewUrl])
+  }, [])
+
+  const visibleError = internalError ?? error ?? undefined
 
   const reportError = (message: string) => {
-    setError(message)
+    setInternalError(message)
     onError?.(message)
   }
 
@@ -83,8 +95,14 @@ export function AvatarUpload({
       return
     }
 
-    setError(undefined)
-    setPreviewUrl(URL.createObjectURL(file))
+    setInternalError(undefined)
+
+    if (objectUrlRef.current) {
+      URL.revokeObjectURL(objectUrlRef.current)
+    }
+    objectUrlRef.current = URL.createObjectURL(file)
+    setPreviewUrl(objectUrlRef.current)
+
     onChange?.(file)
 
     if (onFileSelect !== onChange) {
@@ -100,10 +118,10 @@ export function AvatarUpload({
     <div className={rootClassName}>
       <div
         data-testid="avatar-preview"
-        className="relative shrink-0"
+        className="relative shrink-0 rounded-full border border-gray-300"
         style={{
-          width: SIZE_MAP[size],
-          height: SIZE_MAP[size],
+          width: 240,
+          height: 240,
         }}
       >
         <div className="w-full h-full rounded-full overflow-hidden bg-[var(--color-bg-card)]">
@@ -132,8 +150,8 @@ export function AvatarUpload({
           disabled={disabled}
           onClick={() => inputRef.current?.click()}
           style={{
-            width: pixelSize * 0.23,
-            height: pixelSize * 0.23,
+            width: 56,
+            height: 56,
             right: pixelSize * -0.005,
             bottom: pixelSize * -0.005,
           }}
@@ -153,12 +171,12 @@ export function AvatarUpload({
         aria-label="Выберите изображение для аватара"
         onChange={handleFileChange}
       />
-      {error && (
+      {visibleError && (
         <p
           className="max-w-[180px] text-[var(--color-error)] font-roboto text-xs leading-4 text-center"
           role="alert"
         >
-          {error}
+          {visibleError}
         </p>
       )}
     </div>
