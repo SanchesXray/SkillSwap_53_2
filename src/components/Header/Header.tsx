@@ -15,7 +15,9 @@ export function Header() {
   const [isSearchOpen, setIsSearchOpen] = useState(false)
   const navigate = useNavigate()
   const searchRef = useRef<HTMLDivElement>(null)
-  const isAuth = Boolean(localStorage.getItem('skillswap_auth_user'));
+  const [isAuth, setIsAuth] = useState(() =>
+    Boolean(localStorage.getItem('skillswap_auth_user')),
+  );
 
   const { searchQuery, setSearchQuery, suggestions } = useSearch()
 
@@ -100,7 +102,7 @@ export function Header() {
       </Button>
 
       {isAuth ? (
-        <UserProfile />
+        <UserProfile onLogout={() => setIsAuth(false)} />
       ) : (
         <div className="flex gap-2">
           <Button
