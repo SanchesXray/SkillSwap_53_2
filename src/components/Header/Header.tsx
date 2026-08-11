@@ -1,5 +1,4 @@
-import { useState } from 'react'
-
+import { useEffect, useRef, useState } from 'react'
 import { ROUTES } from '@/shared/lib/constants'
 import { useNavigate } from 'react-router-dom'
 import { HeaderNav } from '@/components/HeaderNav'
@@ -11,6 +10,7 @@ import {UserProfile} from '@/entities/user/ui/UserProfile';
 
 export function Header() {
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false)
+  const [isSearchOpen, setIsSearchOpen] = useState(false)
   const navigate = useNavigate()
   const isAuth = Boolean(localStorage.getItem('skillswap_auth_user'));
   return (
@@ -19,7 +19,7 @@ export function Header() {
 
       <HeaderNav className="flex-col" />
 
-      <div className="relative h-[48px] w-full min-w-[400px]">
+      <div className="relative h-[48px] w-full min-w-[400px]" ref={searchRef}>
         <img
           src="/assets/search-icon.svg"
           className="-translate-y-1/2 absolute top-1/2 left-3 h-4 w-4"
@@ -27,7 +27,23 @@ export function Header() {
           alt="Поиск"
         />
 
-        <Input placeholder="Искать навык" type="search" className="h-full pl-9" />
+        <Input
+          placeholder="Искать навык"
+          type="search"
+          className="h-full pl-9"
+          value={searchQuery}
+          onChange={handleSearchChange}
+          onFocus={() => searchQuery.trim() && setIsSearchOpen(true)}
+        />
+
+        {isSearchOpen && (
+          <SearchDropdown
+            suggestions={suggestions}
+            query={searchQuery}
+            onSelect={handleSelectSuggestion}
+            onClose={() => setIsSearchOpen(false)}
+          />
+        )}
       </div>
 
       <Button

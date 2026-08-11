@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Button } from '@/shared/ui/button'
+import { Dialog, DialogContent } from '@/shared/ui/dialog'
+import { GallerySwiper } from '@/components/swiper'
 import { cn } from '@/shared/lib/utils'
 
 const likeIcon = '/assets/skill-card/icons/like.svg'
@@ -28,6 +30,7 @@ export function SkillCard({
   onClose
 }: SkillCardProps) {
   const [imageUrls, setImageUrls] = useState<string[]>([])
+  const [swiperIndex, setSwiperIndex] = useState<number | null>(null)
 
   useEffect(() => {
     if (!images || images.length === 0) {
@@ -98,11 +101,18 @@ export function SkillCard({
         {mainImage && (
           <div className="flex gap-6">
           <div className="max-h-81 max-w-81 shrink-0">
-            <img
-              src={mainImage}
-              alt={`Главное изображение навыка ${title}`}
-              className="h-full w-full rounded-radius-lg object-cover"
-            />
+            <button
+              type="button"
+              onClick={() => setSwiperIndex(0)}
+              className="block h-full w-full cursor-pointer"
+              aria-label={`Открыть галерею изображений навыка ${title}`}
+            >
+              <img
+                src={mainImage}
+                alt={`Главное изображение навыка ${title}`}
+                className="h-full w-full rounded-radius-lg object-cover"
+              />
+            </button>
           </div>
 
           {thumbnails.length > 0 && (
@@ -112,7 +122,13 @@ export function SkillCard({
                 const showOverlay = isLast && extraCount > 0
 
                 return (
-                  <div key={thumbnail} className="relative">
+                  <button
+                    type="button"
+                    key={thumbnail}
+                    onClick={() => setSwiperIndex(index + 1)}
+                    className="relative cursor-pointer"
+                    aria-label={`Открыть галерею изображений навыка ${title}, фото ${index + 1}`}
+                  >
                     <img
                       src={thumbnail}
                       alt={`Изображение навыка ${title}, фото ${index + 1}`}
@@ -126,7 +142,7 @@ export function SkillCard({
                         +{extraCount}
                       </div>
                     )}
-                  </div>
+                  </button>
                 )
               })}
             </div>
@@ -134,6 +150,15 @@ export function SkillCard({
         </div>
         )}
       </div>
+
+      <Dialog open={swiperIndex !== null} onOpenChange={(open) => !open && setSwiperIndex(null)}>
+        <DialogContent
+          overlayClassName="bg-black/60"
+          className="w-[500px] max-w-[500px] sm:max-w-[500px] rounded-radius-lg bg-white p-6 shadow-xl ring-1 ring-foreground/10"
+        >
+          <GallerySwiper images={imageUrls} initialIndex={swiperIndex ?? 0} />
+        </DialogContent>
+      </Dialog>
     </article>
   )
 }

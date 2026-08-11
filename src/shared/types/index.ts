@@ -90,6 +90,7 @@ export interface RegisterPayload {
   password: string;
   location: string;
   age: string;
+  birthDate: string | null;
   gender: string;
   aboutMe: string;
   avatarUrl: string | null;

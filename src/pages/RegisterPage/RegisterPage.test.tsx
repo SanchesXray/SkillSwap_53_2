@@ -165,7 +165,7 @@ describe('RegisterPage', () => {
     expect(savedUser).toMatchObject({ id: '42', name: 'Айдар', email: EMAIL })
 
     await user.click(screen.getByRole('button', { name: 'Готово' }))
-    expect(mockNavigate).toHaveBeenCalledWith('/')
+    expect(mockNavigate).toHaveBeenCalledWith('/profile')
   })
 
   it('логинит существующего пользователя на первом шаге вместо продолжения регистрации', async () => {

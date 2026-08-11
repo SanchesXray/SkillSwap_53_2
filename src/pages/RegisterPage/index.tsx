@@ -110,7 +110,7 @@ export default function RegisterPage() {
 
   const handleEndRegistration = () => {
     setIsSuccessModal(false)
-    navigate(ROUTES.HOME)
+    navigate(ROUTES.PROFILE)
   }
 
   return (
