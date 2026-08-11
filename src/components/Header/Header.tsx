@@ -6,13 +6,44 @@ import { NotificationsModal } from '@/components/Notifications'
 import { Button } from '@/shared/ui/button'
 import { Input } from '@/shared/ui/input'
 import { Logo } from '@/shared/ui/logo'
+import { SearchDropdown } from '../SearchDropdown/SearchDropdown'
+import { useSearch } from '@/shared/hooks/useSearch'
 import {UserProfile} from '@/entities/user/ui/UserProfile';
 
 export function Header() {
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false)
   const [isSearchOpen, setIsSearchOpen] = useState(false)
   const navigate = useNavigate()
+  const searchRef = useRef<HTMLDivElement>(null)
   const isAuth = Boolean(localStorage.getItem('skillswap_auth_user'));
+
+  const { searchQuery, setSearchQuery, suggestions } = useSearch()
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (searchRef.current && !searchRef.current.contains(event.target as Node)) {
+        setIsSearchOpen(false)
+      }
+    }
+
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
+
+  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value
+    setSearchQuery(value)
+    setIsSearchOpen(!!value.trim())
+  }
+
+  const handleSelectSuggestion = (skill: string) => {
+    setIsSearchOpen(false)
+    setSearchQuery('')
+    console.log(`Выбран навык: ${skill}`)
+    // TODO: перейти на страницу с результатами поиска
+    // navigate(`/search?skill=${encodeURIComponent(skill)}`)
+  }
+
   return (
     <div className="flex items-center justify-evenly gap-10 p-8 px-[36px] align-middle">
       <Logo />
