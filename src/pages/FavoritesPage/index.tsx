@@ -1,10 +1,63 @@
-// TODO: реализовать страницу FavoritesPage
+import { CatalogSection, type CatalogUser } from '@/components/CatalogSection'
+import { useMemo, useState, useEffect } from 'react'
+import { toggleLike, getUsers } from '@/api/userApi'
 
 export default function FavoritesPage() {
+  const [isLoading] = useState(false)
+  const [error] = useState<string | null>(null)
+  const [users, setUsers] = useState<CatalogUser[]>([])
+
+  const favoritesUsers = useMemo(
+    () =>
+      users
+        .filter(user => user.isLiked)
+        .sort((a, b) => b.likeCount - a.likeCount),
+    [users],
+  )
+
+  const handleCardClick = (userId: string) => {
+    console.log(`Переход в профиль пользователя: ${userId}`)
+  }
+
+  const handleLike = async (userId: string, isLiked: boolean): Promise<void> => {
+    try {
+      await toggleLike(userId, isLiked)
+      
+      setUsers(prev => prev.map(user =>
+        user.id === userId
+          ? {
+              ...user,
+              isLiked,
+              likeCount: isLiked ? (user.likeCount || 0) + 1 : (user.likeCount || 0) - 1
+            }
+          : user
+      ))
+    } catch (error) {
+      console.error('Ошибка лайка:', error)
+    }
+  }
+
+  useEffect(() => {
+      const loadData = async () => {
+        try {
+          const data = await getUsers()
+          setUsers(data)
+        } catch (error) {
+          console.error('Ошибка загрузки:', error)
+        }
+      }
+      loadData()
+    }, [])
   return (
     <main>
-      <h1>FavoritesPage</h1>
-      <p>Страница в разработке</p>
+      <CatalogSection
+        title="Избранное"
+        users={favoritesUsers}
+        isLoading={isLoading}
+        emptyText={error ?? 'Избранных пользователей пока нет'}
+        onCardClick={handleCardClick}
+        onLike={handleLike}
+      />
     </main>
   )
 }
