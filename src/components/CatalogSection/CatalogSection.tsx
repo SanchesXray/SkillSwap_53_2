@@ -80,6 +80,7 @@ export const CatalogSection: FC<Props> = ({
                   onLearnMore={onCardClick}
                   onLike={onLike}
                   className="w-full"
+                  data-testid={`user-card-${user.id}`}
                 />
               )}
             </li>
