@@ -77,7 +77,6 @@ export const UserCard: React.FC<ExtendedUserCardProps> = ({
         w-[324px] rounded-2xl border border-gray-200 bg-white p-5
         shadow-sm hover:shadow-md transition-all duration-200
         flex flex-col
-        cursor-pointer hover:shadow-lg
        ${className}
       `}
     >
