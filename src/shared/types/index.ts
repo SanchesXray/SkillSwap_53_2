@@ -190,3 +190,12 @@ export interface SwapRequest {
   createdAt: string
 }
 
+export type RoleOption = 'all' | 'learn' | 'teach'
+export type GenderOption = 'any' | 'male' | 'female'
+
+export type Filters = {
+  role: RoleOption,
+  gender: GenderOption,
+  categories: string[],
+  cities: string[]
+}
