@@ -7406,6 +7406,57 @@
       "read": false,
       "createdAt": "2026-08-12T22:48:48.231Z",
       "id": "w1m5xvT"
+    },
+    {
+      "userId": "41",
+      "fromUserId": "6",
+      "type": "exchange_offer",
+      "title": "Новое предложение обмена!",
+      "message": "Пользователь предлагает обменяться навыком \"Ментальное здоровье\"",
+      "details": "",
+      "read": false,
+      "exchangeId": 2,
+      "skillId": "38",
+      "skillName": "Ментальное здоровье",
+      "status": "pending",
+      "createdAt": "2026-08-12T23:04:40.758Z",
+      "updatedAt": "2026-08-12T23:04:40.758Z",
+      "id": "KnUw_U_"
+    },
+    {
+      "userId": "6",
+      "fromUserId": "6",
+      "type": "exchange_offer",
+      "title": "Предложение отправлено!",
+      "message": "Вы предложили обмен навыком \"Ментальное здоровье\"",
+      "details": "Ожидайте ответа от пользователя",
+      "read": false,
+      "exchangeId": 2,
+      "skillId": "38",
+      "skillName": "Ментальное здоровье",
+      "status": "pending",
+      "createdAt": "2026-08-12T23:04:40.895Z",
+      "id": "QuBqZN0"
+    },
+    {
+      "userid": "41",
+      "fromUserId": "6",
+      "type": "offer",
+      "message": "Heidi Steuber предлагает обменяться навыком \"Ментальное здоровье\"",
+      "details": "Навык: Ментальное здоровье",
+      "read": false,
+      "createdAt": "2026-08-12T23:04:41.018Z",
+      "id": "gdrUNzj"
+    },
+    {
+      "userid": "6",
+      "fromUserId": "6",
+      "type": "offer",
+      "message": "Вы предложили обмен навыком \"Ментальное здоровье\"",
+      "details": "Навык: Ментальное здоровье",
+      "read": false,
+      "createdAt": "2026-08-12T23:04:41.114Z",
+      "id": "BocOHrD"
     }
   ],
   "categories": [
@@ -7795,6 +7846,17 @@
       "createdAt": "2026-08-12T22:48:47.588Z",
       "updatedAt": "2026-08-12T22:48:47.588Z",
       "id": 1
+    },
+    {
+      "skillId": "38",
+      "skillName": "Ментальное здоровье",
+      "senderId": "6",
+      "receiverId": "41",
+      "message": "",
+      "status": "pending",
+      "createdAt": "2026-08-12T23:04:40.675Z",
+      "updatedAt": "2026-08-12T23:04:40.675Z",
+      "id": 2
     }
   ]
 }

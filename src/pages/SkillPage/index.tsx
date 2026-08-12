@@ -28,11 +28,13 @@ import { SkillDescriptionAndGallery } from '@/shared/ui/SkillDescriptionAndGalle
 import { SimilarSkills } from '@/components/SimilarSkills'
 import { RegisterRedirectionModal } from '@/components/RegisterRedirectionModal'
 import { GallerySwiper } from '@/components/swiper'
-import { OfferExchangeModal } from '@/components/OfferExchangeModal'
 import { SuccessModal } from '@/components/SuccessModal'
+
 
 import MoreSquareIcon from '../../../public/assets/skill-card/icons/more-square.svg?react'
 import ShareIcon from '../../../public/assets/skill-card/icons/share.svg?react'
+import { createNotification } from '@/api/notificationApi'
+import { offerExchange } from '@/api/exchangesApi'
 
 const ICON_BUTTON_CLASS =
   'inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-radius-lg text-inherit transition-colors hover:bg-[var(--color-disabled)]'
@@ -56,10 +58,9 @@ export default function SkillPage() {
   const [users, setUsers] = useState<User[]>([])
   const [isLiked, setIsLiked] = useState(false)
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false)
-  
-  const [isOfferModalOpen, setIsOfferModalOpen] = useState(false)
   const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false)
   const [isExchangeOffered, setIsExchangeOffered] = useState(false)
+  const [isLoadingExchange, setIsLoadingExchange] = useState(false)
 
   const handleLike = () => {
     if (!getAuthUser()) {
@@ -69,25 +70,85 @@ export default function SkillPage() {
     setIsLiked((liked) => !liked)
   }
 
+  // 🔥 СОЗДАНИЕ ОБМЕНА И УВЕДОМЛЕНИЙ
+  const createExchangeAndNotify = async (
+    skillId: string,
+    skillName: string,
+    receiverId: string,
+    senderId: string
+  ) => {
+    if (isLoadingExchange) return
+    setIsLoadingExchange(true)
+
+    try {
+      const currentUser = getAuthUser()
+
+      // 1. Создаём обмен
+      await offerExchange(
+        skillId,
+        skillName,
+        receiverId,
+        senderId,
+        ''
+      )
+
+      // 2. Уведомление для получателя
+      await createNotification(
+        receiverId,
+        senderId,
+        'offer',
+        `${currentUser?.name || 'Пользователь'} предлагает обменяться навыком "${skillName}"`,
+        `Навык: ${skillName}`
+      )
+
+      // 3. Уведомление для отправителя (подтверждение)
+      await createNotification(
+        senderId,
+        senderId,
+        'offer',
+        `Вы предложили обмен навыком "${skillName}"`,
+        `Навык: ${skillName}`
+      )
+
+      // 4. Показываем модалку успеха
+      setIsSuccessModalOpen(true)
+      setIsExchangeOffered(true)
+
+      // 5. Сохраняем в localStorage
+      if (skillId) {
+        const key = `exchange_offered_${skillId}`
+        localStorage.setItem(key, 'true')
+      }
+    } catch (error) {
+      console.error('Ошибка создания обмена:', error)
+    } finally {
+      setIsLoadingExchange(false)
+    }
+  }
+
   const handleOpenOfferModal = () => {
-    if (!getAuthUser()) {
+    const currentUser = getAuthUser()
+
+    if (!currentUser) {
       setIsAuthModalOpen(true)
       return
     }
-    if (author?.id === getAuthUser()?.id) {
+
+    if (author?.id === currentUser.id) {
       return
     }
-    setIsOfferModalOpen(true)
-  }
 
-  const handleExchangeSuccess = () => {
-    setIsOfferModalOpen(false)
-    setIsSuccessModalOpen(true)
-    setIsExchangeOffered(true)
+    if (skill) {
+      createExchangeAndNotify(skill.id, skill.name, skill.authorId, currentUser.id)
+    }
   }
 
   useEffect(() => {
-    setIsExchangeOffered(false)
+    if (skillId) {
+      const key = `exchange_offered_${skillId}`
+      const offered = localStorage.getItem(key) === 'true'
+      setIsExchangeOffered(offered)
+    }
   }, [skillId])
 
   useEffect(() => {
@@ -248,18 +309,6 @@ export default function SkillPage() {
 
       <SimilarSkills skills={similarSkills} users={users} allSkills={authorSkills} />
 
-      {/* Модалка предложения обмена */}
-      <OfferExchangeModal
-        open={isOfferModalOpen}
-        onOpenChange={setIsOfferModalOpen}
-        skillId={skill.id}
-        skillName={skill.name}
-        receiverId={skill.authorId}
-        receiverName={author?.name || 'пользователь'}
-        onSuccess={handleExchangeSuccess}
-      />
-
-      {/* Модалка успешного обмена */}
       <SuccessModal
         open={isSuccessModalOpen}
         onOpenChange={setIsSuccessModalOpen}
