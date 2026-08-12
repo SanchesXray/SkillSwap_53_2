@@ -3,7 +3,7 @@ import { CatalogSection, type CatalogUser } from '@/components/CatalogSection'
 
 interface PopularSectionProps {
   users: CatalogUser[]
-  onCardClick?: (userId: string) => void
+  onCardClick?: (skillId: string, authorId: string) => void
   onLike?: (userId: string, isLiked: boolean) => Promise<void>
 }
 

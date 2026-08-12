@@ -7,7 +7,7 @@ import type { SafeUser } from '@/shared/types'
 interface NewSectionProps {
   initialCount: number
   maxCount: number
-  onCardClick?: (userId: string) => void
+  onCardClick?: (skillId: string, authorId: string) => void
   onLike?: (userId: string, isLiked: boolean) => Promise<void>
 }
 

@@ -7,7 +7,7 @@ const PAGE_SIZE = 21
 interface RecommendedSectionProps {
   users: CatalogUser[]
   currentUserId?: string
-  onCardClick?: (userId: string) => void
+  onCardClick?: (skillId: string, authorId: string) => void
   onLike?: (userId: string, isLiked: boolean) => Promise<void>
 }
 
