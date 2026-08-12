@@ -91,23 +91,32 @@ describe('UserCard', () => {
     expect(screen.getByText('Не указано')).toBeInTheDocument()
   })
 
-  it('вызывает onLearnMore при клике на кнопку "Подробнее"', () => {
+  it('передаёт id навыка при клике на кнопку "Подробнее"', () => {
     const onLearnMore = vi.fn()
     const user = getMockUserFromDb(0)
-    renderWithRouter(<UserCard user={user} onLearnMore={onLearnMore} />)
 
-    fireEvent.click(screen.getByText('Подробнее'))
-    expect(onLearnMore).toHaveBeenCalledWith(user.id)
+    renderWithRouter(
+      <UserCard user={user} onLearnMore={onLearnMore} />,
+    )
+
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Подробнее' }),
+    )
+
+    expect(user.skillCanTeach).not.toBeNull()
+    expect(onLearnMore).toHaveBeenCalledWith(
+      user.skillCanTeach!.id,
+    )
   })
 
   it('вызывает onLike при клике на сердечко', async () => {
     const user = getMockUserFromDb(0)
     const onLike = vi.fn().mockResolvedValue(undefined)
     renderWithRouter(<UserCard user={user} onLike={onLike} />)
-    
+
     const likeButton = screen.getByRole('button', { name: /поставить лайк/i })
     fireEvent.click(likeButton)
-    
+
     await waitFor(() => {
       expect(onLike).toHaveBeenCalledWith(user.id, true)
     })
@@ -116,13 +125,13 @@ describe('UserCard', () => {
   it('меняет состояние лайка при клике', async () => {
     const user = { ...getMockUserFromDb(0), isLiked: false }
     renderWithRouter(<UserCard user={user} />)
-    
+
     const likeButton = screen.getByRole('button', { name: /поставить лайк/i })
-    
+
     expect(likeButton).toHaveClass('text-gray-400')
-    
+
     fireEvent.click(likeButton)
-    
+
     await waitFor(() => {
       expect(likeButton).toHaveClass('text-red-500')
     })

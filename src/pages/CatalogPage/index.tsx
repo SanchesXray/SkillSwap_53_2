@@ -5,7 +5,7 @@ import { PopularSection } from '@/components/PopularSection/PopularSection'
 import type { CatalogUser } from '@/components/CatalogSection/types'
 import { toggleLike, getUsers, getCurrentUserId } from '@/api/userApi'
 import { NewSection } from '@/components/NewSection'
-import { useSearchParams } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { Filters } from '@/shared/types'
 import { AppDispatch } from '@/store'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
@@ -29,21 +29,23 @@ export default function CatalogPage() {
     loadData()
   }, [])
 
-  const handleCardClick = (userId: string) => {
-    console.log(`Переход в профиль пользователя: ${userId}`)
+  const navigate = useNavigate()
+
+  const handleCardClick = (skillId: string) => {
+    navigate(`/skill/${skillId}`)
   }
 
   const handleLike = async (userId: string, isLiked: boolean): Promise<void> => {
     try {
       await toggleLike(userId, isLiked)
-      
+
       setUsers(prev => prev.map(user =>
         user.id === userId
           ? {
-              ...user,
-              isLiked,
-              likeCount: isLiked ? (user.likeCount || 0) + 1 : (user.likeCount || 0) - 1
-            }
+            ...user,
+            isLiked,
+            likeCount: isLiked ? (user.likeCount || 0) + 1 : (user.likeCount || 0) - 1
+          }
           : user
       ))
     } catch (error) {
@@ -66,7 +68,7 @@ export default function CatalogPage() {
    * @returns строку для URL 
   */
   const updateFilters = <K extends keyof Filters>(key: K, value: Filters[K]) => {
-    setFilters(prev => ({...prev, [key]: value}));
+    setFilters(prev => ({ ...prev, [key]: value }));
     setSearchParams(prev => {
       if (key === 'categories' || key === 'cities') {
         prev.set(key, (value as string[]).join(',')) //если фильтр - массив значений, собираем их в одну строку для URL
@@ -92,10 +94,10 @@ export default function CatalogPage() {
   const sortedFilteredUsers = [...filteredUsers].sort((a, b) => {
     const aDate = new Date((a as any).dateRegistration).getTime(); //либо any, либо править CatalogUser (добавить dateRegistration)
     const bDate = new Date((b as any).dateRegistration).getTime();
-    return sort === "new" ? bDate- aDate : aDate - bDate
+    return sort === "new" ? bDate - aDate : aDate - bDate
   })
   return (
-    <main 
+    <main
       className="
         flex-1 
         grid 
@@ -107,39 +109,39 @@ export default function CatalogPage() {
       "
     >
       <aside>
-        <FilterBlock filters={filters} onUpdateFilter={updateFilters}/>
+        <FilterBlock filters={filters} onUpdateFilter={updateFilters} />
       </aside>
       {isActiveFilters ? (
         <section>
-        <div className='mb-4'>
-        <FilterItem filters={filters} onResetFilter={updateFilters}/>
-        </div>
-        <FilteredResultsSection filteredUsers={sortedFilteredUsers} onCardClick={handleCardClick} onLike={handleLike} sort={sort} onSortToggle={toggleSort}/>
+          <div className='mb-4'>
+            <FilterItem filters={filters} onResetFilter={updateFilters} />
+          </div>
+          <FilteredResultsSection filteredUsers={sortedFilteredUsers} onCardClick={handleCardClick} onLike={handleLike} sort={sort} onSortToggle={toggleSort} />
         </section>
       ) : (
         <section className="py-space-xl space-y-10">
-        <PopularSection
-          users={users}
-          onCardClick={handleCardClick}
-          onLike={handleLike}
-        />
+          <PopularSection
+            users={users}
+            onCardClick={handleCardClick}
+            onLike={handleLike}
+          />
 
-        <NewSection
-          initialCount={3}
-          maxCount={6}
-          onCardClick={handleCardClick}
-          onLike={handleLike}
-        />
+          <NewSection
+            initialCount={3}
+            maxCount={6}
+            onCardClick={handleCardClick}
+            onLike={handleLike}
+          />
 
-        <RecommendedSection
-          users={users}
-          currentUserId={currentUserId}
-          onCardClick={handleCardClick}
-          onLike={handleLike}
-        />
-      </section>
+          <RecommendedSection
+            users={users}
+            currentUserId={currentUserId}
+            onCardClick={handleCardClick}
+            onLike={handleLike}
+          />
+        </section>
       )}
-      
+
     </main>
   )
 }
