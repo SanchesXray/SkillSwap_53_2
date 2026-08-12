@@ -76,7 +76,6 @@ export const offerExchange = async (
         skillName: skillName,
         status: 'pending',
         createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
       }),
     })
 
@@ -87,7 +86,6 @@ export const offerExchange = async (
   }
 }
 
-// 🔥 2. Получить все уведомления пользователя
 export const getUserNotifications = async (userId: string): Promise<Notification[]> => {
   try {
     const response = await fetch(
@@ -101,7 +99,6 @@ export const getUserNotifications = async (userId: string): Promise<Notification
   }
 }
 
-// 🔥 3. Получить непрочитанные уведомления
 export const getUnreadNotifications = async (userId: string): Promise<Notification[]> => {
   try {
     const response = await fetch(
@@ -115,7 +112,6 @@ export const getUnreadNotifications = async (userId: string): Promise<Notificati
   }
 }
 
-// 🔥 4. Ответить на обмен (принять/отклонить)
 export const respondToExchange = async (
   notificationId: string,
   exchangeId: string,
@@ -128,7 +124,6 @@ export const respondToExchange = async (
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         status,
-        updatedAt: new Date().toISOString(),
       }),
     })
 
@@ -142,15 +137,13 @@ export const respondToExchange = async (
       body: JSON.stringify({
         status,
         read: true,
-        updatedAt: new Date().toISOString(),
       }),
     })
 
     if (!notificationResponse.ok) throw new Error('Ошибка обновления уведомления')
     const notification = await notificationResponse.json()
 
-    // 3. Создаём уведомление для отправителя о результате
-    const title = status === 'accepted' ? 'Обмен принят! 🎉' : 'Обмен отклонён'
+    const title = status === 'accepted' ? 'Обмен принят!' : 'Обмен отклонён'
     const message = status === 'accepted' 
       ? 'Пользователь принял ваше предложение обмена!' 
       : 'Пользователь отклонил ваше предложение обмена'
@@ -171,7 +164,6 @@ export const respondToExchange = async (
         skillName: exchange.skillName,
         status,
         createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
       }),
     })
 
@@ -182,16 +174,3 @@ export const respondToExchange = async (
   }
 }
 
-// 🔥 5. Получить все обмены пользователя
-export const getUserExchanges = async (userId: string): Promise<Exchange[]> => {
-  try {
-    const response = await fetch(
-      `${API_URL}/exchanges?receiverId=${userId}&_sort=createdAt&_order=desc`
-    )
-    if (!response.ok) throw new Error('Ошибка загрузки обменов')
-    return response.json()
-  } catch (error) {
-    console.error('Ошибка загрузки обменов:', error)
-    throw error
-  }
-}
