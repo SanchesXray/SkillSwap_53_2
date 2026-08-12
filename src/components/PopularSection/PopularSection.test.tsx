@@ -15,7 +15,17 @@ const makeUser = (id: string, name: string, likeCount: number): CatalogUser => (
   aboutMe: '',
   email: `${id}@example.com`,
   isLiked: false,
-  skillCanTeach: null,
+  skillCanTeach: {
+    id: '14',
+    name: 'Тестовый навык',
+    description: '',
+    type: 'teach',
+    category: '',
+    tags: [],
+    imageUrl: null,
+    authorId: id,
+    createdAt: '',
+  },
   subcategoriesWantToLearn: [],
   favouriteSkills: [],
   canTeach: { id: '0', title: 'Не указано' },
@@ -77,23 +87,23 @@ describe('PopularSection', () => {
     expect(screen.getByText('Четвёртый')).toBeInTheDocument()
   })
 
- it('вызывает onCardClick при клике на кнопку "Подробнее"', () => {
-  const users: CatalogUser[] = [
-    makeUser('1', 'Пользователь', 100),
-  ]
+  it('вызывает onCardClick при клике на кнопку "Подробнее"', () => {
+    const users: CatalogUser[] = [
+      makeUser('1', 'Пользователь', 100),
+    ]
 
-  render(
-    <MemoryRouter>
-      <PopularSection
-        users={users}
-        onCardClick={mockOnCardClick}
-      />
-    </MemoryRouter>
-  )
+    render(
+      <MemoryRouter>
+        <PopularSection
+          users={users}
+          onCardClick={mockOnCardClick}
+        />
+      </MemoryRouter>
+    )
 
-  const detailsButton = screen.getByText('Подробнее')
-  fireEvent.click(detailsButton)
-  
-  expect(mockOnCardClick).toHaveBeenCalledWith('1')
-})
+    const detailsButton = screen.getByText('Подробнее')
+    fireEvent.click(detailsButton)
+
+    expect(mockOnCardClick).toHaveBeenCalledWith('14')
+  })
 })

@@ -71,7 +71,7 @@ export type UserCardUser = Pick<
 // ─── User Card Props ──────────────────────────────────────
 export interface UserCardProps {
   user: UserCardUser;
-  onLearnMore?: (userId: string) => void;
+  onLearnMore?: (skillId: string) => void
   onClick?: (userId: string) => void;
   onLike?: (userId: string, isLiked: boolean) => Promise<void>;
   className?: string;

@@ -13,7 +13,7 @@ export const UserCard: React.FC<ExtendedUserCardProps> = ({
   onLearnMore,
   className = '',
   onLike,
-  'data-testid': dataTestId, 
+  'data-testid': dataTestId,
 }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [isLiked, setIsLiked] = useState(user.isLiked || false);
@@ -26,38 +26,39 @@ export const UserCard: React.FC<ExtendedUserCardProps> = ({
   const remainingCount = wantToLearnSkills.length - 2;
 
   const handleLearnMore = (e: React.MouseEvent) => {
+    e.stopPropagation()
+
+    if (onLearnMore && user.skillCanTeach) {
+      onLearnMore(user.skillCanTeach.id)
+    }
+  }
+
+  const handleLike = async (e: React.MouseEvent) => {
     e.stopPropagation();
-    if (onLearnMore) {
-      onLearnMore(user.id);
+    if (isLoading) return;
+
+    if (!getAuthUser()) {
+      setIsAuthModalOpen(true);
+      return;
+    }
+
+    setIsLoading(true);
+    try {
+      const newState = !isLiked;
+      const newCount = newState ? likeCount + 1 : likeCount - 1;
+      setIsLiked(newState);
+      setLikeCount(newCount);
+
+      if (onLike) {
+        await onLike(user.id, newState);
+      }
+    } catch (error) {
+      setIsLiked(!isLiked);
+      console.error('Ошибка лайка:', error);
+    } finally {
+      setIsLoading(false);
     }
   };
-
- const handleLike = async (e: React.MouseEvent) => {
-  e.stopPropagation();
-  if (isLoading) return;
-
-  if (!getAuthUser()) {
-    setIsAuthModalOpen(true);
-    return;
-  }
-
-  setIsLoading(true);
-  try {
-    const newState = !isLiked;
-    const newCount = newState ? likeCount + 1 : likeCount - 1;
-    setIsLiked(newState);
-    setLikeCount(newCount);
-
-    if (onLike) {
-      await onLike(user.id, newState);
-    }
-  } catch (error) {
-    setIsLiked(!isLiked);
-    console.error('Ошибка лайка:', error);
-  } finally {
-    setIsLoading(false);
-  }
-};
 
   const getSkillColor = (skill: Skill | null): string => {
     if (!skill) return '#6B7280';
@@ -106,7 +107,7 @@ export const UserCard: React.FC<ExtendedUserCardProps> = ({
                 ${isLiked ? 'fill-red-500' : ''}
               `}
             />
-              <span className="text-sm font-medium tabular-nums text-gray-700">
+            <span className="text-sm font-medium tabular-nums text-gray-700">
               {likeCount}
             </span>
           </button>
