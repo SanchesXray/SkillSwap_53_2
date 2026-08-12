@@ -4,6 +4,7 @@ import subCategoriesReducer from '@/entities/subCategories/model/subCategoriesSl
 import profileUserReducer from '@/entities/user/model/profileSlice'
 import citiesReducer from '@/entities/cities/model/citiesSlice'
 import filteredUsersReducer from '@/entities/users/model/usersSlice'
+import skillsReducer from '@/entities/skill/model/skillsSlice'
 // Импортируй свои slice'ы здесь по мере их создания:
 // import authReducer from '@/features/auth/model/authSlice'
 
@@ -14,7 +15,7 @@ export const store = configureStore({
     profileUser: profileUserReducer,
     cities: citiesReducer,
     users: filteredUsersReducer,
-    // skills: skillsReducer,
+    skills: skillsReducer,
     // auth: authReducer,
   },
 })
