@@ -70,7 +70,6 @@ export default function SkillPage() {
     setIsLiked((liked) => !liked)
   }
 
-  // 🔥 СОЗДАНИЕ ОБМЕНА И УВЕДОМЛЕНИЙ
   const createExchangeAndNotify = async (
     skillId: string,
     skillName: string,
