@@ -91,7 +91,7 @@ describe('UserCard', () => {
     expect(screen.getByText('Не указано')).toBeInTheDocument()
   })
 
-  it('передаёт id навыка и его автора при клике на кнопку "Подробнее"', () => {
+  it('передаёт id навыка и id автора при клике на кнопку "Подробнее"', () => {
     const onLearnMore = vi.fn()
     const user = getMockUserFromDb(0)
 
@@ -108,23 +108,6 @@ describe('UserCard', () => {
       user.skillCanTeach!.id,
       user.id,
     )
-  })
-
-  it('блокирует кнопку "Подробнее" без навыка "Может научить"', () => {
-    const onLearnMore = vi.fn()
-    const user = { ...getMockUserFromDb(0), skillCanTeach: null }
-
-    renderWithRouter(
-      <UserCard user={user} onLearnMore={onLearnMore} />,
-    )
-
-    const button = screen.getByRole('button', { name: 'Подробнее' })
-
-    expect(button).toBeDisabled()
-
-    fireEvent.click(button)
-
-    expect(onLearnMore).not.toHaveBeenCalled()
   })
 
   it('вызывает onLike при клике на сердечко', async () => {

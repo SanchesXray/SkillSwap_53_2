@@ -19,7 +19,7 @@ type Props = {
   isLoading?: boolean
   /** Пустой стейт (если users.length === 0 и не isLoading). */
   emptyText?: string
-  /** Клик по "Подробнее" - переход на страницу навыка конкретного автора. */
+  /** Клик по карточке - переход на страницу навыка автора. */
   onCardClick?: (skillId: string, authorId: string) => void
   /** Кастомный slot вместо стандартной карточки (когда Dmitriy сделает свою). */
   renderCard?: (user: CatalogUser) => ReactNode

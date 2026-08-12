@@ -24,7 +24,7 @@ vi.mock('@/components/PopularSection/PopularSection', () => ({
   }: {
     onCardClick?: (skillId: string, authorId: string) => void
   }) => (
-    <button type="button" onClick={() => onCardClick?.('14', '23')}>
+    <button type="button" onClick={() => onCardClick?.('14', '12')}>
       Открыть навык
     </button>
   ),
@@ -54,7 +54,7 @@ describe('CatalogPage', () => {
     vi.clearAllMocks()
   })
 
-  it('переходит на страницу выбранного навыка вместе с его автором', () => {
+  it('переходит на страницу выбранного навыка с автором карточки', () => {
     render(
       <MemoryRouter initialEntries={['/']}>
         <Routes>
@@ -69,7 +69,7 @@ describe('CatalogPage', () => {
     )
 
     expect(
-      screen.getByText('Страница навыка 14 автора 23'),
+      screen.getByText('Страница навыка 14 автора 12'),
     ).toBeInTheDocument()
   })
 })
