@@ -51,5 +51,5 @@ export const saveCities = (cities: City[]) => {
     fs.mkdirSync(dir, { recursive: true });
   }
   fs.writeFileSync(filePath, JSON.stringify(cities, null, 2));
-  console.log(`✅ Города сохранены в ${filePath}`);
+  console.log(`Города сохранены в ${filePath}`);
 };

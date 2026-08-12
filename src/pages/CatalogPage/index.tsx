@@ -93,8 +93,8 @@ export default function CatalogPage() {
     setSort(prev => prev === "new" ? "old" : 'new')
   }
   const sortedFilteredUsers = [...filteredUsers].sort((a, b) => {
-    const aDate = new Date((a as any).dateRegistration).getTime(); //либо any, либо править CatalogUser (добавить dateRegistration)
-    const bDate = new Date((b as any).dateRegistration).getTime();
+    const aDate = new Date(a.dateRegistration ?? Date.now()).getTime();
+    const bDate = new Date(b.dateRegistration ?? Date.now()).getTime();
     return sort === "new" ? bDate - aDate : aDate - bDate
   })
   return (

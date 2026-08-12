@@ -112,7 +112,6 @@ export function NotificationsModal({
                   <NotificationItem
                     key={notification.id}
                     notification={notification}
-                    showButton
                   />
                 ))
               ) : (

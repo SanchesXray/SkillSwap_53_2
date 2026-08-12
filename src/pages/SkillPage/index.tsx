@@ -23,12 +23,13 @@ import {
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
 
 import { SkillDescription } from '@/shared/ui/SkillDescription/SkillDescription'
-
 import { AuthorCard } from '@/shared/ui/AuthorCard/AuthorCard'
 import { SkillDescriptionAndGallery } from '@/shared/ui/SkillDescriptionAndGallery'
 import { SimilarSkills } from '@/components/SimilarSkills'
 import { RegisterRedirectionModal } from '@/components/RegisterRedirectionModal'
 import { GallerySwiper } from '@/components/swiper'
+import { OfferExchangeModal } from '@/components/OfferExchangeModal'
+import { SuccessModal } from '@/components/SuccessModal'
 
 import MoreSquareIcon from '../../../public/assets/skill-card/icons/more-square.svg?react'
 import ShareIcon from '../../../public/assets/skill-card/icons/share.svg?react'
@@ -55,15 +56,39 @@ export default function SkillPage() {
   const [users, setUsers] = useState<User[]>([])
   const [isLiked, setIsLiked] = useState(false)
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false)
+  
+  const [isOfferModalOpen, setIsOfferModalOpen] = useState(false)
+  const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false)
+  const [isExchangeOffered, setIsExchangeOffered] = useState(false)
 
   const handleLike = () => {
     if (!getAuthUser()) {
       setIsAuthModalOpen(true)
       return
     }
-
     setIsLiked((liked) => !liked)
   }
+
+  const handleOpenOfferModal = () => {
+    if (!getAuthUser()) {
+      setIsAuthModalOpen(true)
+      return
+    }
+    if (author?.id === getAuthUser()?.id) {
+      return
+    }
+    setIsOfferModalOpen(true)
+  }
+
+  const handleExchangeSuccess = () => {
+    setIsOfferModalOpen(false)
+    setIsSuccessModalOpen(true)
+    setIsExchangeOffered(true)
+  }
+
+  useEffect(() => {
+    setIsExchangeOffered(false)
+  }, [skillId])
 
   useEffect(() => {
     if (routeState?.showSuccessModal) {
@@ -82,6 +107,7 @@ export default function SkillPage() {
     setAuthorSkills([])
     setSimilarSkills([])
     setIsLiked(false)
+    setIsExchangeOffered(false)
 
     dispatch(authorId ? fetchSkillById({ id: skillId, authorId }) : fetchSkillById(skillId))
   }, [dispatch, skillId, authorId])
@@ -170,9 +196,13 @@ export default function SkillPage() {
     )
   }
 
+  const skillImages = skill.images?.length 
+    ? skill.images 
+    : (skill.imageUrl ? [skill.imageUrl] : [])
+  
   const galleryImages = [
+    ...skillImages,
     ...(author?.images || []),
-    ...(skill.imageUrl ? [skill.imageUrl] : []),
   ].filter(Boolean) as string[]
 
   return (
@@ -207,9 +237,8 @@ export default function SkillPage() {
                 description={skill.description}
                 skillId={skill.id}
                 authorId={skill.authorId}
-                onProposeExchange={() => {
-                  console.log('Предложить обмен:', skill.id)
-                }}
+                onProposeExchange={handleOpenOfferModal}
+                isExchangeOffered={isExchangeOffered}
               />
             }
             gallery={galleryImages.length > 0 ? <GallerySwiper images={galleryImages} /> : null}
@@ -218,6 +247,27 @@ export default function SkillPage() {
       </section>
 
       <SimilarSkills skills={similarSkills} users={users} allSkills={authorSkills} />
+
+      {/* Модалка предложения обмена */}
+      <OfferExchangeModal
+        open={isOfferModalOpen}
+        onOpenChange={setIsOfferModalOpen}
+        skillId={skill.id}
+        skillName={skill.name}
+        receiverId={skill.authorId}
+        receiverName={author?.name || 'пользователь'}
+        onSuccess={handleExchangeSuccess}
+      />
+
+      {/* Модалка успешного обмена */}
+      <SuccessModal
+        open={isSuccessModalOpen}
+        onOpenChange={setIsSuccessModalOpen}
+        title="Вы предложили обмен"
+        description={`Вы предложили обмен навыком "${skill.name}". Теперь дождитесь подтверждения. Вам придёт уведомление.`}
+        buttonText="Готово"
+        icon="/assets/icons/person-icon.svg"
+      />
 
       <RegisterRedirectionModal open={isAuthModalOpen} onOpenChange={setIsAuthModalOpen} />
     </main>

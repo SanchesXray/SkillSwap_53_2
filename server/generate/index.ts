@@ -63,6 +63,8 @@ try {
   console.log(`Создано ${cities.length} городов`);
   console.log('');
 
+  const exchanges: [] = []
+
   // 5. Собираем всё в db.json
   console.log('Сборка db.json...');
 
@@ -71,7 +73,8 @@ try {
       users: users || [],
       notifications: notifications || [],
       categories: categories || [],
-      cities: cities || []
+      cities: cities || [],
+      exchanges: exchanges || [],
     };
 
     const dbPath = 'server/db.json';
