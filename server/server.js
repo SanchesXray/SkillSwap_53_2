@@ -50,7 +50,7 @@ const buildSkill = (categoryId, subcategoryId, extra = {}) => {
 // ========== РЕГИСТРАЦИЯ ==========
 server.post('/api/register', (req, res) => {
   const {
-    name, email, password, location, age, gender, aboutMe,
+    name, email, password, location, age, birthDate, gender, aboutMe,
     avatarUrl, images, skillCanTeach, wantToLearn
   } = req.body;
 
@@ -90,6 +90,7 @@ server.post('/api/register', (req, res) => {
     avatarUrl: avatarUrl || `https://i.pravatar.cc/200?img=${Math.floor(Math.random() * 70)}`,
     location: location || 'Не указан',
     age: age || 'Не указан',
+    birthDate: birthDate || '',
     gender: gender || 'Не указан',
     skillCanTeach: teachSkill,
     images: Array.isArray(images) ? images : [],

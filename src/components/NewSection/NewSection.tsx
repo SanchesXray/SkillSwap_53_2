@@ -8,6 +8,7 @@ interface NewSectionProps {
   initialCount: number
   maxCount: number
   onCardClick?: (userId: string) => void
+  onLike?: (userId: string, isLiked: boolean) => Promise<void>
 }
 
 export function NewSection({ initialCount, maxCount, onCardClick }: NewSectionProps) {

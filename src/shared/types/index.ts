@@ -71,7 +71,7 @@ export type UserCardUser = Pick<
 // ─── User Card Props ──────────────────────────────────────
 export interface UserCardProps {
   user: UserCardUser;
-  onLearnMore?: (userId: string) => void;
+  onLearnMore?: (skillId: string) => void
   onClick?: (userId: string) => void;
   onLike?: (userId: string, isLiked: boolean) => Promise<void>;
   className?: string;
@@ -90,6 +90,7 @@ export interface RegisterPayload {
   password: string;
   location: string;
   age: string;
+  birthDate: string | null;
   gender: string;
   aboutMe: string;
   avatarUrl: string | null;
@@ -190,3 +191,12 @@ export interface SwapRequest {
   createdAt: string
 }
 
+export type RoleOption = 'all' | 'learn' | 'teach'
+export type GenderOption = 'any' | 'male' | 'female'
+
+export type Filters = {
+  role: RoleOption,
+  gender: GenderOption,
+  categories: string[],
+  cities: string[]
+}

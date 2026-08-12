@@ -35,7 +35,7 @@ const generateUser = (id: string): User => {
     avatarUrl: faker.image.avatar(),
     name: `${firstName} ${lastName}`,
     location: `${randomCity.name}, Россия`,
-    age: `${age} ${faker.helpers.arrayElement(['год', 'года', 'лет'])}`,
+    age: `${age}`,
     gender,
     birthDate,
     skillCanTeach: canTeachSkill,

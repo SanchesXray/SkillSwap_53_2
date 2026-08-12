@@ -5,16 +5,15 @@ import { RadioGroup, RadioGroupItem } from '@/shared/ui/radio-group'
 import { Checkbox } from '@/shared/ui/checkbox'
 import { useState, useEffect } from 'react'
 import { getCategories, getCities } from '@/api/userApi'
-import type { Category, City } from '@/shared/types'
+import type { Category, City, Filters, GenderOption, RoleOption } from '@/shared/types'
 
-type RoleOption = 'all' | 'learn' | 'teach'
-type GenderOption = 'any' | 'male' | 'female'
+type TFilterBlockProps = {
+  filters: Filters,
+  onUpdateFilter: <K extends keyof Filters>(key: K, value: Filters[K]) => void;
+}
 
-export function FilterBlock() {
-  const [role, setRole] = useState<RoleOption>('all')
-  const [gender, setGender] = useState<GenderOption>('any')
-  const [selectedCategories, setSelectedCategories] = useState<string[]>([])
-  const [selectedCities, setSelectedCities] = useState<string[]>([])
+export function FilterBlock({filters, onUpdateFilter}: TFilterBlockProps) {
+  
   const [openCategories, setOpenCategories] = useState<string[]>([])
 
   const [isCitiesExpanded, setIsCitiesExpanded] = useState<boolean>(false)
@@ -46,22 +45,39 @@ export function FilterBlock() {
     setOpenCategories((prev) => (prev.includes(id) ? prev.filter((c) => c !== id) : [...prev, id]))
   }
 
+  /**
+   * обработчик, вызывается по клику на чекбоксы подкатегорий и отслеживает их. Обновляет массив выбранных категорий (добавляя или удаляя одну подкатегорию), onUpdateFilter передает его в CatalogPage.
+   * при выборе чекбокса добавляет подкатегорию (name) в массив, при снятии - удаляет
+   * @param name - название подкатегории
+   * @param checked - новое состояние чекбокса после клика
+   */
   const handleSubcategoryChange = (name: string, checked: boolean) => {
-    if (checked) {
-      setSelectedCategories((prev) => [...prev, name])
-    } else {
-      setSelectedCategories((prev) => prev.filter((l) => l !== name))
-    }
+    const selectedCategories = checked ? [...filters.categories, name] : filters.categories.filter(item => item !== name);
+    onUpdateFilter('categories', selectedCategories)
   }
 
+  /**
+   * обработчик, вызывается по клику на чебокс категорий, выбирает все подкатегории. Обновляет массив выбранных категорий, onUpdateFilter передает его в CatalogPage.
+   * при включенном чекбоксе - создается новый массив из уже выбранных подкатегорий (filters.categories) и все подкатегории (subNames).
+   * Set - удалит дубликаты (т.к. до целой категории могут быть уже выбраны отдельные подкатегории), и сразу же преобразуется обратно в массив.
+   * при выключенном чекбоксе удаляются все подкатегории данной категории. 
+   * @param category - объект категории (со всеми подкатегориями)
+   * @param checked - новое состояние чекбокса
+   */
   const handleCategoryChange = (category: Category, checked: boolean) => {
     const subNames = category.subcategories.map((sub) => sub.name)
+    const selectedCategories = checked ? [...new Set([...filters.categories, ...subNames])] : filters.categories.filter(item => !subNames.includes(item))
+    onUpdateFilter('categories', selectedCategories)
+  }
 
-    setSelectedCategories((prev) =>
-      checked
-        ? [...prev, ...subNames.filter((name) => !prev.includes(name))]
-        : prev.filter((name) => !subNames.includes(name)),
-    )
+  /**
+   * по аналогии с handleSubcategoryChange
+   * @param name - название города
+   * @param checked - новое состояние чекбокса
+   */
+  const handleCitiesChange = (name: string, checked: boolean) => {
+    const selectedCities = checked ? [...filters.cities, name] : filters.cities.filter(item => item !== name)
+    onUpdateFilter('cities', selectedCities);
   }
 
   const toggleCitiesExpand = () => {
@@ -78,16 +94,30 @@ export function FilterBlock() {
 
   const displayedCities = isCitiesExpanded ? cities : cities.slice(0, 5)
 
+  const activeFiltersCount = (filters.role !== 'all' ? 1 : 0) + (filters.gender !== "any" ? 1 : 0) + filters.categories.length + filters.cities.length;
+  const handleResetAllFilters = () => {
+    onUpdateFilter('role', 'all')
+    onUpdateFilter('gender', 'any');
+    onUpdateFilter('categories', []);
+    onUpdateFilter('cities', [])
+  }
   return (
     <div className="mb-16 p-6 bg-white w-[324px] ml-9">
-      <h2 className="text-xl mb-6 text-[#253017]">Фильтры</h2>
-
+      <div className='flex justify-between items-center mb-6'>
+      <h2 className="text-xl text-[#253017]">Фильтры {activeFiltersCount > 0 && (
+        <span>{`(${activeFiltersCount})`}</span>
+      ) }</h2>
+      {activeFiltersCount > 0 && (
+        <button type='button' onClick={handleResetAllFilters} className='flex items-center gap-2 text-[var(--ring)]'>Сбросить<img src='/assets/filters/cross-reset.svg' alt='Сбросить все фильтры'/></button>
+      )}
+      
+      </div>
       <div className="grid grid-cols-1 gap-8">
         <div>
           <Label className="block text-sm font-medium mb-3 text-[#253017]">Роль</Label>
           <RadioGroup
-            value={role}
-            onValueChange={(v) => setRole(v as typeof role)}
+            value={filters.role}
+            onValueChange={(v) => onUpdateFilter("role", v as RoleOption)}
             className="flex flex-col gap-3"
           >
             <div className="flex items-center cursor-pointer">
@@ -118,11 +148,11 @@ export function FilterBlock() {
             const isOpen = openCategories.includes(category.id)
             const categorySubs = category.subcategories
             const hasSelectedSub = categorySubs.some((sub) =>
-              selectedCategories.includes(sub.name),
+              filters.categories.includes(sub.name),
             )
             const isFullySelected =
               categorySubs.length > 0 &&
-              categorySubs.every((sub) => selectedCategories.includes(sub.name))
+              categorySubs.every((sub) => filters.categories.includes(sub.name))
             const categoryCheckboxId = `category-${category.id}`
 
             return (
@@ -169,7 +199,7 @@ export function FilterBlock() {
                   <div className="mt-3 pl-6 space-y-2">
                     {categorySubs.map((sub) => {
                       const subId = `sub-${sub.id}`
-                      const isChecked = selectedCategories.includes(sub.name)
+                      const isChecked = filters.categories.includes(sub.name)
 
                       return (
                         <div key={subId} className="flex items-center cursor-pointer">
@@ -207,8 +237,8 @@ export function FilterBlock() {
         <div>
           <Label className="block text-sm font-medium mb-3 text-[#253017]">Пол автора</Label>
           <RadioGroup
-            value={gender}
-            onValueChange={(v) => setGender(v as typeof gender)}
+            value={filters.gender}
+            onValueChange={(v) => onUpdateFilter("gender", v as GenderOption)}
             className="flex flex-col gap-3"
           >
             <div className="flex items-center cursor-pointer">
@@ -237,18 +267,14 @@ export function FilterBlock() {
 
           <div className="grid grid-cols-1 gap-2">
             {displayedCities.map((city) => {
-              const isChecked = selectedCities.includes(city.name)
+              const isChecked = filters.cities.includes(city.name)
 
               return (
                 <div key={city.id} className="flex items-center cursor-pointer">
                   <Checkbox
                     id={`city-${city.id}`}
                     checked={isChecked}
-                    onCheckedChange={(checked) => {
-                      setSelectedCities((prev) =>
-                        checked ? [...prev, city.name] : prev.filter((n) => n !== city.name),
-                      )
-                    }}
+                    onCheckedChange={(checked) => handleCitiesChange(city.name, checked)}
                     className="w-4 h-4 mr-2.5"
                   />
                   <Label htmlFor={`city-${city.id}`} className="text-sm font-normal">
