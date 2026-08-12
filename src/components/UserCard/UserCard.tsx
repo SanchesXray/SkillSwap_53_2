@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Heart } from 'lucide-react';
 import type { UserCardProps, Skill } from '@/shared/types';
-import { cn } from '@/shared/lib/utils';
 import { getAuthUser } from "@/features/auth/model/authUtils";
 import { RegisterRedirectionModal } from '@/components/RegisterRedirectionModal';
 
@@ -29,8 +28,8 @@ export const UserCard: React.FC<ExtendedUserCardProps> = ({
   const handleLearnMore = (e: React.MouseEvent) => {
     e.stopPropagation()
 
-    if (onLearnMore && canTeachSkill) {
-      onLearnMore(canTeachSkill.id, user.id)
+    if (onLearnMore && user.skillCanTeach) {
+      onLearnMore(user.skillCanTeach.id, user.id)
     }
   }
 
@@ -75,12 +74,12 @@ export const UserCard: React.FC<ExtendedUserCardProps> = ({
   return (
     <div
       data-testid={dataTestId}
-      className={cn(
-        `w-[324px] rounded-2xl border border-gray-200 bg-white p-5
-         shadow-sm hover:shadow-md transition-all duration-200
-         flex flex-col`,
-        className,
-      )}
+      className={`
+        w-[324px] rounded-2xl border border-gray-200 bg-white p-5
+        shadow-sm hover:shadow-md transition-all duration-200
+        flex flex-col
+       ${className}
+      `}
     >
       <div className="flex items-start gap-4">
         <img
@@ -169,14 +168,11 @@ export const UserCard: React.FC<ExtendedUserCardProps> = ({
       {onLearnMore && (
         <button
           onClick={handleLearnMore}
-          disabled={!canTeachSkill}
-          title={canTeachSkill ? undefined : 'Пользователь не указал навык'}
           className="
             mt-4 w-full rounded-lg text-gray-900
             bg-[#ABD27A] hover:bg-[#DEEBC5]
             px-4 py-2.5 text-sm font-medium
             transition-colors
-            disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-[#ABD27A]
           "
         >
           Подробнее

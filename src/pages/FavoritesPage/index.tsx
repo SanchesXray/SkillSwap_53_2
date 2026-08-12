@@ -15,8 +15,8 @@ export default function FavoritesPage() {
     [users],
   )
 
-  const handleCardClick = (userId: string) => {
-    console.log(`Переход в профиль пользователя: ${userId}`)
+  const handleCardClick = (skillId: string, authorId: string) => {
+    console.log(`Переход на навык ${skillId} пользователя: ${authorId}`)
   }
 
   const handleLike = async (userId: string, isLiked: boolean): Promise<void> => {

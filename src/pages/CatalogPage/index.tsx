@@ -7,7 +7,6 @@ import { toggleLike, getUsers, getCurrentUserId } from '@/api/userApi'
 import { NewSection } from '@/components/NewSection'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { Filters } from '@/shared/types'
-import { buildSkillPath } from '@/shared/lib/constants'
 import { AppDispatch } from '@/store'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
 import { FilteredResultsSection } from '@/components/FilteredResultsSection'
@@ -32,8 +31,9 @@ export default function CatalogPage() {
 
   const navigate = useNavigate()
 
-  const handleCardClick = (skillId: string, authorId: string) => {
-    navigate(buildSkillPath(skillId, authorId))
+  const handleCardClick = (skillId: string, authorId?: string) => {
+    const search = authorId ? `?authorId=${encodeURIComponent(authorId)}` : ''
+    navigate(`/skill/${skillId}${search}`)
   }
 
   const handleLike = async (userId: string, isLiked: boolean): Promise<void> => {

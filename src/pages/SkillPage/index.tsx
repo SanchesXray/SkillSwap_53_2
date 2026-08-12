@@ -1,11 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useParams, useLocation, useSearchParams } from 'react-router-dom'
-import { Heart } from 'lucide-react'
 
-import { SKILL_AUTHOR_PARAM } from '@/shared/lib/constants'
-import { cn } from '@/shared/lib/utils'
-import { getAuthUser } from '@/features/auth/model/authUtils'
-import { clearCurrentSkill } from '@/entities/skill/model/skillsSlice'
 import { fetchSkillById } from '@/entities/skill/model/thunks'
 import { getUserById } from '@/entities/user/api/getUserById'
 import { getSkillsByAuthor } from '@/entities/skill/api/getSkillsByAuthor'
@@ -14,89 +9,52 @@ import { fetchUsers } from '@/api/users'
 
 import type { Skill, User } from '@/shared/types'
 
-import {
-  selectCurrentSkill,
-  selectCurrentSkillError,
-  selectCurrentSkillLoading,
-} from '@/entities/skill/model/selectors'
+import { selectCurrentSkill, selectCurrentSkillError } from '@/entities/skill/model/selectors'
 
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
 
+import likeIcon from '/assets/skill-card/icons/like.svg'
 import { SkillDescription } from '@/shared/ui/SkillDescription/SkillDescription'
 
 import { AuthorCard } from '@/shared/ui/AuthorCard/AuthorCard'
 import { SkillDescriptionAndGallery } from '@/shared/ui/SkillDescriptionAndGallery'
 import { SimilarSkills } from '@/components/SimilarSkills'
-import { RegisterRedirectionModal } from '@/components/RegisterRedirectionModal'
 import { GallerySwiper } from '@/components/swiper'
 
 import MoreSquareIcon from '../../../public/assets/skill-card/icons/more-square.svg?react'
 import ShareIcon from '../../../public/assets/skill-card/icons/share.svg?react'
 
-const ICON_BUTTON_CLASS =
-  'inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-radius-lg text-inherit transition-colors hover:bg-[var(--color-disabled)]'
-
 export default function SkillPage() {
   const { id: skillId } = useParams()
-  const [searchParams] = useSearchParams()
   const location = useLocation()
+  const [searchParams] = useSearchParams()
+  const authorId = searchParams.get('authorId') ?? (location.state as { authorId?: string })?.authorId
   const dispatch = useAppDispatch()
   const skill = useAppSelector(selectCurrentSkill)
   const error = useAppSelector(selectCurrentSkillError)
-  const isLoading = useAppSelector(selectCurrentSkillLoading)
-
-  const routeState = location.state as { authorId?: string; showSuccessModal?: boolean } | null
-
-  const authorId = searchParams.get(SKILL_AUTHOR_PARAM) ?? routeState?.authorId
 
   const [author, setAuthor] = useState<User | null>(null)
   const [authorSkills, setAuthorSkills] = useState<Skill[]>([])
   const [similarSkills, setSimilarSkills] = useState<Skill[]>([])
   const [users, setUsers] = useState<User[]>([])
-  const [isLiked, setIsLiked] = useState(false)
-  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false)
-
-  const handleLike = () => {
-    if (!getAuthUser()) {
-      setIsAuthModalOpen(true)
-      return
-    }
-
-    setIsLiked((liked) => !liked)
-  }
 
   useEffect(() => {
-    if (routeState?.showSuccessModal) {
+    if (location.state?.showSuccessModal) {
       window.history.replaceState({}, document.title)
     }
-  }, [routeState])
+  }, [location.state])
 
   useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [skillId, authorId])
-
-  useEffect(() => {
-    if (!skillId) return
-
-    setAuthor(null)
-    setAuthorSkills([])
-    setSimilarSkills([])
-    setIsLiked(false)
-
-    dispatch(authorId ? fetchSkillById({ id: skillId, authorId }) : fetchSkillById(skillId))
-  }, [dispatch, skillId, authorId])
-
-  useEffect(() => {
-    return () => {
-      dispatch(clearCurrentSkill())
+    if (skillId) {
+      if (authorId) dispatch(fetchSkillById({ id: skillId, authorId }))
+      else dispatch(fetchSkillById(skillId))
     }
-  }, [dispatch])
+  }, [dispatch, skillId, authorId])
 
   useEffect(() => {
     if (!skill) return
 
     const currentSkill = skill
-    let cancelled = false
 
     async function loadAuthor() {
       try {
@@ -104,8 +62,6 @@ export default function SkillPage() {
           getUserById(currentSkill.authorId),
           getSkillsByAuthor(currentSkill.authorId),
         ])
-
-        if (cancelled) return
 
         setAuthor(currentAuthor)
         setAuthorSkills(skills)
@@ -115,17 +71,12 @@ export default function SkillPage() {
     }
 
     loadAuthor()
-
-    return () => {
-      cancelled = true
-    }
   }, [skill])
 
   useEffect(() => {
     if (!skill) return
 
     const currentSkill = skill
-    let cancelled = false
 
     async function loadSimilarSkills() {
       try {
@@ -133,8 +84,6 @@ export default function SkillPage() {
           getSimilarSkills(currentSkill.category, currentSkill.id),
           fetchUsers(),
         ])
-
-        if (cancelled) return
 
         setSimilarSkills(skills)
         setUsers(usersData)
@@ -144,27 +93,21 @@ export default function SkillPage() {
     }
 
     loadSimilarSkills()
-
-    return () => {
-      cancelled = true
-    }
   }, [skill])
 
   if (error) {
     return (
       <main className="flex w-full min-h-[calc(100vh-80px)] items-center justify-center">
-        <p className="m-0 text-[var(--color-text-primary)] font-medium text-2xl leading-8">
-          {error}
-        </p>
+        <p className="m-0 text-[var(--color-text-primary)] font-medium text-2xl leading-8">{error}</p>
       </main>
     )
   }
 
-  if (isLoading || !skill) {
+  if (!skill) {
     return (
       <main className="flex w-full min-h-[calc(100vh-80px)] items-center justify-center">
         <p className="m-0 text-[var(--color-text-primary)] font-medium text-2xl leading-8">
-          Загрузка...
+          Навык не найден
         </p>
       </main>
     )
@@ -176,25 +119,21 @@ export default function SkillPage() {
   ].filter(Boolean) as string[]
 
   return (
-    <main className="mx-auto flex w-full max-w-[1368px] flex-col gap-15 px-6 pt-8 pb-10">
+    <main className="flex flex-col gap-[60px] w-full max-w-[1368px] mx-auto pt-[32px] pb-[40px] px-0">
       <section className="grid grid-cols-[324px_minmax(0,1fr)] items-stretch gap-6 max-md:grid-cols-1">
-        {author && <AuthorCard author={author} skills={authorSkills} />}
+        {author && (
+          <div className="w-full max-w-[324px]">
+            <AuthorCard author={author} skills={authorSkills} />
+          </div>
+        )}
 
-        <div className="min-w-0 rounded-radius-lg bg-[var(--card)] px-13 pt-8 pb-10 max-md:px-3 max-md:py-5">
-          <div className="mb-6 flex items-center justify-end gap-4">
-            <button
-              type="button"
-              onClick={handleLike}
-              aria-label={isLiked ? 'Убрать из избранного' : 'Добавить в избранное'}
-              aria-pressed={isLiked}
-              className={ICON_BUTTON_CLASS}
-            >
-              <Heart className={cn('h-6 w-6', isLiked && 'fill-red-500 text-red-500')} />
-            </button>
-            <button type="button" aria-label="Поделиться" className={ICON_BUTTON_CLASS}>
+        <div className="min-w-0 rounded-[1rem] max-md:p-[20px_12px] bg-[var(--card)] rounded-radius-lg px-[52px] pt-[32px] pb-[40px]">
+          <div className="flex justify-end items-center gap-4 mb-6">
+            <img src={likeIcon} alt="" aria-hidden="true" />
+            <button type="button" aria-label="Поделиться" className="inline-flex h-10 w-10 items-center justify-center rounded-[12px] text-inherit transition-colors hover:bg-[var(--color-disabled)]">
               <ShareIcon className="h-6 w-6" />
             </button>
-            <button type="button" aria-label="Больше" className={ICON_BUTTON_CLASS}>
+            <button type="button" aria-label="Больше" className="inline-flex h-10 w-10 items-center justify-center rounded-[12px] text-inherit transition-colors hover:bg-[var(--color-disabled)]">
               <MoreSquareIcon className="h-6 w-6" />
             </button>
           </div>
@@ -203,7 +142,7 @@ export default function SkillPage() {
             description={
               <SkillDescription
                 title={skill.name}
-                breadcrumbs={`${skill.category} / ${skill.name}`}
+                breadcrumbs={skill.category}
                 description={skill.description}
                 skillId={skill.id}
                 authorId={skill.authorId}
@@ -217,9 +156,9 @@ export default function SkillPage() {
         </div>
       </section>
 
-      <SimilarSkills skills={similarSkills} users={users} allSkills={authorSkills} />
-
-      <RegisterRedirectionModal open={isAuthModalOpen} onOpenChange={setIsAuthModalOpen} />
+      <section>
+        <SimilarSkills skills={similarSkills} users={users} allSkills={authorSkills} />
+      </section>
     </main>
   )
 }
