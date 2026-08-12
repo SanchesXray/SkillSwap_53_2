@@ -2,7 +2,7 @@ import { CatalogSection, CatalogUser } from '@/components/CatalogSection'
 
 type TFilteredResultsProps = {
   filteredUsers: CatalogUser[]
-  onCardClick: (userId: string) => void
+  onCardClick: (skillId: string, authorId: string) => void
   onLike: (userId: string, isLiked: boolean) => Promise<void>
   sort: 'new' | 'old'
   onSortToggle: () => void

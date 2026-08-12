@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react'
-import { MemoryRouter, Route, Routes, useParams } from 'react-router-dom'
+import { MemoryRouter, Route, Routes, useParams, useSearchParams } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import CatalogPage from './index'
 
@@ -22,9 +22,9 @@ vi.mock('@/components/PopularSection/PopularSection', () => ({
   PopularSection: ({
     onCardClick,
   }: {
-    onCardClick?: (skillId: string) => void
+    onCardClick?: (skillId: string, authorId: string) => void
   }) => (
-    <button type="button" onClick={() => onCardClick?.('14')}>
+    <button type="button" onClick={() => onCardClick?.('14', '23')}>
       Открыть навык
     </button>
   ),
@@ -40,8 +40,13 @@ vi.mock('@/components/RecommendedSection/RecommendedSection', () => ({
 
 function SkillPageStub() {
   const { id } = useParams<{ id: string }>()
+  const [searchParams] = useSearchParams()
 
-  return <div>Страница навыка {id}</div>
+  return (
+    <div>
+      Страница навыка {id} автора {searchParams.get('authorId')}
+    </div>
+  )
 }
 
 describe('CatalogPage', () => {
@@ -49,7 +54,7 @@ describe('CatalogPage', () => {
     vi.clearAllMocks()
   })
 
-  it('переходит на страницу выбранного навыка', () => {
+  it('переходит на страницу выбранного навыка вместе с его автором', () => {
     render(
       <MemoryRouter initialEntries={['/']}>
         <Routes>
@@ -64,7 +69,7 @@ describe('CatalogPage', () => {
     )
 
     expect(
-      screen.getByText('Страница навыка 14'),
+      screen.getByText('Страница навыка 14 автора 23'),
     ).toBeInTheDocument()
   })
 })

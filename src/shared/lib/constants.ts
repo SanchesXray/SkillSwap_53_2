@@ -9,6 +9,16 @@ export const ROUTES = {
   ERROR: '/error'
 } as const
 
+export const SKILL_AUTHOR_PARAM = 'authorId'
+
+export const buildSkillPath = (skillId: string, authorId?: string): string => {
+  const path = `/skill/${encodeURIComponent(skillId)}`
+
+  return authorId
+    ? `${path}?${SKILL_AUTHOR_PARAM}=${encodeURIComponent(authorId)}`
+    : path
+}
+
 /** Простая проверка формата email для валидации форм */
 export const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 

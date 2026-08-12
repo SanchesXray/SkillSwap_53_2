@@ -113,6 +113,6 @@ describe('RecommendedSection', () => {
     fireEvent.click(detailsButton)
 
     expect(mockOnCardClick).toHaveBeenCalledTimes(1)
-    expect(mockOnCardClick).toHaveBeenCalledWith('14')
+    expect(mockOnCardClick).toHaveBeenCalledWith('14', '1')
   })
 })

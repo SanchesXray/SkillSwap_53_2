@@ -104,6 +104,6 @@ describe('PopularSection', () => {
     const detailsButton = screen.getByText('Подробнее')
     fireEvent.click(detailsButton)
 
-    expect(mockOnCardClick).toHaveBeenCalledWith('14')
+    expect(mockOnCardClick).toHaveBeenCalledWith('14', '1')
   })
 })

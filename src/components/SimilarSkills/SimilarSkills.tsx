@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { UserCard } from '@/components/UserCard'
+import { buildSkillPath } from '@/shared/lib/constants'
 import type { Skill, User } from '@/shared/types'
 
 interface SimilarSkillsProps {
@@ -79,7 +80,7 @@ export const SimilarSkills = ({ skills, users, allSkills: _allSkills }: SimilarS
 
   return (
     <section className="w-full">
-      <h2 className="leading-[117%] tracking-[-0.01em]">Похожие предложения</h2>
+      <h2 className="mb-6 leading-[117%] tracking-[-0.01em]">Похожие предложения</h2>
 
       <div className="relative flex items-center">
         {currentIndex > 0 && (
@@ -92,7 +93,7 @@ export const SimilarSkills = ({ skills, users, allSkills: _allSkills }: SimilarS
           </button>
         )}
 
-        <div className="w-full overflow-hidden" ref={viewportRef}>
+        <div className="w-full min-w-0 overflow-hidden" ref={viewportRef}>
           <div
             className="flex gap-6 transition-transform duration-300 ease"
             ref={trackRef}
@@ -122,12 +123,10 @@ export const SimilarSkills = ({ skills, users, allSkills: _allSkills }: SimilarS
               }
 
               return (
-                <div className="flex-[0_0_320px]" key={skill.id}>
+                <div className="w-81 shrink-0" key={`${skill.authorId}-${skill.id}`}>
                   <UserCard
                     user={userCardUser}
-                    onLearnMore={(_userId: string) =>
-                      navigate(`/skill/${skill.id}`, { state: { authorId: author.id } })
-                    }
+                    onLearnMore={() => navigate(buildSkillPath(skill.id, author.id))}
                     className="w-full"
                   />
                 </div>
