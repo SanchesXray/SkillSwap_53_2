@@ -21,7 +21,17 @@ const makeUser = (id: string, name: string, canTeach: string, wantsToLearn: stri
   aboutMe: '',
   email: `${id}@example.com`,
   isLiked: false,
-  skillCanTeach: null,
+  skillCanTeach: {
+    id: '14',
+    name: 'Тестовый навык',
+    description: '',
+    type: 'teach',
+    category: '',
+    tags: [],
+    imageUrl: null,
+    authorId: id,
+    createdAt: '',
+  },
   subcategoriesWantToLearn: [],
   favouriteSkills: [],
   canTeach: { id: '0', title: canTeach },
@@ -101,8 +111,8 @@ describe('RecommendedSection', () => {
 
     const detailsButton = screen.getByText('Подробнее')
     fireEvent.click(detailsButton)
-    
+
     expect(mockOnCardClick).toHaveBeenCalledTimes(1)
-    expect(mockOnCardClick).toHaveBeenCalledWith('1')
+    expect(mockOnCardClick).toHaveBeenCalledWith('14')
   })
 })
