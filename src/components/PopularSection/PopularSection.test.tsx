@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { PopularSection } from './PopularSection'
@@ -23,6 +23,8 @@ const makeUser = (id: string, name: string, likeCount: number): CatalogUser => (
 })
 
 describe('PopularSection', () => {
+  const mockOnCardClick = vi.fn()
+
   it('показывает трёх пользователей с наибольшим количеством лайков', () => {
     const users: CatalogUser[] = [
       makeUser('4', 'Четвёртое имя', 10),
@@ -74,4 +76,24 @@ describe('PopularSection', () => {
 
     expect(screen.getByText('Четвёртый')).toBeInTheDocument()
   })
+
+ it('вызывает onCardClick при клике на кнопку "Подробнее"', () => {
+  const users: CatalogUser[] = [
+    makeUser('1', 'Пользователь', 100),
+  ]
+
+  render(
+    <MemoryRouter>
+      <PopularSection
+        users={users}
+        onCardClick={mockOnCardClick}
+      />
+    </MemoryRouter>
+  )
+
+  const detailsButton = screen.getByText('Подробнее')
+  fireEvent.click(detailsButton)
+  
+  expect(mockOnCardClick).toHaveBeenCalledWith('1')
+})
 })

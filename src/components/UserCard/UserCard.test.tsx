@@ -127,16 +127,4 @@ describe('UserCard', () => {
       expect(likeButton).toHaveClass('text-red-500')
     })
   })
-
-  it('вызывает onClick при клике на карточку', () => {
-    const onClick = vi.fn()
-    const user = getMockUserFromDb(0)
-    renderWithRouter(<UserCard user={user} onClick={onClick} />)
-
-    const card = screen.getByText(user.name).closest('div[class*="cursor-pointer"]')
-    if (card) {
-      fireEvent.click(card)
-      expect(onClick).toHaveBeenCalledWith(user.id)
-    }
-  })
 })

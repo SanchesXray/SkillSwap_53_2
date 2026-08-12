@@ -4,12 +4,16 @@ import type { UserCardProps, Skill } from '@/shared/types';
 import { getAuthUser } from "@/features/auth/model/authUtils";
 import { RegisterRedirectionModal } from '@/components/RegisterRedirectionModal';
 
-export const UserCard: React.FC<UserCardProps> = ({
+type ExtendedUserCardProps = UserCardProps & {
+  'data-testid'?: string;
+};
+
+export const UserCard: React.FC<ExtendedUserCardProps> = ({
   user,
   onLearnMore,
-  onClick,
   className = '',
   onLike,
+  'data-testid': dataTestId, 
 }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [isLiked, setIsLiked] = useState(user.isLiked || false);
@@ -20,12 +24,6 @@ export const UserCard: React.FC<UserCardProps> = ({
   const wantToLearnSkills = user.subcategoriesWantToLearn ?? [];
   const displaySkills = wantToLearnSkills.slice(0, 2);
   const remainingCount = wantToLearnSkills.length - 2;
-
-  const handleCardClick = () => {
-    if (onClick) {
-      onClick(user.id);
-    }
-  };
 
   const handleLearnMore = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -74,14 +72,13 @@ export const UserCard: React.FC<UserCardProps> = ({
 
   return (
     <div
+      data-testid={dataTestId}
       className={`
         w-[324px] rounded-2xl border border-gray-200 bg-white p-5
         shadow-sm hover:shadow-md transition-all duration-200
         flex flex-col
-        ${onClick ? 'cursor-pointer hover:shadow-lg' : ''}
-        ${className}
+       ${className}
       `}
-      onClick={handleCardClick}
     >
       <div className="flex items-start gap-4">
         <img
