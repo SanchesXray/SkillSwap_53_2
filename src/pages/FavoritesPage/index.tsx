@@ -53,6 +53,7 @@ export default function FavoritesPage() {
       <CatalogSection
         title="Избранное"
         users={favoritesUsers}
+        visibleCount={favoritesUsers.length}
         isLoading={isLoading}
         emptyText={error ?? 'Избранных пользователей пока нет'}
         onCardClick={handleCardClick}
