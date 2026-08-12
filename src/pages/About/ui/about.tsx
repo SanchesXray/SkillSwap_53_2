@@ -4,7 +4,6 @@ import { useScreenSize, useAppSelector } from '@/shared/hooks';
 import { selectIsAuthenticated } from '@/app/store/slices';
 import { Button } from '@/shared/ui';
 
-
 const PROJECT_INTRO = {
   headline: 'SkillSwap — платформа взаимного обучения',
   lead: 'Мы объединяем людей, которые хотят учиться и учить. Без денег, без посредников — только честный обмен знаниями.',
@@ -103,7 +102,6 @@ const CONTACTS = [
   },
 ];
 
-
 const AboutPage = () => {
   const navigate = useNavigate();
   const { isMobile } = useScreenSize();
@@ -111,7 +109,6 @@ const AboutPage = () => {
 
   return (
     <article className={styles.page}>
-      {/* Hero */}
       <header className={styles.hero}>
         <div className={styles.wrapper}>
           <h1 className={styles.heroHeadline}>{PROJECT_INTRO.headline}</h1>
@@ -135,7 +132,6 @@ const AboutPage = () => {
         </div>
       </header>
 
-      {/* About */}
       <section className={styles.about} aria-labelledby="about-title">
         <div className={styles.wrapper}>
           <div className={styles.aboutGrid}>
@@ -163,7 +159,6 @@ const AboutPage = () => {
         </div>
       </section>
 
-      {/* Features */}
       <section className={styles.features} aria-labelledby="features-title">
         <div className={styles.wrapper}>
           <h2 id="features-title" className={styles.sectionHeading}>
@@ -172,9 +167,9 @@ const AboutPage = () => {
           <div className={styles.featuresGrid}>
             {CORE_FEATURES.map((f) => (
               <div key={f.id} className={styles.featureCard}>
-                <div className={styles.featureIcon} aria-hidden="true">
+                <span className={styles.featureIcon} aria-hidden="true">
                   {f.icon}
-                </div>
+                </span>
                 <h3 className={styles.featureTitle}>{f.title}</h3>
                 <p className={styles.featureText}>{f.text}</p>
               </div>
@@ -183,7 +178,6 @@ const AboutPage = () => {
         </div>
       </section>
 
-      {/* Testimonials */}
       <section className={styles.testimonials} aria-labelledby="reviews-title">
         <div className={styles.wrapper}>
           <h2 id="reviews-title" className={styles.sectionHeading}>
@@ -208,7 +202,6 @@ const AboutPage = () => {
         </div>
       </section>
 
-      {/* Contacts */}
       <section className={styles.contacts} aria-labelledby="contacts-title">
         <div className={styles.wrapper}>
           <h2 id="contacts-title" className={styles.sectionHeading}>
@@ -234,7 +227,6 @@ const AboutPage = () => {
         </div>
       </section>
 
-      {/* CTA */}
       <section className={styles.cta} aria-labelledby="cta-title">
         <div className={styles.wrapper}>
           <div className={styles.ctaBox}>

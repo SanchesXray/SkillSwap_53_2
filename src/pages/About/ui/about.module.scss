@@ -2,30 +2,23 @@
 @use '@app/styles/variables' as *;
 @use '@app/styles/mixins' as *;
 
-
 $accent: #8bc34a;
-$accent-hover: #7cb342;
-$accent-light: #e8f5e9;
-
 $bg-page: #f5f5f5;
 $bg-card: #ffffff;
 $text-main: #1a1a1a;
 $text-muted: #666666;
-$border: #e0e0e0;
-$shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+$border-color: #e0e0e0;
+$shadow-card: 0 2px 8px rgba(0, 0, 0, 0.06);
 $shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.1);
 
-$radius-sm: 8px;
-$radius-md: 12px;
-$radius-lg: 16px;
-$radius-xl: 24px;
-
+// ─── Layout ───────────────────────────────────────────────────────
 
 .page {
   min-height: 100vh;
-  background-color: $bg-page;
+
   color: $text-main;
-  font-family: inherit;
+
+  background-color: $bg-page;
 }
 
 .wrapper {
@@ -40,28 +33,32 @@ $radius-xl: 24px;
 
 .sectionHeading {
   margin: 0 0 36px;
-  text-align: center;
+
   font-size: 28px;
   font-weight: 600;
   line-height: 1.3;
   color: $text-main;
+  text-align: center;
 
   @media (width <= 768px) {
-    font-size: 24px;
     margin-bottom: 28px;
+
+    font-size: 24px;
   }
 
   @media (width <= 480px) {
-    font-size: 22px;
     margin-bottom: 24px;
+
+    font-size: 22px;
   }
 }
 
 .bodyText {
   margin: 0;
-  color: $text-muted;
-  line-height: 1.7;
+
   font-size: 16px;
+  line-height: 1.7;
+  color: $text-muted;
 
   @media (width <= 480px) {
     font-size: 15px;
@@ -69,11 +66,15 @@ $radius-xl: 24px;
   }
 }
 
+// ─── Hero ─────────────────────────────────────────────────────────
+
 .hero {
   padding: 80px 0 64px;
+
   text-align: center;
+
   background: $bg-card;
-  border-bottom: 1px solid $border;
+  border-bottom: 1px solid $border-color;
 
   @media (width <= 768px) {
     padding: 56px 0 48px;
@@ -86,6 +87,7 @@ $radius-xl: 24px;
 
 .heroHeadline {
   margin: 0 0 16px;
+
   font-size: 36px;
   font-weight: 700;
   line-height: 1.25;
@@ -101,24 +103,28 @@ $radius-xl: 24px;
 }
 
 .heroLead {
-  margin: 0 auto 32px;
   max-width: 600px;
-  color: $text-muted;
+  margin: 0 auto 32px;
+
   font-size: 17px;
   line-height: 1.65;
+  color: $text-muted;
 
   @media (width <= 480px) {
-    font-size: 15px;
     margin-bottom: 24px;
+
+    font-size: 15px;
   }
 }
 
 .heroActions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
-  flex-wrap: wrap;
 }
+
+// ─── About ────────────────────────────────────────────────────────
 
 .about {
   padding: 72px 0;
@@ -144,14 +150,11 @@ $radius-xl: 24px;
   }
 }
 
-.aboutText {
-  .sectionHeading {
-    text-align: left;
-    margin-bottom: 18px;
+.aboutText .sectionHeading {
+  text-align: left;
 
-    @media (width <= 1024px) {
-      text-align: center;
-    }
+  @media (width <= 1024px) {
+    text-align: center;
   }
 }
 
@@ -163,25 +166,30 @@ $radius-xl: 24px;
 
 .statCard {
   padding: 22px;
-  border-radius: $radius-lg;
-  border: 1px solid $border;
-  background: $bg-card;
+
   text-align: center;
-  box-shadow: $shadow;
+
+  background: $bg-card;
+  border: 1px solid $border-color;
+  border-radius: 16px;
+  box-shadow: $shadow-card;
+
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 
   &:hover {
-    transform: translateY(-2px);
     box-shadow: $shadow-hover;
+    transform: translateY(-2px);
   }
 }
 
 .statValue {
   display: block;
+
+  margin-bottom: 4px;
+
   font-size: 30px;
   font-weight: 700;
   color: $accent;
-  margin-bottom: 4px;
 
   @media (width <= 480px) {
     font-size: 26px;
@@ -190,15 +198,19 @@ $radius-xl: 24px;
 
 .statLabel {
   display: block;
+
   font-size: 14px;
   color: $text-muted;
 }
 
+// ─── Features ─────────────────────────────────────────────────────
+
 .features {
   padding: 72px 0;
+
   background: $bg-card;
-  border-top: 1px solid $border;
-  border-bottom: 1px solid $border;
+  border-top: 1px solid $border-color;
+  border-bottom: 1px solid $border-color;
 
   @media (width <= 768px) {
     padding: 52px 0;
@@ -225,9 +237,11 @@ $radius-xl: 24px;
 
 .featureCard {
   padding: 24px;
-  border-radius: $radius-lg;
-  border: 1px solid $border;
+
   background: $bg-page;
+  border: 1px solid $border-color;
+  border-radius: 16px;
+
   transition: border-color 0.2s ease, transform 0.2s ease;
 
   &:hover {
@@ -241,13 +255,15 @@ $radius-xl: 24px;
 }
 
 .featureIcon {
-  font-size: 28px;
   margin-bottom: 14px;
+
+  font-size: 28px;
   line-height: 1;
 }
 
 .featureTitle {
   margin: 0 0 8px;
+
   font-size: 17px;
   font-weight: 600;
   color: $text-main;
@@ -259,10 +275,13 @@ $radius-xl: 24px;
 
 .featureText {
   margin: 0;
-  color: $text-muted;
-  line-height: 1.6;
+
   font-size: 14px;
+  line-height: 1.6;
+  color: $text-muted;
 }
+
+// ─── Testimonials ─────────────────────────────────────────────────
 
 .testimonials {
   padding: 72px 0;
@@ -289,10 +308,12 @@ $radius-xl: 24px;
 .reviewCard {
   margin: 0;
   padding: 24px;
-  border-radius: $radius-lg;
-  border: 1px solid $border;
+
   background: $bg-card;
-  box-shadow: $shadow;
+  border: 1px solid $border-color;
+  border-radius: 16px;
+  box-shadow: $shadow-card;
+
   transition: box-shadow 0.2s ease;
 
   &:hover {
@@ -308,21 +329,25 @@ $radius-xl: 24px;
   display: flex;
   align-items: center;
   gap: 12px;
+
   margin-bottom: 14px;
 }
 
 .reviewAvatar {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  color: #fff;
+
+  width: 42px;
+  height: 42px;
+
   font-size: 13px;
   font-weight: 600;
-  flex-shrink: 0;
+  color: #fff;
+
   background: $accent;
+  border-radius: 50%;
 }
 
 .reviewMeta {
@@ -331,9 +356,9 @@ $radius-xl: 24px;
 }
 
 .reviewAuthor {
-  font-style: normal;
-  font-weight: 600;
   font-size: 15px;
+  font-weight: 600;
+  font-style: normal;
   color: $text-main;
 }
 
@@ -344,15 +369,19 @@ $radius-xl: 24px;
 
 .reviewText {
   margin: 0;
-  color: $text-muted;
-  line-height: 1.65;
+
   font-size: 14px;
+  line-height: 1.65;
+  color: $text-muted;
 }
+
+// ─── Contacts ─────────────────────────────────────────────────────
 
 .contacts {
   padding: 72px 0;
+
   background: $bg-card;
-  border-top: 1px solid $border;
+  border-top: 1px solid $border-color;
 
   @media (width <= 768px) {
     padding: 52px 0;
@@ -364,12 +393,13 @@ $radius-xl: 24px;
 }
 
 .contactsLead {
-  text-align: center;
   max-width: 520px;
   margin: 0 auto 36px;
-  color: $text-muted;
-  line-height: 1.6;
+
   font-size: 15px;
+  line-height: 1.6;
+  color: $text-muted;
+  text-align: center;
 
   @media (width <= 480px) {
     margin-bottom: 24px;
@@ -380,6 +410,7 @@ $radius-xl: 24px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
+
   font-style: normal;
 
   @media (width <= 768px) {
@@ -394,12 +425,16 @@ $radius-xl: 24px;
   flex-direction: column;
   align-items: center;
   gap: 6px;
+
   padding: 24px 20px;
-  border-radius: $radius-lg;
-  border: 1px solid $border;
-  background: $bg-page;
-  text-decoration: none;
+
   color: inherit;
+  text-decoration: none;
+
+  background: $bg-page;
+  border: 1px solid $border-color;
+  border-radius: 16px;
+
   transition: border-color 0.2s ease, transform 0.2s ease;
 
   &:hover {
@@ -414,10 +449,10 @@ $radius-xl: 24px;
 
 .contactLabel {
   font-size: 12px;
+  font-weight: 500;
+  color: $text-muted;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: $text-muted;
-  font-weight: 500;
 }
 
 .contactValue {
@@ -430,6 +465,8 @@ $radius-xl: 24px;
     font-size: 14px;
   }
 }
+
+// ─── CTA ──────────────────────────────────────────────────────────
 
 .cta {
   padding: 72px 0 90px;
@@ -447,10 +484,12 @@ $radius-xl: 24px;
   max-width: 600px;
   margin: 0 auto;
   padding: 48px 40px;
-  border-radius: $radius-xl;
+
   text-align: center;
-  background: $accent-light;
+
+  background: #e8f5e9;
   border: 1px solid rgba($accent, 0.3);
+  border-radius: 24px;
 
   @media (width <= 768px) {
     padding: 36px 28px;
@@ -458,12 +497,14 @@ $radius-xl: 24px;
 
   @media (width <= 480px) {
     padding: 28px 20px;
-    border-radius: $radius-lg;
+
+    border-radius: 16px;
   }
 }
 
 .ctaHeading {
   margin: 0 0 12px;
+
   font-size: 26px;
   font-weight: 700;
   line-height: 1.3;
@@ -476,19 +517,21 @@ $radius-xl: 24px;
 
 .ctaText {
   margin: 0 0 28px;
-  color: $text-muted;
-  line-height: 1.6;
+
   font-size: 15px;
+  line-height: 1.6;
+  color: $text-muted;
 
   @media (width <= 480px) {
-    font-size: 14px;
     margin-bottom: 22px;
+
+    font-size: 14px;
   }
 }
 
 .ctaActions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
-  flex-wrap: wrap;
 }

@@ -8,12 +8,16 @@ import { Input } from '@/shared/ui/input'
 import { Logo } from '@/shared/ui/logo'
 import { SearchDropdown } from '../SearchDropdown/SearchDropdown'
 import { useSearch } from '@/shared/hooks/useSearch'
+import {UserProfile} from '@/entities/user/ui/UserProfile';
 
 export function Header() {
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false)
   const [isSearchOpen, setIsSearchOpen] = useState(false)
   const navigate = useNavigate()
   const searchRef = useRef<HTMLDivElement>(null)
+  const [isAuth, setIsAuth] = useState(() =>
+    Boolean(localStorage.getItem('skillswap_auth_user')),
+  );
 
   const { searchQuery, setSearchQuery, suggestions } = useSearch()
 
@@ -43,7 +47,7 @@ export function Header() {
   }
 
   return (
-    <div className="flex items-center justify-evenly gap-10 p-8 align-middle">
+    <div className="flex items-center justify-evenly gap-10 p-8 px-[36px] align-middle">
       <Logo />
 
       <HeaderNav className="flex-col" />
@@ -97,23 +101,27 @@ export function Header() {
         <img src="/assets/dark-theme-icon.svg" alt="" />
       </Button>
 
-      <div className="flex gap-2">
-        <Button
-          variant="outline"
-          className="h-[48px] p-5"
-          onClick={() => navigate(ROUTES.REGISTER)}
-        >
-          Войти
-        </Button>
+      {isAuth ? (
+        <UserProfile onLogout={() => setIsAuth(false)} />
+      ) : (
+        <div className="flex gap-2">
+          <Button
+            variant="outline"
+            className="h-[48px] p-5"
+            onClick={() => navigate(ROUTES.REGISTER)}
+          >
+            Войти
+          </Button>
 
-        <Button
-          variant="default"
-          className="h-[48px] p-5"
-          onClick={() => navigate(ROUTES.REGISTER)}
-        >
-          Зарегистрироваться
-        </Button>
-      </div>
+          <Button
+            variant="default"
+            className="h-[48px] p-5"
+            onClick={() => navigate(ROUTES.REGISTER)}
+          >
+            Зарегистрироваться
+          </Button>
+        </div>
+      )}
 
       {isNotificationsOpen && <NotificationsModal onClose={() => setIsNotificationsOpen(false)} />}
     </div>
