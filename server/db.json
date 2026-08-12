@@ -7457,6 +7457,57 @@
       "read": false,
       "createdAt": "2026-08-12T23:04:41.114Z",
       "id": "BocOHrD"
+    },
+    {
+      "userId": "5",
+      "fromUserId": "41",
+      "type": "exchange_offer",
+      "title": "Новое предложение обмена!",
+      "message": "Пользователь предлагает обменяться навыком \"Хранение вещей\"",
+      "details": "",
+      "read": false,
+      "exchangeId": 3,
+      "skillId": "21",
+      "skillName": "Хранение вещей",
+      "status": "pending",
+      "createdAt": "2026-08-12T23:23:18.380Z",
+      "updatedAt": "2026-08-12T23:23:18.380Z",
+      "id": "x1h5CrM"
+    },
+    {
+      "userId": "41",
+      "fromUserId": "41",
+      "type": "exchange_offer",
+      "title": "Предложение отправлено!",
+      "message": "Вы предложили обмен навыком \"Хранение вещей\"",
+      "details": "Ожидайте ответа от пользователя",
+      "read": false,
+      "exchangeId": 3,
+      "skillId": "21",
+      "skillName": "Хранение вещей",
+      "status": "pending",
+      "createdAt": "2026-08-12T23:23:18.486Z",
+      "id": "MNdmdCX"
+    },
+    {
+      "userid": "5",
+      "fromUserId": "41",
+      "type": "offer",
+      "message": "Meredith Ruecker предлагает обменяться навыком \"Хранение вещей\"",
+      "details": "Навык: Хранение вещей",
+      "read": false,
+      "createdAt": "2026-08-12T23:23:18.612Z",
+      "id": "UeBHx13"
+    },
+    {
+      "userid": "41",
+      "fromUserId": "41",
+      "type": "offer",
+      "message": "Вы предложили обмен навыком \"Хранение вещей\"",
+      "details": "Навык: Хранение вещей",
+      "read": false,
+      "createdAt": "2026-08-12T23:23:18.737Z",
+      "id": "nEkSCC6"
     }
   ],
   "categories": [
@@ -7857,6 +7908,17 @@
       "createdAt": "2026-08-12T23:04:40.675Z",
       "updatedAt": "2026-08-12T23:04:40.675Z",
       "id": 2
+    },
+    {
+      "skillId": "21",
+      "skillName": "Хранение вещей",
+      "senderId": "41",
+      "receiverId": "5",
+      "message": "",
+      "status": "pending",
+      "createdAt": "2026-08-12T23:23:17.822Z",
+      "updatedAt": "2026-08-12T23:23:17.822Z",
+      "id": 3
     }
   ]
 }

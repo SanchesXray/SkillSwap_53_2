@@ -17,6 +17,7 @@ export const getSkill = async (id: string, authorId?: string): Promise<Skill> =>
 
       const fav = (user.favouriteSkills || []).find((s) => s.id === id)
       if (fav) return { ...fav, type: 'learn', authorId: user.id }
+      throw new Error('Навык не найден')
     }
   }
 

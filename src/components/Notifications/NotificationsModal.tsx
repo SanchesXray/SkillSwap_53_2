@@ -87,7 +87,7 @@ export function NotificationsModal({
   }
 
   return (
-    <div className="fixed inset-0 z-1 flex justify-end p-6" onClick={onClose}>
+    <div className="fixed inset-0 isolate z-50 flex justify-end p-6" onClick={onClose}>
       <div
         className="h-fit w-[520px] rounded-2xl bg-white p-6 shadow-xl"
         onClick={(event) => event.stopPropagation()}
