@@ -9,6 +9,7 @@ export interface Skill {
   category: string;
   tags: string[];
   color?: string;
+  images: string[];
   imageUrl: string | null;
   authorId: string;
   createdAt: string;
@@ -41,6 +42,7 @@ export interface User {
   email: string;
   password: string;
   birthDate: string;
+  exchanges?: Exchange[];
 }
 
 // ─── Safe User (пользователь без пароля) ─────────────────────────────────────────────
@@ -66,6 +68,7 @@ export type UserCardUser = Pick<
   subcategoriesWantToLearn: Skill[];
   favouriteSkills: Skill[];
   isLiked?: boolean;
+  dateRegistration?: string;
 };
 
 // ─── User Card Props ──────────────────────────────────────
@@ -163,15 +166,30 @@ export interface UserFilters {
 
 // ─── Notifications ───────────────────────────────────────
 export interface Notification {
+  id: string;
+  userid: string;
+  fromUserId: string;
+  type: 'offer' | 'accept' | 'reject' | 'complete' | 'message';
+  title?: string;
+  message: string;
+  details?: string;
+  read: boolean;
+  exchangeId?: string;
+  skillId?: string;
+  skillName?: string;
+  status?: 'pending' | 'accepted' | 'rejected' | 'completed';
+  createdAt: string;
+}
+
+export interface Exchange {
   id: string
-  userid: string
-  fromUserId: string
-  type: string
-  message: string
-  details: string
-  read: boolean
+  skillId: string                    // ID навыка, который предлагают
+  skillName: string                  // Название навыка
+  senderId: string                   // Кто предлагает (текущий пользователь)
+  receiverId: string                 // Кому предлагают
+  message?: string                   // Сообщение к обмену
+  status: RequestStatus             // Статус обмена
   createdAt: string
-  fromUser?: { id: string; name: string; avatarUrl: string } | null
 }
 
 export interface NotificationResponse {

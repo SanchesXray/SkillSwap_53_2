@@ -31,7 +31,7 @@ export const GallerySwiper = ({ images, initialIndex = 0 }: GallerySwiperProps) 
       previewImages.push(
         <div key={`preview[${i}]`} className="relative h-image-s w-image-s">
           {needExcess && (
-            <div className="absolute inset-0 bg-white/50 flex items-center justify-center">
+            <div className="absolute inset-0 bg-white/90 flex items-center justify-center">
               <span className="text-foreground tracking-[-0.11em]">+ {countExcess}</span>
             </div>
           )}

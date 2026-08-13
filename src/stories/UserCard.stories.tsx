@@ -20,6 +20,7 @@ const createSkill = (id: string, name: string, color: string): Skill => ({
   type: 'teach',
   category: 'Разное',
   tags: [],
+  images: [],
   color,
   imageUrl: null,
   authorId: 'user-1',

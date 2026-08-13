@@ -4,7 +4,39 @@ import path from 'path';
 import { getAllSkills } from './categories';
 import { CITIES } from './cities'; 
 import type { User } from '../../src/shared/types';
-import { calculateAge } from '../../src/utils/dateUtils.js';
+import { calculateAge } from '../../src/utils/dateUtils.js'; 
+
+const generateUserImages = (): string[] => {
+  const images: string[] = [];
+  const colors = [
+    '#4CAF50', '#2196F3', '#FF9800', '#9C27B0', 
+    '#00BCD4', '#FF5722', '#8BC34A', '#E91E63',
+    '#3F51B5', '#FFEB3B', '#795548', '#607D8B'
+  ];
+  
+  for (let i = 0; i < 3; i++) {
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    const text = faker.lorem.word({ length: { min: 3, max: 8 } });
+    
+    const svg = `
+      <svg xmlns="http://www.w3.org/2000/svg" width="400" height="300">
+        <rect width="400" height="300" fill="${color}"/>
+        <text x="200" y="150" font-family="Arial" font-size="24" fill="white" text-anchor="middle" dominant-baseline="middle">
+          ${text}
+        </text>
+        <text x="200" y="180" font-family="Arial" font-size="14" fill="rgba(255,255,255,0.7)" text-anchor="middle" dominant-baseline="middle">
+          SkillSwap
+        </text>
+      </svg>
+    `;
+    
+    const encoded = Buffer.from(svg).toString('base64');
+    images.push(`data:image/svg+xml;base64,${encoded}`);
+  }
+  
+  return images;
+};
+
 
 const generateUser = (id: string): User => {
   const firstName = faker.person.firstName();
@@ -18,10 +50,8 @@ const generateUser = (id: string): User => {
   const learnSkills = faker.helpers.arrayElements(availableForLearn, learnCount);
   const favCount = faker.number.int({ min: 1, max: 3 });
   const favSkills = faker.helpers.arrayElements(allSkills, favCount);
-  const imageCount = faker.number.int({ min: 1, max: 3 });
-  const images = Array.from({ length: imageCount }, (_, i) => 
-    `https://picsum.photos/seed/user${id}_${i+1}/400/300`
-  );
+
+   const images = generateUserImages();
 
   const birthDate = faker.date.birthdate({ 
     mode: 'age', 
@@ -38,8 +68,8 @@ const generateUser = (id: string): User => {
     age: `${age}`,
     gender,
     birthDate,
-    skillCanTeach: canTeachSkill,
     images,
+    skillCanTeach: canTeachSkill,
     likedBy: [],
     subcategoriesWantToLearn: learnSkills,
     likeCount: faker.number.int({ min: 0, max: 300 }),

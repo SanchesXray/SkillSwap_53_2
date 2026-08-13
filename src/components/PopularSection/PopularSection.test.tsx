@@ -17,6 +17,7 @@ const makeUser = (id: string, name: string, likeCount: number): CatalogUser => (
   isLiked: false,
   skillCanTeach: {
     id: '14',
+    images: [],
     name: 'Тестовый навык',
     description: '',
     type: 'teach',

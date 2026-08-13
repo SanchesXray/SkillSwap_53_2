@@ -1,10 +1,54 @@
 import fs from 'fs';
 import path from 'path';
 import type { Skill, Category } from '../../src/shared/types/index.js'; 
+import { faker } from '@faker-js/faker';
 
 
 let categoryId = 1;
 let subcategoryId = 1;
+
+const generateSkillImages = (): string[] => {
+  const images: string[] = [];
+  
+  const colors = [
+    ['#4CAF50', '#8BC34A', '#2E7D32'],
+    ['#2196F3', '#64B5F6', '#0D47A1'],
+    ['#FF9800', '#FFB74D', '#E65100'],
+    ['#9C27B0', '#CE93D8', '#4A148C'],
+    ['#00BCD4', '#4DD0E1', '#006064'],
+    ['#FF5722', '#FF8A65', '#BF360C'],
+    ['#795548', '#A1887F', '#3E2723'],
+    ['#607D8B', '#90A4AE', '#263238'],
+    ['#E91E63', '#F48FB1', '#880E4F'],
+    ['#3F51B5', '#7986CB', '#1A237E'],
+  ];
+  
+  const palette = colors[Math.floor(Math.random() * colors.length)];
+  
+  for (let i = 0; i < 3; i++) {
+    const color = palette[i % palette.length];
+    const text = faker.lorem.word({ length: { min: 3, max: 8 } });
+    
+    const svg = `
+      <svg xmlns="http://www.w3.org/2000/svg" width="400" height="300">
+        <rect width="400" height="300" fill="${color}"/>
+        <text x="200" y="150" font-family="Arial, sans-serif" font-size="28" fill="white" text-anchor="middle" dominant-baseline="middle" font-weight="bold">
+          ${text}
+        </text>
+        <text x="200" y="190" font-family="Arial, sans-serif" font-size="16" fill="rgba(255,255,255,0.8)" text-anchor="middle" dominant-baseline="middle">
+          SkillSwap
+        </text>
+        <circle cx="350" cy="30" r="20" fill="rgba(255,255,255,0.15)"/>
+        <circle cx="50" cy="270" r="30" fill="rgba(255,255,255,0.10)"/>
+      </svg>
+    `;
+    
+    const encoded = Buffer.from(svg.trim()).toString('base64');
+    images.push(`data:image/svg+xml;base64,${encoded}`);
+  }
+  
+  return images;
+};
 
 export const categories: Category[] = [
   {
@@ -105,6 +149,30 @@ export const categories: Category[] = [
   }
 ];
 
+export const getAllSkills = (): Skill[] => {
+  const allSkills: Skill[] = [];
+  categories.forEach(cat => {
+    cat.subcategories.forEach(sub => {
+      const images = generateSkillImages();
+      
+      allSkills.push({
+        id: sub.id,
+        name: sub.name,
+        category: cat.title,
+        description: faker.lorem.sentence({ min: 3, max: 8 }),
+        type: 'learn' as const,
+        color: cat.color || '#6B7280',
+        tags: [],
+        imageUrl: images[0] || null,
+        images: images,
+        authorId: '',
+        createdAt: new Date().toISOString()
+      });
+    });
+  });
+  return allSkills;
+};
+
 export const saveCategories = () => {
   const filePath = 'server/data/categories.json';
   const dir = path.dirname(filePath);
@@ -113,25 +181,4 @@ export const saveCategories = () => {
   }
   fs.writeFileSync(filePath, JSON.stringify(categories, null, 2));
   console.log(`Категории сохранены в ${filePath}`);
-};
-
-export const getAllSkills = () => {
-  const allSkills: Skill[] = [];
-  categories.forEach(cat => {
-    cat.subcategories.forEach(sub => {
-      allSkills.push({
-        id: sub.id,
-        name: sub.name,
-        category: cat.title,
-        description: '',
-        type: 'learn' as const,
-        color: cat.color || '#6B7280',
-        tags: [],
-        imageUrl: null,
-        authorId: '',
-        createdAt: new Date().toISOString()
-      });
-    });
-  });
-  return allSkills;
 };

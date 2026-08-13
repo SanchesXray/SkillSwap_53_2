@@ -23,6 +23,7 @@ const makeUser = (id: string, name: string, canTeach: string, wantsToLearn: stri
   isLiked: false,
   skillCanTeach: {
     id: '14',
+    images: [],
     name: 'Тестовый навык',
     description: '',
     type: 'teach',
@@ -35,7 +36,7 @@ const makeUser = (id: string, name: string, canTeach: string, wantsToLearn: stri
   subcategoriesWantToLearn: [],
   favouriteSkills: [],
   canTeach: { id: '0', title: canTeach },
-  wantsToLearn: wantsToLearn.map(title => ({ id: '0', title })),
+  wantsToLearn: wantsToLearn.map(title => ({ id: '0', title,  images: [] })),
 })
 
 describe('RecommendedSection', () => {

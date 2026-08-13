@@ -19,6 +19,7 @@ const createMockUser = (overrides: Partial<CatalogUser> = {}): CatalogUser => ({
     id: 's1',
     name: 'Игра на барабанах',
     description: '',
+    images: [],
     type: 'teach' as const,
     category: 'creativity',
     tags: [],
@@ -27,10 +28,10 @@ const createMockUser = (overrides: Partial<CatalogUser> = {}): CatalogUser => ({
     createdAt: new Date().toISOString(),
   },
   subcategoriesWantToLearn: [
-    { id: 'l1', name: 'Тайм менеджмент', description: '', type: 'learn' as const, category: 'business', tags: [], imageUrl: null, authorId: '1', createdAt: new Date().toISOString() },
-    { id: 'l2', name: 'Медитация', description: '', type: 'learn' as const, category: 'health', tags: [], imageUrl: null, authorId: '1', createdAt: new Date().toISOString() },
-    { id: 'l3', name: 'Йога', description: '', type: 'learn' as const, category: 'health', tags: [], imageUrl: null, authorId: '1', createdAt: new Date().toISOString() },
-    { id: 'l4', name: 'Английский', description: '', type: 'learn' as const, category: 'languages', tags: [], imageUrl: null, authorId: '1', createdAt: new Date().toISOString() },
+    { id: 'l1', name: 'Тайм менеджмент', description: '', images: [], type: 'learn' as const, category: 'business', tags: [], imageUrl: null, authorId: '1', createdAt: new Date().toISOString() },
+    { id: 'l2', name: 'Медитация', description: '',  images: [], type: 'learn' as const, category: 'health', tags: [], imageUrl: null, authorId: '1', createdAt: new Date().toISOString() },
+    { id: 'l3', name: 'Йога', description: '',  images: [], type: 'learn' as const, category: 'health', tags: [], imageUrl: null, authorId: '1', createdAt: new Date().toISOString() },
+    { id: 'l4', name: 'Английский', description: '',  images: [], type: 'learn' as const, category: 'languages', tags: [], imageUrl: null, authorId: '1', createdAt: new Date().toISOString() },
   ],
   favouriteSkills: [],
   canTeach: {
