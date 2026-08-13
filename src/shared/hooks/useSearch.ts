@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo } from 'react'
 import { getCategories } from '@/api/userApi'
+import { normalizeSearchValue as normalize } from '@/shared/lib/utils'
 
 export interface SearchSuggestion {
   id: string
@@ -18,8 +19,8 @@ export const useSearch = () => {
 
         // Собираем все навыки из всех категорий
         const skills: SearchSuggestion[] = []
-        categories.forEach(cat => {
-          cat.subcategories.forEach(sub => {
+        categories.forEach((cat) => {
+          cat.subcategories.forEach((sub) => {
             skills.push({
               id: sub.id,
               label: sub.name,
@@ -37,14 +38,24 @@ export const useSearch = () => {
   }, [])
 
   const suggestions = useMemo(() => {
-  if (!searchQuery.trim()) return []
-  
-  const query = searchQuery.toLowerCase().trim()
+    if (!searchQuery.trim()) return []
 
-  return allSkills
-    .filter(skill => skill.label.toLowerCase().includes(query))
-    .slice(0, 10)
-}, [searchQuery, allSkills])
+    const query = normalize(searchQuery)
+
+    return allSkills
+      .filter(
+        (skill) =>
+          normalize(skill.label).includes(query) || normalize(skill.category).includes(query),
+      )
+
+      .sort((a, b) => {
+        const aStarts = normalize(a.label).startsWith(query)
+        const bStarts = normalize(b.label).startsWith(query)
+        if (aStarts === bStarts) return 0
+        return aStarts ? -1 : 1
+      })
+      .slice(0, 10)
+  }, [searchQuery, allSkills])
 
   return {
     searchQuery,

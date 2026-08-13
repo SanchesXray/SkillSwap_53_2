@@ -8,6 +8,10 @@ type TFilterItemProps = {
 export function FilterItem({ filters, onResetFilter }: TFilterItemProps) {
   const allActiveFilters: { label: string; key: keyof Filters; value: string | string[] }[] = [] //массив объектов с данными полями
 
+  if (filters.query.trim()) {
+    allActiveFilters.push({ label: `Навык: ${filters.query}`, key: 'query', value: '' })
+  }
+
   if (filters.role !== 'all') {
     //если пользователь что-то выбрал, добавляем объект в массив
     const roleName = filters.role === 'learn' ? 'Хочу научиться' : 'Могу научить'
