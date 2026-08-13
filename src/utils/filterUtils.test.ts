@@ -122,7 +122,10 @@ describe('filterUsers — фильтр по городам', () => {
   const fromTomsk = makeUser('1', skill, [], 'Томск, Россия')
   const fromMoscow = makeUser('2', skill, [], 'Москва, Россия')
   const fromRegistration = makeUser('3', skill, [], 'Орёл') //у зарегистрированных через форму в location лежит только город
-  const withoutLocation = { ...makeUser('4', skill, []), location: undefined } as CatalogUser
+  const withoutLocation = {
+    ...makeUser('4', skill, []),
+    location: undefined, //в CatalogUser location обязателен, но в User он опциональный и в рантайме может отсутствовать
+  } as unknown as CatalogUser
 
   const cityUsers = [fromTomsk, fromMoscow, fromRegistration, withoutLocation]
 
