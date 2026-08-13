@@ -1,18 +1,23 @@
 import { useEffect, useState } from 'react'
+import { Heart, Clock } from 'lucide-react'
 import { Button } from '@/shared/ui/button'
 import { Dialog, DialogContent } from '@/shared/ui/dialog'
 import { GallerySwiper } from '@/components/swiper'
 import { cn } from '@/shared/lib/utils'
+import { getAuthUser } from '@/features/auth/model/authUtils'
 
-const likeIcon = '/assets/skill-card/icons/like.svg'
-const shareIcon = '/assets/skill-card/icons/share.svg'
-const moreIcon = '/assets/skill-card/icons/more-square.svg'
+import MoreSquareIcon from '../../../public/assets/skill-card/icons/more-square.svg?react'
+import ShareIcon from '../../../public/assets/skill-card/icons/share.svg?react'
 
 type SkillCardProps = {
   title: string
   category: string
   description: string
-  images?: File[]
+  images?: (File | string)[]
+  authorId?: string
+  isExchangeOffered?: boolean
+  isLiked?: boolean
+  onLike?: () => void
   onSubmit?: () => void
   isRegistration?: boolean
   isSubmitting?: boolean
@@ -24,6 +29,10 @@ export function SkillCard({
   description,
   category,
   images,
+  authorId,
+  isExchangeOffered = false,
+  isLiked = false,
+  onLike,
   onSubmit,
   isRegistration,
   isSubmitting,
@@ -34,10 +43,16 @@ export function SkillCard({
 
   useEffect(() => {
     if (!images || images.length === 0) {
+      setImageUrls([])
       return
     }
 
-    const urls = images.map((image) => URL.createObjectURL(image))
+    if (!(images[0] instanceof File)) {
+      setImageUrls(images as string[])
+      return
+    }
+
+    const urls = (images as File[]).map((image) => URL.createObjectURL(image))
     setImageUrls(urls)
 
     return () => {
@@ -48,24 +63,55 @@ export function SkillCard({
   const [mainImage, ...restImages] = imageUrls
   const thumbnails = restImages.slice(0, 3)
   const extraCount = imageUrls.length - 4
+
+  const currentUser = getAuthUser()
+  const isOwnProfile = !isRegistration && currentUser?.id === authorId
+  const isPrimaryDisabled = isRegistration ? isSubmitting : isOwnProfile || isExchangeOffered
+
+  const primaryButtonText = isRegistration
+    ? isSubmitting
+      ? 'Сохраняем…'
+      : 'Готово'
+    : isOwnProfile
+      ? 'Это ваш навык'
+      : isExchangeOffered
+        ? 'Обмен предложен'
+        : 'Предложить обмен'
+
+  const primaryButtonClasses = isRegistration
+    ? ''
+    : isOwnProfile
+      ? 'bg-gray-100 text-gray-400 cursor-not-allowed hover:bg-gray-100 border-gray-200'
+      : isExchangeOffered
+        ? 'bg-white text-gray-900 cursor-not-allowed hover:bg-white opacity-100 border-[#ABD27A] border-1'
+        : 'bg-[#ABD27A] hover:bg-[#DEEBC5] text-gray-900 border-transparent'
+
+  const iconButtonClass =
+    'h-10 w-10 p-0 rounded-[12px] text-inherit hover:no-underline hover:bg-[var(--color-disabled)] transition-colors'
+
   return (
-    <article className="flex flex-col gap-6 pt-8 pb-10 px-13 bg-white rounded-radius-lg overflow-hidden">
+    <article className="flex flex-col gap-6 min-w-0 rounded-radius-lg bg-[var(--card)] px-13 pt-8 pb-10 max-md:p-[20px_12px]">
       {!isRegistration && (
-        <div className="flex justify-end gap-4">
-          <Button variant="link" className="h-6 w-6 p-0" aria-label="В избранное">
-            <img src={likeIcon} alt="" aria-hidden="true" />
+        <div className="flex justify-end items-center gap-4">
+          <Button
+            variant="link"
+            onClick={onLike}
+            className={iconButtonClass}
+            aria-label={isLiked ? 'Убрать из избранного' : 'Добавить в избранное'}
+          >
+            <Heart className={cn('h-6 w-6', isLiked && 'fill-red-500 text-red-500')} />
           </Button>
-          <Button variant="link" className="p-0 h-6" aria-label="Поделиться">
-            <img src={shareIcon} alt="" aria-hidden="true" />
+          <Button variant="link" className={iconButtonClass} aria-label="Поделиться">
+            <ShareIcon className="h-6 w-6" />
           </Button>
-          <Button variant="link" className="p-0 h-6" aria-label="Дополнительно">
-            <img src={moreIcon} alt="" aria-hidden="true" />
+          <Button variant="link" className={iconButtonClass} aria-label="Больше">
+            <MoreSquareIcon className="h-6 w-6" />
           </Button>
         </div>
       )}
 
-      <div className="flex justify-between">
-        <div className="flex flex-col justify-between gap-13 max-w-99.75">
+      <div className="flex justify-between gap-13 min-w-0 max-md:flex-col max-md:gap-6">
+        <div className="flex flex-col justify-between gap-13 max-w-99.75 min-w-0">
           <div className="flex flex-col gap-5">
             <div className="flex flex-col gap-1">
               <h1>{title}</h1>
@@ -89,11 +135,12 @@ export function SkillCard({
 
             <Button
               variant="default"
-              className="min-h-12"
+              className={cn('min-h-12', primaryButtonClasses)}
               onClick={onSubmit}
-              disabled={isSubmitting}
+              disabled={isPrimaryDisabled}
             >
-              {isRegistration ? (isSubmitting ? 'Сохраняем…' : 'Готово') : 'Предложить обмен'}
+              {!isRegistration && isExchangeOffered && <Clock className="w-5 h-5 text-gray-900" />}
+              {primaryButtonText}
             </Button>
           </div>
         </div>

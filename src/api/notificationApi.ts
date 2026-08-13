@@ -86,7 +86,9 @@ export const createNotification = async (
   fromUserId: string,
   type: string,
   message: string,
-  details?: string
+  details?: string,
+  skillId?: string,
+  skillAuthorId?: string
 ): Promise<Notification> => {
   try {
     const response = await fetch(`${API_URL}/notifications`, {
@@ -102,6 +104,8 @@ export const createNotification = async (
         details: details || '',
         read: false,
         createdAt: new Date().toISOString(),
+        skillId,
+        skillAuthorId,
       }),
     });
 

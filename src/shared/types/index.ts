@@ -176,6 +176,7 @@ export interface Notification {
   read: boolean;
   exchangeId?: string;
   skillId?: string;
+  skillAuthorId?: string;
   skillName?: string;
   status?: 'pending' | 'accepted' | 'rejected' | 'completed';
   createdAt: string;

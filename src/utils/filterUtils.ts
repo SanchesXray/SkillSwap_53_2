@@ -1,6 +1,7 @@
 import { CatalogUser } from '@/components/CatalogSection' //FIXME: в типе CatalogUser надо поправить поля canTeach и wantsToLearn, сейчас там несоответствие этих полей с User, но тут все работает, потому что в рантайме поля есть.
 import { normalizeSearchValue } from '@/shared/lib/utils'
 import { Filters } from '@/shared/types'
+import { getCityFromLocation } from '@/shared/lib/helpers'
 
 const GENDER_FOR_FILTER: Record<string, string> = {
   //у User gender: 'Мужской' | 'Женский'; а GenderOption = 'any' | 'male' | 'female', соспоставляем их (не меняем GenderOption, чтобы ничего случайно не сломать)

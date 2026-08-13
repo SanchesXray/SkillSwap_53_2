@@ -11,7 +11,7 @@ interface NewSectionProps {
   onLike?: (userId: string, isLiked: boolean) => Promise<void>
 }
 
-export function NewSection({ initialCount, maxCount, onCardClick }: NewSectionProps) {
+export function NewSection({ initialCount, maxCount, onCardClick, onLike }: NewSectionProps) {
   const [users, setUsers] = useState<SafeUser[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [count, setCount] = useState(initialCount)
@@ -51,6 +51,7 @@ export function NewSection({ initialCount, maxCount, onCardClick }: NewSectionPr
       users={newestUsers}
       isLoading={isLoading}
       onCardClick={onCardClick}
+      onLike={onLike}
       onShowAll={onShowAll}
     />
   )

@@ -1,11 +1,12 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { X } from 'lucide-react'
 import { Button } from '@/shared/ui/button'
 import { StepProgress } from '@/shared/ui/step-progress'
 import { ROUTES } from '@/shared/lib/constants'
 import { checkCredentials } from '@/features/auth/model/checkCredentials'
 import { saveAuthUser } from '@/features/auth/model/authUtils'
+import { getRedirectFrom } from '@/features/auth/ui'
 import { registerUser } from '@/api/userApi'
 import { Logo } from '@/shared/ui/logo'
 import { RegistrationStep1 } from '@/components/Registration/RegistrationStep1'
@@ -31,6 +32,8 @@ export default function RegisterPage() {
   const [isSuccessModal, setIsSuccessModal] = useState(false)
 
   const navigate = useNavigate()
+  const location = useLocation()
+  const redirectTo = getRedirectFrom(location) ?? ROUTES.HOME
 
   const updateForm = <K extends keyof IRegisterForm>(field: K, value: IRegisterForm[K]) => {
     setForm((currentForm) => ({
@@ -52,7 +55,7 @@ export default function RegisterPage() {
           name: result.user.name,
           email: result.user.email,
         })
-        navigate(ROUTES.HOME)
+        navigate(redirectTo, { replace: true })
         return
       }
 
@@ -111,7 +114,7 @@ export default function RegisterPage() {
 
   const handleEndRegistration = () => {
     setIsSuccessModal(false)
-    navigate(ROUTES.HOME)
+    navigate(redirectTo, { replace: true })
   };
 
   return (
