@@ -6,6 +6,7 @@ import { ProfileLayout } from '@/app/layouts/ProfileLayout'
 
 // Lazy-загрузка страниц — каждая страница грузится только при переходе на неё
 const CatalogPage = lazy(() => import('@/pages/CatalogPage'))
+const AboutPage = lazy(() => import('@/pages/AboutPage'))
 const SkillPage = lazy(() => import('@/pages/SkillPage'))
 const ProfilePage = lazy(() => import('@/pages/ProfilePage'))
 const FavoritesPage = lazy(() => import('@/pages/FavoritesPage'))
@@ -22,6 +23,7 @@ export function AppRouter() {
         <Routes>
           <Route element={<Layout />}>
             <Route path={ROUTES.HOME} element={<CatalogPage />} />
+            <Route path={ROUTES.ABOUT} element={<AboutPage />} />
             <Route path={ROUTES.SKILL} element={<SkillPage />} />
             {/* Защищённые маршруты — добавь PrivateRoute обёртку */}
             <Route element={<ProfileLayout />}>
