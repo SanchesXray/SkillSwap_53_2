@@ -216,5 +216,7 @@ export type Filters = {
   role: RoleOption,
   gender: GenderOption,
   categories: string[],
-  cities: string[]
+  cities: string[],
+  /** Поисковый запрос по названию навыка (из строки поиска в шапке) */
+  query: string
 }
