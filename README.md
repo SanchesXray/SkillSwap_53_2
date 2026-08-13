@@ -4,22 +4,20 @@
 
 ---
 
-## Быстрый старт
+## Команды для запуска проекта с нуля
 
 ```bash
 npm install
-npm run dev
+npm run start
 ```
 
-Открой [http://localhost:5173](http://localhost:5173)
+Проект откроется по адресу [http://localhost:5173](http://localhost:5173)
 
 ---
 
 ## State management
 
 Проект использует **Redux Toolkit**. Store настроен в `src/store/index.ts`.
-
-Для работы со store используй типизированные хуки из `src/store/hooks.ts` — `useAppDispatch` и `useAppSelector` вместо оригинальных из react-redux.
 
 ---
 
@@ -65,7 +63,7 @@ public/
 
 | Скрипт | Что делает |
 |--------|------------|
-| `npm run dev` | Запуск dev-сервера |
+| `npm run dev` | Запуск dev-сервера, но без сервера бэкенда |
 | `npm run build` | Сборка для продакшена |
 | `npm run lint` | Проверка ESLint + Stylelint |
 | `npm run lint:fix` | Автоисправление lint-ошибок |
@@ -75,14 +73,13 @@ public/
 | `npm run test:coverage` | Покрытие (цель ≥ 70%) |
 | `npm run storybook` | Storybook на [http://localhost:6006](http://localhost:6006) |
 | `npm run build-storybook` | Статическая сборка Storybook в `storybook-static/` |
+| `npm run start` | Открытие проекта совместно с бэкенд-сервером |
 
 ---
 
 ## Storybook
 
-Каталог компонентов: UI-кит из `src/shared/ui` (раздел **Shared UI**) и блоки страниц из
-`src/components` (раздел **Components**). Начать стоит со страницы **Introduction** —
-там же токены цветов и типографики.
+Каталог компонентов из `src/stories`, прописаны сторисы для тестирования внешнего вида проекта и его компонентов.
 
 ```bash
 npm run storybook
@@ -97,7 +94,7 @@ npm run storybook
 - `preview.tsx` — импорт `global.css`, фоны, глобальные декораторы (`MemoryRouter` + redux `Provider`),
   поэтому в самих историях подключать роутер и store не нужно.
 
-Новая история кладётся рядом с компонентом: `ComponentName.stories.tsx`.
+Новая история кладётся с примерным неймингом: `ComponentName.stories.tsx` в папке `src/stories`.
 
 ---
 
@@ -128,8 +125,6 @@ VITE_APP_TITLE=SkillSwap
 ```
 main        ← только стабильный код, не трогаем напрямую
 └── develop ← основная ветка разработки, PR только сюда
-    └── feature/catalog-filters   ← твоя задача
-        └── → PR → code review → merge в develop
 ```
 
 Перед началом каждой задачи:
