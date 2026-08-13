@@ -1,11 +1,13 @@
 import { CatalogSection, type CatalogUser } from '@/components/CatalogSection'
 import { useMemo, useState, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { toggleLike, getUsers } from '@/api/userApi'
 
 export default function FavoritesPage() {
   const [isLoading] = useState(false)
   const [error] = useState<string | null>(null)
   const [users, setUsers] = useState<CatalogUser[]>([])
+  const navigate = useNavigate()
 
   const favoritesUsers = useMemo(
     () =>
@@ -15,8 +17,9 @@ export default function FavoritesPage() {
     [users],
   )
 
-  const handleCardClick = (skillId: string, authorId: string) => {
-    console.log(`Переход на навык ${skillId} пользователя: ${authorId}`)
+  const handleCardClick = (skillId: string, authorId?: string) => {
+    const search = authorId ? `?authorId=${encodeURIComponent(authorId)}` : ''
+    navigate(`/skill/${skillId}${search}`)
   }
 
   const handleLike = async (userId: string, isLiked: boolean): Promise<void> => {
