@@ -1,5 +1,6 @@
 import { CatalogUser } from '@/components/CatalogSection' //FIXME: в типе CatalogUser надо поправить поля canTeach и wantsToLearn, сейчас там несоответствие этих полей с User, но тут все работает, потому что в рантайме поля есть.
 import { Filters} from '@/shared/types'
+import { getCityFromLocation } from '@/shared/lib/helpers'
 
 const GENDER_FOR_FILTER: Record<string, string> = {
   //у User gender: 'Мужской' | 'Женский'; а GenderOption = 'any' | 'male' | 'female', соспоставляем их (не меняем GenderOption, чтобы ничего случайно не сломать)
@@ -14,6 +15,8 @@ const GENDER_FOR_FILTER: Record<string, string> = {
  * @returns отфильтрованный массив пользователей
  */
 export function filterUsers(users: CatalogUser[], filters: Filters) {
+  const selectedCities = filters.cities.map((city) => city.trim().toLowerCase())
+
   return users.filter((user) => {
     if (filters.gender !== 'any') {
       const currentGender = GENDER_FOR_FILTER[filters.gender]
@@ -21,9 +24,10 @@ export function filterUsers(users: CatalogUser[], filters: Filters) {
         return false
       }
     }
-    if (filters.cities.length > 0) {
-      if (!user.location || !filters.cities.includes(user.location)) {// сейчас фильтрация по городам не работает, потому что у юзеров указаны город, страна, а в списке городов - только города.
-        return false //если надо протестить - поменяй временно !filters.cities.includes(user.location)) на !filters.cities.includes(user.location.split(',')[0])) 
+    if (selectedCities.length > 0) {
+      const userCity = getCityFromLocation(user.location).toLowerCase()
+      if (!userCity || !selectedCities.includes(userCity)) {
+        return false
       }
     }
 
