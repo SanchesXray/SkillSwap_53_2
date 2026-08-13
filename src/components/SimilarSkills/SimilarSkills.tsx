@@ -160,7 +160,10 @@ export const SimilarSkills = ({
               }
 
               return (
-                <div className="flex-[0_0_320px]" key={skill.id}>
+                <div
+                  className="flex-[0_0_320px]"
+                  key={`${skill.authorId}-${skill.type}-${skill.id}`}
+                >
                   <UserCard
                     user={userCardUser}
                     onLearnMore={() =>
