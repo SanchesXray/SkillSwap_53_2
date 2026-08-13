@@ -16,12 +16,17 @@ const makeSkill = (name: string, category: string): Skill => ({
   createdAt: '2026-01-01T00:00:00.000Z',
 })
 
-const makeUser = (id: string, canTeach: Skill | null, wantToLearn: Skill[]): CatalogUser =>
+const makeUser = (
+  id: string,
+  canTeach: Skill | null,
+  wantToLearn: Skill[],
+  location = 'Москва, Россия',
+): CatalogUser =>
   ({
     id,
     name: `Пользователь ${id}`,
     avatarUrl: '',
-    location: 'Москва, Россия',
+    location,
     age: '30 лет',
     gender: 'Мужской',
     likeCount: 0,
@@ -109,5 +114,55 @@ describe('filterUsers — поиск по названию навыка', () => 
     })
 
     expect(result).toEqual([])
+  })
+})
+
+describe('filterUsers — фильтр по городам', () => {
+  const skill = makeSkill('Йога', 'Здоровье и лайфстайл')
+  const fromTomsk = makeUser('1', skill, [], 'Томск, Россия')
+  const fromMoscow = makeUser('2', skill, [], 'Москва, Россия')
+  const fromRegistration = makeUser('3', skill, [], 'Орёл') //у зарегистрированных через форму в location лежит только город
+  const withoutLocation = {
+    ...makeUser('4', skill, []),
+    location: undefined, //в CatalogUser location обязателен, но в User он опциональный и в рантайме может отсутствовать
+  } as unknown as CatalogUser
+
+  const cityUsers = [fromTomsk, fromMoscow, fromRegistration, withoutLocation]
+
+  it('возвращает всех пользователей, если города не выбраны', () => {
+    expect(filterUsers(cityUsers, baseFilters)).toHaveLength(4)
+  })
+
+  it('сопоставляет город из фильтра с location вида «Город, Страна»', () => {
+    const result = filterUsers(cityUsers, { ...baseFilters, cities: ['Томск'] })
+
+    expect(result.map((user) => user.id)).toEqual(['1'])
+  })
+
+  it('находит пользователей по нескольким выбранным городам', () => {
+    const result = filterUsers(cityUsers, { ...baseFilters, cities: ['Томск', 'Москва'] })
+
+    expect(result.map((user) => user.id)).toEqual(['1', '2'])
+  })
+
+  it('работает с location, в котором указан только город', () => {
+    const result = filterUsers(cityUsers, { ...baseFilters, cities: ['Орел'] }) //буква ё нормализуется, поэтому «Орёл» и «Орел» совпадают
+
+    expect(result.map((user) => user.id)).toEqual(['3'])
+  })
+
+  it('отбрасывает пользователей без указанного города', () => {
+    expect(filterUsers([withoutLocation], { ...baseFilters, cities: ['Москва'] })).toEqual([])
+  })
+
+  it('учитывает город вместе с остальными фильтрами', () => {
+    const result = filterUsers(cityUsers, {
+      ...baseFilters,
+      cities: ['Москва'],
+      query: 'йога',
+      gender: 'male',
+    })
+
+    expect(result.map((user) => user.id)).toEqual(['2'])
   })
 })
