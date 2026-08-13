@@ -1,12 +1,12 @@
-import React, { useState } from 'react';
-import { Heart } from 'lucide-react';
-import type { UserCardProps, Skill } from '@/shared/types';
-import { getAuthUser } from "@/features/auth/model/authUtils";
-import { RegisterRedirectionModal } from '@/components/RegisterRedirectionModal';
+import React, { useState } from 'react'
+import { Heart } from 'lucide-react'
+import type { UserCardProps, Skill } from '@/shared/types'
+import { getAuthUser } from '@/features/auth/model/authUtils'
+import { RegisterRedirectionModal } from '@/components/RegisterRedirectionModal'
 
 type ExtendedUserCardProps = UserCardProps & {
-  'data-testid'?: string;
-};
+  'data-testid'?: string
+}
 
 export const UserCard: React.FC<ExtendedUserCardProps> = ({
   user,
@@ -15,15 +15,15 @@ export const UserCard: React.FC<ExtendedUserCardProps> = ({
   onLike,
   'data-testid': dataTestId,
 }) => {
-  const [isLoading, setIsLoading] = useState(false);
-  const [isLiked, setIsLiked] = useState(user.isLiked || false);
-  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
-  const [likeCount, setLikeCount] = useState(user.likeCount || 0);
+  const [isLoading, setIsLoading] = useState(false)
+  const [isLiked, setIsLiked] = useState(user.isLiked || false)
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false)
+  const [likeCount, setLikeCount] = useState(user.likeCount || 0)
 
-  const canTeachSkill = user.skillCanTeach ?? null;
-  const wantToLearnSkills = user.subcategoriesWantToLearn ?? [];
-  const displaySkills = wantToLearnSkills.slice(0, 2);
-  const remainingCount = wantToLearnSkills.length - 2;
+  const canTeachSkill = user.skillCanTeach ?? null
+  const wantToLearnSkills = user.subcategoriesWantToLearn ?? []
+  const displaySkills = wantToLearnSkills.slice(0, 2)
+  const remainingCount = wantToLearnSkills.length - 2
 
   const handleLearnMore = (e: React.MouseEvent) => {
     e.stopPropagation()
@@ -34,42 +34,42 @@ export const UserCard: React.FC<ExtendedUserCardProps> = ({
   }
 
   const handleLike = async (e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (isLoading) return;
+    e.stopPropagation()
+    if (isLoading) return
 
     if (!getAuthUser()) {
-      setIsAuthModalOpen(true);
-      return;
+      setIsAuthModalOpen(true)
+      return
     }
 
-    setIsLoading(true);
+    setIsLoading(true)
     try {
-      const newState = !isLiked;
-      const newCount = newState ? likeCount + 1 : likeCount - 1;
-      setIsLiked(newState);
-      setLikeCount(newCount);
+      const newState = !isLiked
+      const newCount = newState ? likeCount + 1 : likeCount - 1
+      setIsLiked(newState)
+      setLikeCount(newCount)
 
       if (onLike) {
-        await onLike(user.id, newState);
+        await onLike(user.id, newState)
       }
     } catch (error) {
-      setIsLiked(!isLiked);
-      console.error('Ошибка лайка:', error);
+      setIsLiked(!isLiked)
+      console.error('Ошибка лайка:', error)
     } finally {
-      setIsLoading(false);
+      setIsLoading(false)
     }
-  };
+  }
 
   const getSkillColor = (skill: Skill | null): string => {
-    if (!skill) return '#6B7280';
-    return skill.color || '#6B7280';
-  };
+    if (!skill) return '#6B7280'
+    return skill.color || '#6B7280'
+  }
 
   const tagClassName = `
     inline-block truncate rounded-full
     px-3 py-1.5 text-xs font-normal leading-4
     text-[#253017]
-  `;
+  `
 
   return (
     <div
@@ -89,42 +89,41 @@ export const UserCard: React.FC<ExtendedUserCardProps> = ({
           loading="lazy"
         />
         <div className="flex-1 min-w-0">
-          <button
-            onClick={handleLike}
-            disabled={isLoading}
-            className={`
+          {
+            onLearnMore && <button
+              onClick={handleLike}
+              disabled={isLoading}
+              className={`
               flex w-full justify-end items-center gap-1.5 px-2 rounded-lg
               transition-all duration-200
               active:scale-95
               ${isLiked ? 'text-red-500' : 'text-gray-400 hover:text-red-500'}
               ${isLoading ? 'opacity-50 pointer-events-none' : ''}
             `}
-            aria-label={isLiked ? 'Убрать лайк' : 'Поставить лайк'}
-          >
-            <Heart
-              className={`
+              aria-label={isLiked ? 'Убрать лайк' : 'Поставить лайк'}
+            >
+              <Heart
+                className={`
                 size-5 transition-all duration-200
                 ${isLiked ? 'fill-red-500' : ''}
               `}
-            />
-            <span className="text-sm font-medium tabular-nums text-gray-700">
-              {likeCount}
-            </span>
-          </button>
-
-          <h3 className="text-lg font-semibold text-gray-900 truncate">
-            {user.name}
-          </h3>
+              />
+              <span className="text-sm font-medium tabular-nums text-gray-700">{likeCount}</span>
+            </button>
+          }
+          <h3 className="text-lg font-semibold text-gray-900 truncate">{user.name}</h3>
           <p className="text-sm text-gray-500 truncate">
             {user.location}, {user.age}
           </p>
         </div>
       </div>
 
+      <div className="text-sm leading-[170%] text-[#111827] mt-4">
+        {user.aboutMe}
+      </div>
+
       <div className="mt-4">
-        <p className="py-2 text-sm font-medium text-[#253017]">
-          Может научить:
-        </p>
+        <p className="py-2 text-sm font-medium text-[#253017]">Может научить:</p>
         <span
           className={`${tagClassName} max-w-full`}
           style={{
@@ -136,9 +135,7 @@ export const UserCard: React.FC<ExtendedUserCardProps> = ({
       </div>
 
       <div className="mt-3 flex-1">
-        <p className="pb-2 text-sm font-medium text-[#253017]">
-          Хочет научиться:
-        </p>
+        <p className="pb-2 text-sm font-medium text-[#253017]">Хочет научиться:</p>
         <div className="mt-1 flex items-center gap-2">
           {displaySkills.map((skill: Skill) => (
             <span
@@ -153,14 +150,10 @@ export const UserCard: React.FC<ExtendedUserCardProps> = ({
             </span>
           ))}
           {remainingCount > 0 && (
-            <span className={`${tagClassName} shrink-0 bg-blue-100`}>
-              +{remainingCount}
-            </span>
+            <span className={`${tagClassName} shrink-0 bg-blue-100`}>+{remainingCount}</span>
           )}
           {wantToLearnSkills.length === 0 && (
-            <span className="text-sm text-gray-400">
-              Не указано
-            </span>
+            <span className="text-sm text-gray-400">Не указано</span>
           )}
         </div>
       </div>
@@ -179,10 +172,7 @@ export const UserCard: React.FC<ExtendedUserCardProps> = ({
         </button>
       )}
 
-      <RegisterRedirectionModal
-        open={isAuthModalOpen}
-        onOpenChange={setIsAuthModalOpen}
-      />
+      <RegisterRedirectionModal open={isAuthModalOpen} onOpenChange={setIsAuthModalOpen} />
     </div>
-  );
-};
+  )
+}

@@ -1,6 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { UserCard } from '@/components/UserCard'
+import { toggleLike } from '@/api/userApi'
+import { getAuthUser } from '@/features/auth/model/authUtils'
 import type { Skill, User } from '@/shared/types'
 
 interface SimilarSkillsProps {
@@ -9,7 +11,11 @@ interface SimilarSkillsProps {
   allSkills: Skill[]
 }
 
-export const SimilarSkills = ({ skills, users, allSkills: _allSkills }: SimilarSkillsProps) => {
+export const SimilarSkills = ({
+  skills,
+  users: usersProp,
+  allSkills: _allSkills,
+}: SimilarSkillsProps) => {
   const viewportRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
 
@@ -17,9 +23,39 @@ export const SimilarSkills = ({ skills, users, allSkills: _allSkills }: SimilarS
   const [step, setStep] = useState(0)
   const [visibleCards, setVisibleCards] = useState(1)
   const [maxTranslate, setMaxTranslate] = useState(0)
+  const [users, setUsers] = useState(usersProp)
+
+  useEffect(() => {
+    setUsers(usersProp)
+  }, [usersProp])
 
   const getAuthor = (authorId: string) => {
     return users.find((user) => user.id === authorId)
+  }
+
+  const handleLike = async (userId: string, isLiked: boolean): Promise<void> => {
+    const currentUserId = getAuthUser()?.id
+
+    try {
+      await toggleLike(userId, isLiked)
+
+      setUsers((prev) =>
+        prev.map((user) =>
+          user.id === userId
+            ? {
+                ...user,
+                likeCount: isLiked ? (user.likeCount || 0) + 1 : (user.likeCount || 0) - 1,
+                likedBy:
+                  isLiked && currentUserId
+                    ? [...(user.likedBy || []), currentUserId]
+                    : (user.likedBy || []).filter((id) => id !== currentUserId),
+              }
+            : user
+        )
+      )
+    } catch (error) {
+      console.error('Ошибка лайка:', error)
+    }
   }
 
   const navigate = useNavigate()
@@ -105,6 +141,8 @@ export const SimilarSkills = ({ skills, users, allSkills: _allSkills }: SimilarS
 
               if (!author) return null
 
+              const currentUserId = getAuthUser()?.id
+
               const userCardUser = {
                 id: author.id,
                 avatarUrl: author.avatarUrl || '/default-avatar.png',
@@ -118,7 +156,7 @@ export const SimilarSkills = ({ skills, users, allSkills: _allSkills }: SimilarS
                 skillCanTeach: author.skillCanTeach ?? null,
                 subcategoriesWantToLearn: author.subcategoriesWantToLearn || [],
                 favouriteSkills: author.favouriteSkills || [],
-                isLiked: false,
+                isLiked: currentUserId ? (author.likedBy?.includes(currentUserId) ?? false) : false,
               }
 
               return (
@@ -128,6 +166,7 @@ export const SimilarSkills = ({ skills, users, allSkills: _allSkills }: SimilarS
                     onLearnMore={() =>
                       navigate(`/skill/${skill.id}?authorId=${encodeURIComponent(author.id)}`)
                     }
+                    onLike={handleLike}
                     className="w-full"
                   />
                 </div>

@@ -1,3 +1,5 @@
+import { useNavigate } from "react-router-dom";
+
 import type { Notification } from "@/shared/types";
 import { Button } from "@/shared/ui/button";
 
@@ -8,6 +10,18 @@ type NotificationItemProps = {
 export function NotificationItem({
   notification,
 }: NotificationItemProps) {
+  const navigate = useNavigate();
+
+  const handleGoToSkill = () => {
+    if (!notification.skillId) return;
+
+    const search = notification.skillAuthorId
+      ? `?authorId=${encodeURIComponent(notification.skillAuthorId)}`
+      : "";
+
+    navigate(`/skill/${notification.skillId}${search}`);
+  };
+
   return (
     <div className={`flex gap-4`}>
       <div className="flex size-10 shrink-0 items-center justify-center">
@@ -43,6 +57,7 @@ export function NotificationItem({
           <Button
             variant="default"
             className="mt-4 bg-[#A8D86E] text-black hover:bg-[#9ccc5d]"
+            onClick={handleGoToSkill}
           >
             Перейти
           </Button>

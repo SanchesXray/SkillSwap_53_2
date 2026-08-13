@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useParams, useLocation, useSearchParams } from 'react-router-dom'
-import { Heart } from 'lucide-react'
 
-import { cn } from '@/shared/lib/utils'
 import { getAuthUser } from '@/features/auth/model/authUtils'
 import { clearCurrentSkill } from '@/entities/skill/model/skillsSlice'
 import { fetchSkillById } from '@/entities/skill/model/thunks'
@@ -10,6 +8,8 @@ import { getUserById } from '@/entities/user/api/getUserById'
 import { getSkillsByAuthor } from '@/entities/skill/api/getSkillsByAuthor'
 import { getSimilarSkills } from '@/entities/skill/api/getSimilarSkills'
 import { fetchUsers } from '@/api/users'
+import { toggleLike } from '@/api/userApi'
+import { SkillCard } from '@/components/SkillCard'
 
 import type { Skill, User } from '@/shared/types'
 
@@ -21,21 +21,13 @@ import {
 
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
 
-import { SkillDescription } from '@/shared/ui/SkillDescription/SkillDescription'
-import { AuthorCard } from '@/shared/ui/AuthorCard/AuthorCard'
-import { SkillDescriptionAndGallery } from '@/shared/ui/SkillDescriptionAndGallery'
+import { UserCard } from '@/components/UserCard'
 import { SimilarSkills } from '@/components/SimilarSkills'
-import { GallerySwiper } from '@/components/swiper'
 import { SuccessModal } from '@/components/SuccessModal'
 import { RegisterRedirectionModal } from '@/components/RegisterRedirectionModal'
 
-import MoreSquareIcon from '../../../public/assets/skill-card/icons/more-square.svg?react'
-import ShareIcon from '../../../public/assets/skill-card/icons/share.svg?react'
 import { createNotification } from '@/api/notificationApi'
 import { offerExchange } from '@/api/exchangesApi'
-
-const ICON_BUTTON_CLASS =
-  'inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-radius-lg text-inherit transition-colors hover:bg-[var(--color-disabled)]'
 
 export default function SkillPage() {
   const { id: skillId } = useParams()
@@ -58,12 +50,25 @@ export default function SkillPage() {
   const [isExchangeOffered, setIsExchangeOffered] = useState(false)
   const [isLoadingExchange, setIsLoadingExchange] = useState(false)
 
-  const handleLike = () => {
-    if (!getAuthUser()) {
+  const handleLike = async () => {
+    const currentUser = getAuthUser()
+
+    if (!currentUser) {
       setIsAuthModalOpen(true)
       return
     }
-    setIsLiked((liked) => !liked)
+
+    if (!author) return
+
+    const newState = !isLiked
+    setIsLiked(newState)
+
+    try {
+      await toggleLike(author.id, newState)
+    } catch (error) {
+      setIsLiked(!newState)
+      console.error('Ошибка лайка:', error)
+    }
   }
 
   const createExchangeAndNotify = async (
@@ -91,7 +96,9 @@ export default function SkillPage() {
         senderId,
         'offer',
         `${currentUser?.name || 'Пользователь'} предлагает обменяться навыком "${skillName}"`,
-        `Навык: ${skillName}`
+        `Навык: ${skillName}`,
+        skillId,
+        receiverId
       )
 
       await createNotification(
@@ -99,7 +106,9 @@ export default function SkillPage() {
         senderId,
         'offer',
         `Вы предложили обмен навыком "${skillName}"`,
-        `Навык: ${skillName}`
+        `Навык: ${skillName}`,
+        skillId,
+        receiverId
       )
 
       setIsSuccessModalOpen(true)
@@ -190,6 +199,11 @@ export default function SkillPage() {
 
         setAuthor(currentAuthor)
         setAuthorSkills(skills)
+
+        const currentUser = getAuthUser()
+        setIsLiked(
+          currentUser ? (currentAuthor?.likedBy?.includes(currentUser.id) ?? false) : false
+        )
       } catch (error) {
         console.error(error)
       }
@@ -265,43 +279,21 @@ export default function SkillPage() {
       <section className="grid grid-cols-[324px_minmax(0,1fr)] items-stretch gap-6 max-md:grid-cols-1">
         {author && (
           <div className="w-full max-w-[324px]">
-            <AuthorCard author={author} skills={authorSkills} />
+            <UserCard user={author} />
           </div>
         )}
 
-        <div className="min-w-0 rounded-[1rem] max-md:p-[20px_12px] bg-[var(--card)] rounded-radius-lg px-[52px] pt-[32px] pb-[40px]">
-          <div className="flex justify-end items-center gap-4 mb-6">
-            <button
-              type="button"
-              onClick={handleLike}
-              aria-label={isLiked ? 'Убрать из избранного' : 'Добавить в избранное'}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-[12px] text-inherit transition-colors hover:bg-[var(--color-disabled)]"
-            >
-              <Heart className={cn('h-6 w-6', isLiked && 'fill-red-500 text-red-500')} />
-            </button>
-            <button type="button" aria-label="Поделиться" className={ICON_BUTTON_CLASS}>
-              <ShareIcon className="h-6 w-6" />
-            </button>
-            <button type="button" aria-label="Больше" className={ICON_BUTTON_CLASS}>
-              <MoreSquareIcon className="h-6 w-6" />
-            </button>
-          </div>
-
-          <SkillDescriptionAndGallery
-            description={
-              <SkillDescription
-                title={skill.name}
-                breadcrumbs={`${skill.category} / ${skill.name}`}
-                description={skill.description}
-                skillId={skill.id}
-                authorId={skill.authorId}
-                onProposeExchange={handleOpenOfferModal}
-                isExchangeOffered={isExchangeOffered}
-              />
-            }
-            gallery={galleryImages.length > 0 ? <GallerySwiper images={galleryImages} /> : null}
-          />
-        </div>
+        <SkillCard
+          title={skill.name}
+          category={`${skill.category} / ${skill.name}`}
+          description={skill.description}
+          images={galleryImages}
+          authorId={skill.authorId}
+          isExchangeOffered={isExchangeOffered}
+          onSubmit={handleOpenOfferModal}
+          isLiked={isLiked}
+          onLike={handleLike}
+        />
       </section>
 
       <section>
