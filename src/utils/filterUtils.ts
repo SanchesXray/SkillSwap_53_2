@@ -1,4 +1,5 @@
 import { CatalogUser } from '@/components/CatalogSection' //FIXME: в типе CatalogUser надо поправить поля canTeach и wantsToLearn, сейчас там несоответствие этих полей с User, но тут все работает, потому что в рантайме поля есть.
+import { getCityFromLocation } from '@/shared/lib/helpers'
 import { normalizeSearchValue } from '@/shared/lib/utils'
 import { Filters } from '@/shared/types'
 
@@ -34,6 +35,7 @@ function isSkillMatchQuery(
  */
 export function filterUsers(users: CatalogUser[], filters: Filters) {
   const query = normalizeSearchValue(filters.query ?? '') //поисковый запрос по названию навыка
+  const selectedCities = new Set(filters.cities.map(normalizeSearchValue)) //выбранные города, приведённые к единому виду - так сравнение не зависит от регистра и буквы ё
 
   return users.filter((user) => {
     if (query) {
@@ -60,10 +62,11 @@ export function filterUsers(users: CatalogUser[], filters: Filters) {
         return false
       }
     }
-    if (filters.cities.length > 0) {
-      if (!user.location || !filters.cities.includes(user.location)) {
-        // сейчас фильтрация по городам не работает, потому что у юзеров указаны город, страна, а в списке городов - только города.
-        return false //если надо протестить - поменяй временно !filters.cities.includes(user.location)) на !filters.cities.includes(user.location.split(',')[0]))
+    if (selectedCities.size > 0) {
+      //у пользователя location хранится как «Город, Страна» («Томск, Россия»), а в фильтре - только название города, поэтому сравниваем именно город
+      const userCity = normalizeSearchValue(getCityFromLocation(user.location))
+      if (!userCity || !selectedCities.has(userCity)) {
+        return false
       }
     }
 
