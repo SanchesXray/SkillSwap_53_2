@@ -89,28 +89,26 @@ export const UserCard: React.FC<ExtendedUserCardProps> = ({
           loading="lazy"
         />
         <div className="flex-1 min-w-0">
-          {
-            onLearnMore && <button
-              onClick={handleLike}
-              disabled={isLoading}
-              className={`
+          <button
+            onClick={handleLike}
+            disabled={isLoading}
+            className={`
               flex w-full justify-end items-center gap-1.5 px-2 rounded-lg
               transition-all duration-200
               active:scale-95
               ${isLiked ? 'text-red-500' : 'text-gray-400 hover:text-red-500'}
               ${isLoading ? 'opacity-50 pointer-events-none' : ''}
             `}
-              aria-label={isLiked ? 'Убрать лайк' : 'Поставить лайк'}
-            >
-              <Heart
-                className={`
+            aria-label={isLiked ? 'Убрать лайк' : 'Поставить лайк'}
+          >
+            <Heart
+              className={`
                 size-5 transition-all duration-200
                 ${isLiked ? 'fill-red-500' : ''}
               `}
-              />
-              <span className="text-sm font-medium tabular-nums text-gray-700">{likeCount}</span>
-            </button>
-          }
+            />
+            <span className="text-sm font-medium tabular-nums text-gray-700">{likeCount}</span>
+          </button>
           <h3 className="text-lg font-semibold text-gray-900 truncate">{user.name}</h3>
           <p className="text-sm text-gray-500 truncate">
             {user.location}, {user.age}
