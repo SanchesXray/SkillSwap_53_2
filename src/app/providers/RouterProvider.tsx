@@ -14,9 +14,11 @@ const RegisterPage = lazy(() => import('@/pages/RegisterPage'))
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
 const ErrorPage = lazy(() => import('@/pages/ServerErrorPage'))
 
+const basename = import.meta.env.MODE === 'production' ? '/SkillSwap_53_2' : '/'
+
 export function AppRouter() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={basename}>
       <Suspense fallback={<div>Загрузка...</div>}>
         <Routes>
           <Route element={<Layout />}>

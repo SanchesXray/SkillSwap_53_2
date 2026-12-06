@@ -6,6 +6,7 @@ import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: '/SkillSwap_53_2/',
   plugins: [
     react(),
     tailwindcss(),
