@@ -1,4 +1,5 @@
 import { Logo } from '@/shared/ui/logo'
+import { ROUTES } from '@/shared/lib/constants'
 import { Link } from 'react-router-dom'
 
 const baseLinkClass = 'text-[#253017] transition-colors duration-200 ease-in-out font-roboto'
@@ -19,7 +20,7 @@ export function Footer() {
 
         <div className="flex flex-col md:flex-row gap-12 mt-11.5 w-full md:grid md:grid-cols-3 md:gap-x-8">
           <div className="flex flex-col gap-3">
-            <Link to="/" className={underlineLinkClass}>
+            <Link to={ROUTES.ABOUT} className={underlineLinkClass}>
               О проекте
             </Link>
             <Link to="/" className={underlineLinkClass}>

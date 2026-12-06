@@ -1,7 +1,7 @@
 import jsonServer from 'json-server';
-import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { getRegistrationTime } from '../src/utils/dateUtils.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -11,17 +11,8 @@ const dbPath = path.join(__dirname, 'db.json');
 const router = jsonServer.router(dbPath);
 const middlewares = jsonServer.defaults();
 
-// ─── Загрузка данных ──────────────────────────────────────
-const loadDb = () => {
-  try {
-    return JSON.parse(fs.readFileSync(dbPath, 'utf-8'));
-  } catch (error) {
-    console.error('Ошибка загрузки db.json:', error);
-    return { users: [], notifications: [], categories: [] };
-  }
-};
-
-let db = loadDb();
+const db = router.db.getState();
+const saveDb = () => router.db.write();
 
 server.use(middlewares);
 server.use(jsonServer.bodyParser);
@@ -49,11 +40,9 @@ const buildSkill = (categoryId, subcategoryId, extra = {}) => {
 // ========== РЕГИСТРАЦИЯ ==========
 server.post('/api/register', (req, res) => {
   const {
-    name, email, password, location, age, gender, aboutMe,
+    name, email, password, location, age, birthDate, gender, aboutMe,
     avatarUrl, images, skillCanTeach, wantToLearn
   } = req.body;
-
-  db = loadDb();
 
   if (!email || !password) {
     return res.status(400).json({ error: 'email и пароль обязательны' });
@@ -89,6 +78,7 @@ server.post('/api/register', (req, res) => {
     avatarUrl: avatarUrl || `https://i.pravatar.cc/200?img=${Math.floor(Math.random() * 70)}`,
     location: location || 'Не указан',
     age: age || 'Не указан',
+    birthDate: birthDate || '',
     gender: gender || 'Не указан',
     skillCanTeach: teachSkill,
     images: Array.isArray(images) ? images : [],
@@ -101,7 +91,7 @@ server.post('/api/register', (req, res) => {
   };
 
   db.users.push(newUser);
-  fs.writeFileSync(dbPath, JSON.stringify(db, null, 2));
+  saveDb();
 
   const { password: _, ...userWithoutPass } = newUser;
   res.status(201).json(userWithoutPass);
@@ -110,8 +100,6 @@ server.post('/api/register', (req, res) => {
 // ========== ЛОГИН ==========
 server.post('/api/login', (req, res) => {
   const { email, password } = req.body;
-
-  db = loadDb();
 
   if (!email || !password) {
     return res.status(400).json({ error: 'email и пароль обязательны' });
@@ -136,7 +124,6 @@ server.get('/api/users', (req, res) => {
   const { gender, location, q, canTeach, wantToLearn, category } = req.query;
   const currentUserId = req.query.currentUserId || '1';
 
-  db = loadDb();
   let users = db.users;
 
   if (gender) {
@@ -180,15 +167,32 @@ server.get('/api/users', (req, res) => {
 
 // ========== ПОЛЬЗОВАТЕЛИ С ПАРОЛЕМ (только для мок-проверки логина на клиенте) ==========
 server.get('/api/users/raw', (req, res) => {
-  db = loadDb();
   res.json(db.users);
 });
+
+// ========== ПОЛУЧИТЬ НОВЫХ N ПОЛЬЗОВАТЕЛЕЙ ==========
+// ВАЖНО: необходимо объявлять до '/api/users/:id', иначе 'newest' будет принят за идентификатор.
+server.get('/api/users/newest', (req, res) => {
+  const count = parseInt(req.query.count) || 3;
+  const currentUserId = req.query.currentUserId || '1';
+
+  const users = [...db.users].sort(
+    (curr, next) =>
+      getRegistrationTime(next.dateRegistration) - getRegistrationTime(curr.dateRegistration)
+  );
+
+  const newestUsers = count ? users.slice(0, count) : users;
+  const result = newestUsers.map(({ password, ...user }) => ({
+    ...user,
+    isLiked: user.likedBy?.includes(currentUserId) || false,
+  }))
+
+  res.json(result);
+})
 
 // ========== ПОЛУЧИТЬ КОНКРЕТНОГО ПОЛЬЗОВАТЕЛЯ ==========
 server.get('/api/users/:id', (req, res) => {
   const id = req.params.id;
-
-  db = loadDb();
 
   const user = db.users.find(u => u.id === id);
 
@@ -205,8 +209,6 @@ server.patch('/api/users/:id', (req, res) => {
   const id = req.params.id;
   const updates = req.body;
 
-  db = loadDb();
-
   const userIndex = db.users.findIndex(u => u.id === id);
 
   if (userIndex === -1) {
@@ -220,7 +222,7 @@ server.patch('/api/users/:id', (req, res) => {
   };
 
   db.users[userIndex] = updatedUser;
-  fs.writeFileSync(dbPath, JSON.stringify(db, null, 2));
+  saveDb();
 
   const { password: _, ...userWithoutPass } = updatedUser;
   res.json(userWithoutPass);
@@ -228,14 +230,11 @@ server.patch('/api/users/:id', (req, res) => {
 
 // ========== ПОЛУЧИТЬ ВСЕ КАТЕГОРИИ ==========
 server.get('/api/categories', (req, res) => {
-  db = loadDb();
   res.json(db.categories || []);
 });
 
 // ========== ПОЛУЧИТЬ ВСЕ ВОЗМОЖНЫЕ ФИЛЬТРЫ ==========
 server.get('/api/filters', (req, res) => {
-  db = loadDb();
-
   const allSkillsSet = new Set();
   const canTeachSet = new Set();
   const wantToLearnSet = new Set();
@@ -272,8 +271,6 @@ server.get('/api/notifications/:userId', (req, res) => {
   const userId = req.params.userId;
   const { read } = req.query;
 
-  db = loadDb();
-
   let userNotifications = db.notifications.filter(n => n.userid === userId);
 
   if (read !== undefined) {
@@ -305,16 +302,12 @@ server.get('/api/notifications/:userId', (req, res) => {
 server.get('/api/notifications/unread-count/:userId', (req, res) => {
   const userId = req.params.userId;
 
-  db = loadDb();
-
   const count = db.notifications.filter(n => n.userid === userId && !n.read).length;
   res.json({ userId, unreadCount: count });
 });
 
 server.patch('/api/notifications/:id/read', (req, res) => {
   const id = req.params.id;
-
-  db = loadDb();
 
   const notification = db.notifications.find(n => n.id === id);
 
@@ -323,19 +316,17 @@ server.patch('/api/notifications/:id/read', (req, res) => {
   }
 
   notification.read = true;
-  fs.writeFileSync(dbPath, JSON.stringify(db, null, 2));
+  saveDb();
   res.json(notification);
 });
 
 server.patch('/api/notifications/read-all/:userId', (req, res) => {
   const userId = req.params.userId;
 
-  db = loadDb();
-
   const userNotifications = db.notifications.filter(n => n.userid === userId && !n.read);
 
   userNotifications.forEach(n => n.read = true);
-  fs.writeFileSync(dbPath, JSON.stringify(db, null, 2));
+  saveDb();
 
   res.json({
     message: `Отмечено ${userNotifications.length} уведомлений как прочитанные`,
@@ -348,8 +339,6 @@ server.patch('/api/notifications/read-all/:userId', (req, res) => {
 server.post('/api/users/:userId/like', (req, res) => {
   const userId = req.params.userId;
   const currentUserId = req.body.currentUserId || '1';
-
-  db = loadDb();
 
   const user = db.users.find(u => u.id === userId);
   if (!user) {
@@ -365,7 +354,7 @@ server.post('/api/users/:userId/like', (req, res) => {
     user.likedBy.push(currentUserId);
   }
 
-  fs.writeFileSync(dbPath, JSON.stringify(db, null, 2));
+  saveDb();
 
   res.json({
     message: 'Лайк поставлен',
@@ -376,8 +365,6 @@ server.post('/api/users/:userId/like', (req, res) => {
 server.delete('/api/users/:userId/like', (req, res) => {
   const userId = req.params.userId;
   const currentUserId = req.body.currentUserId || '1';
-
-  db = loadDb();
 
   const user = db.users.find(u => u.id === userId);
   if (!user) {
@@ -390,7 +377,7 @@ server.delete('/api/users/:userId/like', (req, res) => {
     user.likedBy = user.likedBy.filter(id => id !== currentUserId);
   }
 
-  fs.writeFileSync(dbPath, JSON.stringify(db, null, 2));
+  saveDb();
 
   res.json({
     message: 'Лайк убран',
@@ -401,7 +388,6 @@ server.delete('/api/users/:userId/like', (req, res) => {
 // ========== Города ==========
 
 server.get('/api/cities', (req, res) => {
-  db = loadDb();
   const cities = db.cities || [];
   res.json(cities);
 });
@@ -418,6 +404,7 @@ server.listen(3001, () => {
   console.log('GET    /api/users              - список пользователей');
   console.log('GET    /api/users/:id          - конкретный пользователь');
   console.log('GET    /api/users/raw          - пользователи с паролем (моки для проверки логина)');
+  console.log('GET    /api/users/newest       - список новых N пользователей')
   console.log('PATCH  /api/users/:id          - обновить профиль');
   console.log('POST   /api/users/:userId/like - поставить лайк');
   console.log('DELETE /api/users/:userId/like - убрать лайк');

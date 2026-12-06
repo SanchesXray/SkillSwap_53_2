@@ -80,3 +80,42 @@ export const markAllAsRead = async (userId: string): Promise<{ message: string; 
     throw error;
   }
 };
+
+export const createNotification = async (
+  userId: string,
+  fromUserId: string,
+  type: string,
+  message: string,
+  details?: string,
+  skillId?: string,
+  skillAuthorId?: string
+): Promise<Notification> => {
+  try {
+    const response = await fetch(`${API_URL}/notifications`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        userid: userId,
+        fromUserId,
+        type,
+        message,
+        details: details || '',
+        read: false,
+        createdAt: new Date().toISOString(),
+        skillId,
+        skillAuthorId,
+      }),
+    });
+
+    if (!response.ok) {
+      throw new Error('Ошибка создания уведомления');
+    }
+
+    return response.json();
+  } catch (error) {
+    console.error('Ошибка создания уведомления:', error);
+    throw error;
+  }
+};

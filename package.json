@@ -16,7 +16,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "server": "node server/server.js",
+    "server": "tsx server/server.js",
     "generate": "npx tsx server/generate/index.ts",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",

@@ -11,6 +11,8 @@ import { getAllCities, getCitiesSelectors } from '@/entities/cities/model/cities
 import { EMAIL_REGEX, GENDER_OPTIONS } from '@/shared/lib/constants'
 import { User } from '@/shared/types'
 import { birthDateLimits } from '@/utils/dateUtils'
+import { getAuthUser } from '@/features/auth/model/authUtils'
+import { fileToCompressedDataUrl } from '@/shared/lib/imageUtils'
 
 export type TErrorsProfileForm = {
   name?: string
@@ -20,6 +22,7 @@ export type TErrorsProfileForm = {
   location?: string
   aboutMe?: string
   password?: string
+  avatarUrl?: string
 }
 
 export default function ProfilePage() {
@@ -27,7 +30,10 @@ export default function ProfilePage() {
   const cities = useAppSelector(getCitiesSelectors)
   const dispatch: AppDispatch = useAppDispatch()
   useEffect(() => {
-    dispatch(getCurrentUserById())
+    const user = getAuthUser()
+    if (user) {
+      dispatch(getCurrentUserById())
+    }
   }, [dispatch])
 
   useEffect(() => {
@@ -42,6 +48,7 @@ export default function ProfilePage() {
     location: currentUser?.location ?? '',
     aboutMe: currentUser?.aboutMe ?? '',
     password: '',
+    avatarUrl: currentUser?.avatarUrl ?? '',
   })
 
   useEffect(() => {
@@ -54,6 +61,7 @@ export default function ProfilePage() {
         location: currentUser?.location ?? '',
         aboutMe: currentUser?.aboutMe ?? '',
         password: '',
+        avatarUrl: currentUser?.avatarUrl ?? '',
       })
     }
   }, [currentUser])
@@ -90,6 +98,21 @@ export default function ProfilePage() {
     setErrors((prev) => ({ ...prev, [name]: error }))
   }
 
+  const handleAvatarChange = async (file: File) => {
+    try {
+      //мок-сервер не принимает файлы, поэтому храним аватар строкой (сжатый data URL), как и при регистрации
+      const avatarUrl = await fileToCompressedDataUrl(file)
+      setFormData((prev) => ({ ...prev, avatarUrl }))
+      setErrors((prev) => ({ ...prev, avatarUrl: undefined }))
+    } catch {
+      setErrors((prev) => ({ ...prev, avatarUrl: 'Не удалось обработать изображение' }))
+    }
+  }
+
+  const handleAvatarError = (message: string) => {
+    setErrors((prev) => ({ ...prev, avatarUrl: message }))
+  }
+
   const hasError = Object.values(errors).some((err) => err !== undefined) //оставляем в errors только реальные ошибки (из-за подхода с onBlur, т.к. ошибки появляются и попадают в errors при потере фокуса)
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
@@ -98,6 +121,10 @@ export default function ProfilePage() {
 
       if (!payload.password) {
         delete payload.password //если пароль пуст, удаляем это поле из формы и отправляем без него (иначе пароль перезапишется на пустой)
+      }
+
+      if (!payload.avatarUrl) {
+        delete payload.avatarUrl //аватар не выбран и его не было — не затираем поле пустой строкой
       }
       dispatch(updateCurrentUser(payload))
         .unwrap()
@@ -135,7 +162,8 @@ export default function ProfilePage() {
       formData.aboutMe !== (currentUser?.aboutMe ?? '') ||
       formData.password !== '' ||
       formData.birthDate !== (currentUser?.birthDate ?? '') ||
-      formData.gender !== (currentUser?.gender ?? '')) &&
+      formData.gender !== (currentUser?.gender ?? '') ||
+      formData.avatarUrl !== (currentUser?.avatarUrl ?? '')) &&
     !hasError
 
   const openPassword = () => setIsNewPasswordVisible(true)
@@ -162,6 +190,9 @@ export default function ProfilePage() {
       cities={cities}
       aboutMe={formData.aboutMe}
       password={formData.password}
+      avatarUrl={formData.avatarUrl}
+      onAvatarChange={handleAvatarChange}
+      onAvatarError={handleAvatarError}
       handleChange={handleChange}
       handleSubmit={handleSubmit}
       handleBLur={handleBlur}

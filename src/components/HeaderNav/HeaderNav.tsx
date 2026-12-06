@@ -33,7 +33,6 @@ export function HeaderNav({ className }: { className?: string }) {
             render={<Link to="/">О проекте</Link>}
           />
         </NavigationMenuItem>
-
         <NavigationMenuItem>
           <NavigationMenuTrigger>Все навыки</NavigationMenuTrigger>
           <NavigationMenuContent>

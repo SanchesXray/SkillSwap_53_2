@@ -241,6 +241,21 @@ export function formatRegistrationDate(dateString: string): string {
 }
 
 /**
+ * Возвращает дату регистрации в миллисекундах — для сортировки "сначала новые".
+ * Некорректные и отсутствующие даты дают -Infinity, поэтому уходят в конец списка.
+ * @param dateString - дата в формате ISO
+ * @returns время в миллисекундах или -Infinity
+ *
+ * @example
+ * users.sort((a, b) => getRegistrationTime(b.dateRegistration) - getRegistrationTime(a.dateRegistration))
+ */
+export function getRegistrationTime(dateString: string): number {
+  const time = new Date(dateString).getTime();
+
+  return isNaN(time) ? -Infinity : time;
+}
+
+/**
  * Форматирует дату с временем для чата
  * @param dateString - дата в формате ISO
  * @returns строка "28 июл, 10:30"

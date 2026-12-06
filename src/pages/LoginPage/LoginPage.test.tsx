@@ -51,7 +51,7 @@ describe('LoginPage', () => {
     renderLoginPage()
     fillAndSubmit(EMAIL, PASSWORD)
 
-    await waitFor(() => expect(mockNavigate).toHaveBeenCalledWith('/'))
+    await waitFor(() => expect(mockNavigate).toHaveBeenCalledWith('/', { replace: true }))
 
     expect(checkCredentials).toHaveBeenCalledWith(EMAIL, PASSWORD)
     const savedUser = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEYS.AUTH_USER) ?? 'null')
