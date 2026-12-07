@@ -54,7 +54,7 @@ export function FilterItem({ filters, onResetFilter }: TFilterItemProps) {
             onClick={() => onResetFilter(item.key, item.value as Filters[typeof item.key])}
             className="ml-1 text-[var(--accent-foreground)]"
           >
-            <img src="/assets/filters/cross.svg" alt="кнопка сбросить фильтр" />
+            <img src={`${import.meta.env.BASE_URL}assets/filters/cross.svg`}alt="кнопка сбросить фильтр" />
           </button>
         </div>
       ))}

@@ -75,7 +75,7 @@ export function ProfilePageUI({
                 />
                 {errors.email && <p className="text-red-600 text-sm mt-1">{errors.email}</p>}
                 <img
-                  src="/assets/profile/edit.svg"
+                  src={`${import.meta.env.BASE_URL}assets/profile/edit.svg`}
                   alt="Редактировать"
                   className="absolute inset-y-3 right-4 w-6 h-6 flex items-center justify-center"
                 />
@@ -118,7 +118,7 @@ export function ProfilePageUI({
                 />
                 {errors.password && <p className="text-red-600 text-sm mt-1">{errors.password}</p>}
                 <img
-                  src="/assets/profile/edit.svg"
+                  src={`${import.meta.env.BASE_URL}assets/profile/edit.svg`}
                   alt="Редактировать"
                   className="absolute inset-y-3 right-4 w-6 h-6 flex items-center justify-center"
                 />
@@ -139,7 +139,7 @@ export function ProfilePageUI({
                 />
                 {errors.name && <p className="text-red-600 text-sm mt-1">{errors.name}</p>}
                 <img
-                  src="/assets/profile/edit.svg"
+                  src={`${import.meta.env.BASE_URL}assets/profile/edit.svg`}
                   alt="Редактировать"
                   className="absolute inset-y-3 right-4 w-6 h-6 flex items-center justify-center"
                 />
@@ -190,7 +190,7 @@ export function ProfilePageUI({
                   </Select>
 
                   <div className="absolute inset-y-0 right-3 flex items-center pointer-events-none">
-                    <img src="/assets/Vector.svg" className="w-5 h-5" />
+                    <img src={`${import.meta.env.BASE_URL}assets/Vector.svg`}className="w-5 h-5" />
                   </div>
                 </div>
               </div>
@@ -223,7 +223,7 @@ export function ProfilePageUI({
                 </Select>
 
                 <div className="absolute inset-y-0 right-3 flex items-center pointer-events-none">
-                  <img src="/assets/Vector.svg" className="w-5 h-5" />
+                  <img src={`${import.meta.env.BASE_URL}assets/Vector.svg`}className="w-5 h-5" />
                 </div>
               </div>
             </div>
@@ -240,7 +240,7 @@ export function ProfilePageUI({
                   className="w-full px-3 py-3 pr-12 border border-[#69735D] rounded-md resize-none"
                 />
                 <img
-                  src="/assets/profile/edit.svg"
+                  src={`${import.meta.env.BASE_URL}assets/profile/edit.svg`}
                   alt="Редактировать"
                   className="absolute inset-y-3 right-4 w-6 h-6 flex items-center justify-center"
                 />

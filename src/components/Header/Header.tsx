@@ -101,7 +101,7 @@ export function Header() {
           className="-translate-y-1/2 absolute top-1/2 left-3 h-4 w-4"
           aria-label="Найти навык"
         >
-          <img src="/assets/search-icon.svg" className="h-4 w-4" draggable="false" alt="" />
+          <img src={`${import.meta.env.BASE_URL}assets/search-icon.svg`}className="h-4 w-4" draggable="false" alt="" />
         </button>
 
         <Input
@@ -131,7 +131,7 @@ export function Header() {
         onClick={() => setIsNotificationsOpen(true)}
         aria-label="Уведомления"
       >
-        <img src="/assets/notification-icon.svg" alt="" />
+        <img src={`${import.meta.env.BASE_URL}assets/notification-icon.svg`}alt="" />
       </Button>
 
       <Button
@@ -140,11 +140,11 @@ export function Header() {
         onClick={() => navigate(ROUTES.FAVORITES)}
         aria-label="Избранное"
       >
-        <img src="/assets/heart-icon.svg" alt="" className="h-5 w-5" />
+        <img src={`${import.meta.env.BASE_URL}assets/heart-icon.svg`}alt="" className="h-5 w-5" />
       </Button>
 
       <Button variant="link" className="h-[48px]" aria-label="Переключить тему">
-        <img src="/assets/dark-theme-icon.svg" alt="" />
+        <img src={`${import.meta.env.BASE_URL}assets/dark-theme-icon.svg`}alt="" />
       </Button>
 
       {isAuth ? (

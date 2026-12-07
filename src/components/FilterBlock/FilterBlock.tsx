@@ -17,7 +17,7 @@ export function FilterBlock({filters, onUpdateFilter}: TFilterBlockProps) {
   const [openCategories, setOpenCategories] = useState<string[]>([])
 
   const [isCitiesExpanded, setIsCitiesExpanded] = useState<boolean>(false)
-
+ 
   const [cities, setCities] = useState<City[]>([])
   const [categories, setCategories] = useState<Category[]>([])
   const [isLoading, setIsLoading] = useState<boolean>(true)
@@ -182,7 +182,7 @@ export function FilterBlock({filters, onUpdateFilter}: TFilterBlockProps) {
                   </div>
 
                   <img
-                    src="/assets/Vector.svg"
+                    src={`${import.meta.env.BASE_URL}assets/Vector.svg`}
                     alt="Развернуть категорию"
                     width={16}
                     height={8}
@@ -230,7 +230,7 @@ export function FilterBlock({filters, onUpdateFilter}: TFilterBlockProps) {
 
           <div className="mt-2 flex items-center gap-1.5 text-[#508826] text-sm cursor-pointer">
             <span>Все категории</span>
-            <img src="/assets/Vector.svg" alt="Стрелка" width={16} height={8} className="block" />
+            <img src={`${import.meta.env.BASE_URL}assets/Vector.svg`}alt="Стрелка" width={16} height={8} className="block" />
           </div>
         </div>
 
@@ -292,7 +292,7 @@ export function FilterBlock({filters, onUpdateFilter}: TFilterBlockProps) {
           >
             <span>Все города</span>
             <img
-              src="/assets/Vector.svg"
+              src={`${import.meta.env.BASE_URL}assets/Vector.svg`}
               alt="Развернуть города"
               width={16}
               height={8}

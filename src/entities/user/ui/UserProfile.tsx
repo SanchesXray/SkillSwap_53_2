@@ -107,7 +107,7 @@ export const UserProfile = ({ onLogout }: UserProfileProps) => {
           className="flex h-12 w-full items-center justify-between gap-space-sm rounded-lg px-space-md font-medium text-popover-foreground transition-colors hover:bg-secondary"
         >
           Выйти из аккаунта
-          <img src="/assets/icons/logout-icon.svg" alt="" className="h-6 w-6 shrink-0" />
+          <img src={`${import.meta.env.BASE_URL}assets/icons/logout-icon.svg`}alt="" className="h-6 w-6 shrink-0" />
         </button>
       </PopoverContent>
     </Popover>

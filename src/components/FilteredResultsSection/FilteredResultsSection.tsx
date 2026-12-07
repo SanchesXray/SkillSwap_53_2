@@ -21,7 +21,7 @@ export function FilteredResultsSection({
         <h2>{`Подходящие предложения: ${filteredUsers.length}`}</h2>
         <button type="button" className="flex bg-[var(--card)] gap-1 py-2 px-4 rounded-lg" onClick={onSortToggle}>
           {sort === 'new' ? 'Сначала новые' : 'Сначала старые'}{' '}
-          <img src="/assets/sorting/sorting.svg" />
+          <img src={`${import.meta.env.BASE_URL}assets/sorting/sorting.svg`}/>
         </button>
       </div>
       <CatalogSection

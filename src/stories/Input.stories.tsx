@@ -84,7 +84,7 @@ export const Search: Story = {
   render: (args) => (
     <div className="relative h-12 w-full">
       <img
-        src="/assets/search-icon.svg"
+        src={`${import.meta.env.BASE_URL}assets/search-icon.svg`}
         className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2"
         draggable="false"
         alt="Поиск"

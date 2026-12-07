@@ -129,7 +129,7 @@ export function SkillCard({
                 disabled={isSubmitting}
               >
                 Редактировать
-                <img src="/assets/profile/edit.svg" alt="Редактирование данных" />
+                <img src={`${import.meta.env.BASE_URL}assets/profile/edit.svg`}alt="Редактирование данных" />
               </Button>
             )}
 

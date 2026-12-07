@@ -9,7 +9,7 @@ export function ProfileNavigation() {
           to="#"
           className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition-colors"
         >
-          <img src="/assets/profile/request.svg" className="h-6 w-6" alt="Заявки" />
+          <img src={`${import.meta.env.BASE_URL}assets/profile/request.svg`}className="h-6 w-6" alt="Заявки" />
           <span>Заявки</span>
         </Link>
 
@@ -17,7 +17,7 @@ export function ProfileNavigation() {
           to="#"
           className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition-colors"
         >
-          <img src="/assets/profile/message-text.svg" className="h-6 w-6" alt="Мои обмены" />
+          <img src={`${import.meta.env.BASE_URL}assets/profile/message-text.svg`}className="h-6 w-6" alt="Мои обмены" />
           <span>Мои обмены</span>
         </Link>
 
@@ -27,7 +27,7 @@ export function ProfileNavigation() {
             `flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${isActive ? 'bg-[var(--sidebar-accent)]' : 'hover:bg-gray-100'}`
           }
         >
-          <img src="/assets/profile/like.svg" className="h-6 w-6" alt="Избранное" />
+          <img src={`${import.meta.env.BASE_URL}assets/profile/like.svg`}className="h-6 w-6" alt="Избранное" />
           <span>Избранное</span>
         </NavLink>
 
@@ -35,7 +35,7 @@ export function ProfileNavigation() {
           to="#"
           className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition-colors"
         >
-          <img src="/assets/profile/idea.svg" className="h-6 w-6" alt="Мои навыки" />
+          <img src={`${import.meta.env.BASE_URL}assets/profile/idea.svg`}className="h-6 w-6" alt="Мои навыки" />
           <span>Мои навыки</span>
         </Link>
 
@@ -45,7 +45,7 @@ export function ProfileNavigation() {
             `flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${isActive ? 'bg-[var(--sidebar-accent)]' : 'hover:bg-gray-100'}`
           }
         >
-          <img src="/assets/profile/user.svg" className="h-6 w-6" alt="Личные данные" />
+          <img src={`${import.meta.env.BASE_URL}assets/profile/user.svg`}className="h-6 w-6" alt="Личные данные" />
           <span>Личные данные</span>
         </NavLink>
       </nav>

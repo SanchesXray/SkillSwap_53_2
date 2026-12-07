@@ -1,85 +1,78 @@
 import type { Notification, NotificationResponse } from '@/shared/types'
-
-const API_URL = 'http://localhost:3001/api';
+import { getDb, saveNotification, delay, newId } from '@/api/mock/mockDb'
 
 export const getUserNotifications = async (userId: string): Promise<NotificationResponse> => {
-  try {
-    const response = await fetch(`${API_URL}/notifications/${userId}`);
+  await delay()
 
-    if (!response.ok) {
-      throw new Error('Ошибка загрузки уведомлений');
-    }
+  const db = await getDb()
+  const items = (db.notifications ?? [])
+    .filter((n) => n.userid === userId)
+    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+    .map((n) => {
+      const fromUser = db.users.find((u) => u.id === n.fromUserId)
+      return {
+        ...n,
+        fromUser: fromUser
+          ? { id: fromUser.id, name: fromUser.name, avatarUrl: fromUser.avatarUrl }
+          : null,
+      }
+    })
 
-    return response.json();
-  } catch (error) {
-    console.error(`Ошибка загрузки уведомлений для ${userId}:`, error);
-    throw error;
+  return {
+    items,
+    total: items.length,
+    unreadCount: items.filter((n) => !n.read).length,
   }
-};
+}
 
 export const getUnreadNotifications = async (userId: string): Promise<NotificationResponse> => {
-  try {
-    const response = await fetch(`${API_URL}/notifications/unread/${userId}`);
+  const response = await getUserNotifications(userId)
+  const items = response.items.filter((n) => !n.read)
+  return { items, total: items.length, unreadCount: items.length }
+}
 
-    if (!response.ok) {
-      throw new Error('Ошибка загрузки непрочитанных уведомлений');
-    }
+export const getUnreadCount = async (
+  userId: string,
+): Promise<{ userId: number; unreadCount: number }> => {
+  await delay()
 
-    return response.json();
-  } catch (error) {
-    console.error(`Ошибка загрузки непрочитанных для ${userId}:`, error);
-    throw error;
-  }
-};
-
-export const getUnreadCount = async (userId: string): Promise<{ userId: number; unreadCount: number }> => {
-  try {
-    const response = await fetch(`${API_URL}/notifications/unread-count/${userId}`);
-
-    if (!response.ok) {
-      throw new Error('Ошибка загрузки количества уведомлений');
-    }
-
-    return response.json();
-  } catch (error) {
-    console.error(`Ошибка загрузки количества для ${userId}:`, error);
-    throw error;
-  }
-};
+  const db = await getDb()
+  const count = (db.notifications ?? []).filter((n) => n.userid === userId && !n.read).length
+  return { userId: Number(userId), unreadCount: count }
+}
 
 export const markAsRead = async (notificationId: string): Promise<Notification> => {
-  try {
-    const response = await fetch(`${API_URL}/notifications/${notificationId}/read`, {
-      method: 'PATCH',
-    });
+  await delay(200)
 
-    if (!response.ok) {
-      throw new Error('Ошибка отметки уведомления');
-    }
+  const db = await getDb()
+  const notification = (db.notifications ?? []).find((n) => n.id === notificationId)
 
-    return response.json();
-  } catch (error) {
-    console.error(`Ошибка отметки уведомления ${notificationId}:`, error);
-    throw error;
+  if (!notification) {
+    throw new Error('Уведомление не найдено')
   }
-};
 
-export const markAllAsRead = async (userId: string): Promise<{ message: string; count: number }> => {
-  try {
-    const response = await fetch(`${API_URL}/notifications/read-all/${userId}`, {
-      method: 'PATCH',
-    });
+  const updated = { ...notification, read: true }
+  await saveNotification(updated)
+  return updated
+}
 
-    if (!response.ok) {
-      throw new Error('Ошибка отметки всех уведомлений');
-    }
+export const markAllAsRead = async (
+  userId: string,
+): Promise<{ message: string; count: number }> => {
+  await delay(200)
 
-    return response.json();
-  } catch (error) {
-    console.error(`Ошибка отметки всех для ${userId}:`, error);
-    throw error;
+  const db = await getDb()
+  const unread = (db.notifications ?? []).filter((n) => n.userid === userId && !n.read)
+
+  for (const notification of unread) {
+    await saveNotification({ ...notification, read: true })
   }
-};
+
+  return {
+    message: `Отмечено ${unread.length} уведомлений как прочитанные`,
+    count: unread.length,
+  }
+}
 
 export const createNotification = async (
   userId: string,
@@ -88,34 +81,23 @@ export const createNotification = async (
   message: string,
   details?: string,
   skillId?: string,
-  skillAuthorId?: string
+  skillAuthorId?: string,
 ): Promise<Notification> => {
-  try {
-    const response = await fetch(`${API_URL}/notifications`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        userid: userId,
-        fromUserId,
-        type,
-        message,
-        details: details || '',
-        read: false,
-        createdAt: new Date().toISOString(),
-        skillId,
-        skillAuthorId,
-      }),
-    });
+  await delay(200)
 
-    if (!response.ok) {
-      throw new Error('Ошибка создания уведомления');
-    }
-
-    return response.json();
-  } catch (error) {
-    console.error('Ошибка создания уведомления:', error);
-    throw error;
+  const notification: Notification = {
+    id: newId(),
+    userid: userId,
+    fromUserId,
+    type: type as Notification['type'],
+    message,
+    details: details || '',
+    read: false,
+    createdAt: new Date().toISOString(),
+    skillId,
+    skillAuthorId,
   }
-};
+
+  await saveNotification(notification)
+  return notification
+}

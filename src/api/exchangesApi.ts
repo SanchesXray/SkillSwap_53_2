@@ -1,176 +1,121 @@
-import type { Exchange } from '@/shared/types'
-
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001/api'
+import type { Exchange, Notification } from '@/shared/types'
+import { getDb, saveExchange, saveNotification, delay, newId } from '@/api/mock/mockDb'
 
 export const offerExchange = async (
   skillId: string,
   skillName: string,
   receiverId: string,
   senderId: string,
-  message?: string
+  message?: string,
 ): Promise<{ exchange: Exchange; notification: Notification }> => {
-  try {
-    // 1. Создаём обмен
-    const exchangeResponse = await fetch(`${API_URL}/exchanges`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        skillId,
-        skillName,
-        senderId,
-        receiverId,
-        message: message || '',
-        status: 'pending',
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-      }),
-    })
+  await delay(300)
 
-    if (!exchangeResponse.ok) {
-      throw new Error('Ошибка создания обмена')
-    }
+  const now = new Date().toISOString()
 
-    const exchange = await exchangeResponse.json()
-
-    // 2. Создаём уведомление для получателя
-    const notificationResponse = await fetch(`${API_URL}/notifications`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        userId: receiverId,
-        fromUserId: senderId,
-        type: 'exchange_offer',
-        title: `Новое предложение обмена!`,
-        message: `Пользователь предлагает обменяться навыком "${skillName}"`,
-        details: message || '',
-        read: false,
-        exchangeId: exchange.id,
-        skillId: skillId,
-        skillName: skillName,
-        status: 'pending',
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-      }),
-    })
-
-    if (!notificationResponse.ok) {
-      throw new Error('Ошибка создания уведомления')
-    }
-
-    const notification = await notificationResponse.json()
-
-    // 3. Создаём уведомление для отправителя (подтверждение)
-    await fetch(`${API_URL}/notifications`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        userId: senderId,
-        fromUserId: senderId,
-        type: 'exchange_offer',
-        title: 'Предложение отправлено!',
-        message: `Вы предложили обмен навыком "${skillName}"`,
-        details: 'Ожидайте ответа от пользователя',
-        read: false,
-        exchangeId: exchange.id,
-        skillId: skillId,
-        skillName: skillName,
-        status: 'pending',
-        createdAt: new Date().toISOString(),
-      }),
-    })
-
-    return { exchange, notification }
-  } catch (error) {
-    console.error('Ошибка предложения обмена:', error)
-    throw error
+  const exchange: Exchange = {
+    id: newId(),
+    skillId,
+    skillName,
+    senderId,
+    receiverId,
+    message: message || '',
+    status: 'pending',
+    createdAt: now,
   }
+  await saveExchange(exchange)
+
+  const notification: Notification = {
+    id: newId(),
+    userid: receiverId,
+    fromUserId: senderId,
+    type: 'exchange_offer' as Notification['type'],
+    title: 'Новое предложение обмена!',
+    message: `Пользователь предлагает обменяться навыком "${skillName}"`,
+    details: message || '',
+    read: false,
+    exchangeId: exchange.id,
+    skillId,
+    skillName,
+    status: 'pending',
+    createdAt: now,
+  }
+  await saveNotification(notification)
+
+  await saveNotification({
+    id: newId(),
+    userid: senderId,
+    fromUserId: senderId,
+    type: 'exchange_offer' as Notification['type'],
+    title: 'Предложение отправлено!',
+    message: `Вы предложили обмен навыком "${skillName}"`,
+    details: 'Ожидайте ответа от пользователя',
+    read: false,
+    exchangeId: exchange.id,
+    skillId,
+    skillName,
+    status: 'pending',
+    createdAt: now,
+  })
+
+  return { exchange, notification }
 }
 
 export const getUserNotifications = async (userId: string): Promise<Notification[]> => {
-  try {
-    const response = await fetch(
-      `${API_URL}/notifications?userId=${userId}&_sort=createdAt&_order=desc`
-    )
-    if (!response.ok) throw new Error('Ошибка загрузки уведомлений')
-    return response.json()
-  } catch (error) {
-    console.error('Ошибка загрузки уведомлений:', error)
-    throw error
-  }
+  await delay()
+
+  const db = await getDb()
+  return (db.notifications ?? [])
+    .filter((n) => n.userid === userId)
+    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
 }
 
 export const getUnreadNotifications = async (userId: string): Promise<Notification[]> => {
-  try {
-    const response = await fetch(
-      `${API_URL}/notifications?userId=${userId}&read=false&_sort=createdAt&_order=desc`
-    )
-    if (!response.ok) throw new Error('Ошибка загрузки непрочитанных уведомлений')
-    return response.json()
-  } catch (error) {
-    console.error('Ошибка загрузки непрочитанных уведомлений:', error)
-    throw error
-  }
+  const notifications = await getUserNotifications(userId)
+  return notifications.filter((n) => !n.read)
 }
 
 export const respondToExchange = async (
   notificationId: string,
   exchangeId: string,
-  status: 'accepted' | 'rejected'
+  status: 'accepted' | 'rejected',
 ): Promise<{ exchange: Exchange; notification: Notification }> => {
-  try {
-    // 1. Обновляем статус обмена
-    const exchangeResponse = await fetch(`${API_URL}/exchanges/${exchangeId}`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        status,
-      }),
-    })
+  await delay(300)
 
-    if (!exchangeResponse.ok) throw new Error('Ошибка обновления обмена')
-    const exchange = await exchangeResponse.json()
+  const db = await getDb()
 
-    // 2. Обновляем уведомление
-    const notificationResponse = await fetch(`${API_URL}/notifications/${notificationId}`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        status,
-        read: true,
-      }),
-    })
+  const exchange = (db.exchanges ?? []).find((e) => e.id === exchangeId)
+  if (!exchange) throw new Error('Ошибка обновления обмена')
 
-    if (!notificationResponse.ok) throw new Error('Ошибка обновления уведомления')
-    const notification = await notificationResponse.json()
+  const updatedExchange: Exchange = { ...exchange, status }
+  await saveExchange(updatedExchange)
 
-    const title = status === 'accepted' ? 'Обмен принят!' : 'Обмен отклонён'
-    const message = status === 'accepted' 
-      ? 'Пользователь принял ваше предложение обмена!' 
+  const notification = (db.notifications ?? []).find((n) => n.id === notificationId)
+  if (!notification) throw new Error('Ошибка обновления уведомления')
+
+  const updatedNotification: Notification = { ...notification, status, read: true }
+  await saveNotification(updatedNotification)
+
+  const title = status === 'accepted' ? 'Обмен принят!' : 'Обмен отклонён'
+  const message =
+    status === 'accepted'
+      ? 'Пользователь принял ваше предложение обмена!'
       : 'Пользователь отклонил ваше предложение обмена'
 
-    await fetch(`${API_URL}/notifications`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        userId: exchange.senderId,
-        fromUserId: exchange.receiverId,
-        type: status === 'accepted' ? 'exchange_accepted' : 'exchange_rejected',
-        title,
-        message,
-        details: `Навык: ${exchange.skillName}`,
-        read: false,
-        exchangeId: exchange.id,
-        skillId: exchange.skillId,
-        skillName: exchange.skillName,
-        status,
-        createdAt: new Date().toISOString(),
-      }),
-    })
+  await saveNotification({
+    id: newId(),
+    userid: exchange.senderId,
+    fromUserId: exchange.receiverId,
+    type: (status === 'accepted' ? 'exchange_accepted' : 'exchange_rejected') as Notification['type'],
+    title,
+    message,
+    details: `Навык: ${exchange.skillName}`,
+    read: false,
+    exchangeId: exchange.id,
+    skillId: exchange.skillId,
+    skillName: exchange.skillName,
+    status,
+    createdAt: new Date().toISOString(),
+  })
 
-    return { exchange, notification }
-  } catch (error) {
-    console.error('Ошибка ответа на обмен:', error)
-    throw error
-  }
+  return { exchange: updatedExchange, notification: updatedNotification }
 }
-

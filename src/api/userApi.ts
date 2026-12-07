@@ -5,202 +5,295 @@ import type {
   Category,
   User,
   City,
+  Skill,
 } from '@/shared/types'
 import { getAuthUser } from '@/features/auth/model/authUtils';
 import { CatalogUser } from '@/components/CatalogSection';
-
-const API_URL = 'http://localhost:3001/api';
+import { getDb, saveUser, delay } from '@/api/mock/mockDb';
+import { getRegistrationTime } from '@/utils/dateUtils';
 
 export const getCurrentUserId = (): string => {
   return getAuthUser()?.id ?? 'empty'; //в будущем для надежности '1' поменять на '', чтобы везде, где вызывается getCurrentUserId(), случйно не отобразились данные юзера с id:1
 };
 
 // ============================================================
-// API-ЗАПРОСЫ
+// ВСПОМОГАТЕЛЬНОЕ
+// ============================================================
+
+const stripPassword = (user: User): SafeUser => {
+  const clone = { ...user } as Partial<User>;
+  delete clone.password;
+  return clone as SafeUser;
+};
+
+// Копия buildSkill из server/server.js — резолвит имена категорий/подкатегорий
+const buildSkill = (
+  categories: Category[],
+  categoryId: string | null,
+  subcategoryId: string | null,
+  extra: Partial<Skill> = {},
+): Skill | null => {
+  const category = categories.find((c) => String(c.id) === String(categoryId));
+  const subcategory = category?.subcategories.find(
+    (s) => String(s.id) === String(subcategoryId),
+  );
+
+  if (!subcategory || !category) return null;
+
+  return {
+    id: String(subcategory.id),
+    name: extra.name || subcategory.name,
+    category: category.title,
+    description: extra.description || '',
+    type: extra.type || 'learn',
+    color: category.color || '',
+    tags: [],
+    images: [],
+    imageUrl: null,
+    authorId: extra.authorId || '',
+    createdAt: new Date().toISOString(),
+  };
+};
+
+// ============================================================
+// API-ЗАПРОСЫ (эмулируются в браузере, без сервера)
 // ============================================================
 
 export const registerUser = async (payload: RegisterPayload): Promise<SafeUser> => {
-  try {
-    if (!payload.name || !payload.email || !payload.password) {
-      throw new Error('Имя, email и пароль обязательны');
-    }
+  await delay(300);
 
-    const response = await fetch(`${API_URL}/register`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(payload),
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.error || 'Ошибка регистрации');
-    }
-
-    return data as SafeUser;
-  } catch (error) {
-    console.error('Ошибка регистрации:', error);
-    throw error;
+  if (!payload.name || !payload.email || !payload.password) {
+    throw new Error('Имя, email и пароль обязательны');
   }
+
+  const db = await getDb();
+  const normalizedEmail = String(payload.email).trim().toLowerCase();
+
+  const existing = db.users.find(
+    (u) => u.email?.trim().toLowerCase() === normalizedEmail,
+  );
+  if (existing) {
+    throw new Error('Пользователь с таким email уже существует');
+  }
+
+  const id = String(Date.now());
+
+  const teachSkill = payload.skillCanTeach
+    ? buildSkill(db.categories, payload.skillCanTeach.categoryId, payload.skillCanTeach.subcategoryId, {
+        name: payload.skillCanTeach.name,
+        description: payload.skillCanTeach.description,
+        type: 'teach',
+        authorId: id,
+      })
+    : null;
+
+  const learnSkill = payload.wantToLearn
+    ? buildSkill(db.categories, payload.wantToLearn.categoryId, payload.wantToLearn.subcategoryId)
+    : null;
+
+  const newUser: User = {
+    id,
+    name: payload.name || 'Новый пользователь',
+    email: normalizedEmail,
+    password: payload.password,
+    avatarUrl: payload.avatarUrl || `https://i.pravatar.cc/200?img=${Math.floor(Math.random() * 70)}`,
+    location: payload.location || 'Не указан',
+    age: payload.age || 'Не указан',
+    birthDate: payload.birthDate || '',
+    gender: (payload.gender || 'Не указан') as User['gender'],
+    skillCanTeach: teachSkill,
+    images: Array.isArray(payload.images) ? payload.images : [],
+    subcategoriesWantToLearn: learnSkill ? [learnSkill] : [],
+    likeCount: 0,
+    likedBy: [],
+    dateRegistration: new Date().toISOString(),
+    aboutMe: payload.aboutMe || '',
+    favouriteSkills: [],
+  };
+
+  await saveUser(newUser);
+
+  return stripPassword(newUser);
 };
 
 export const loginUser = async (email: string, password: string): Promise<SafeUser> => {
-  try {
-    const response = await fetch(`${API_URL}/login`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ email, password }),
-    });
+  await delay(300);
 
-    const data = await response.json();
+  const db = await getDb();
+  const normalizedEmail = String(email).trim().toLowerCase();
 
-    if (!response.ok) {
-      throw new Error(data.error || 'Ошибка входа');
-    }
+  const user = db.users.find(
+    (u) => u.email?.trim().toLowerCase() === normalizedEmail && u.password === password,
+  );
 
-    return data as SafeUser;
-  } catch (error) {
-    console.error('Ошибка входа:', error);
-    throw error;
+  if (!user) {
+    throw new Error('Неверный email или пароль');
   }
+
+  return stripPassword(user);
 };
 
 export const getUsers = async (filters: UserFilters = {}): Promise<CatalogUser[]> => {
-  try {
-    const params = new URLSearchParams();
-    if (filters.gender) params.append('gender', filters.gender);
-    if (filters.location) params.append('location', filters.location);
-    if (filters.canTeach) params.append('canTeach', filters.canTeach);
-    if (filters.wantToLearn) params.append('wantToLearn', filters.wantToLearn);
-    if (filters.category) params.append('category', filters.category);
-    if (filters.q) params.append('q', filters.q);
+  await delay();
 
-    // Добавляем текущего пользователя
-    params.append('currentUserId', getCurrentUserId());
+  const db = await getDb();
+  const currentUserId = getCurrentUserId();
 
-    const url = `${API_URL}/users${params.toString() ? '?' + params.toString() : ''}`;
-    const response = await fetch(url);
+  let users = db.users;
 
-    if (!response.ok) {
-      throw new Error('Ошибка загрузки пользователей');
-    }
-
-    return response.json();
-  } catch (error) {
-    console.error('Ошибка загрузки пользователей:', error);
-    throw error;
+  if (filters.gender) {
+    users = users.filter((u) => u.gender === filters.gender);
   }
+  if (filters.location) {
+    users = users.filter((u) =>
+      (u.location ?? '').toLowerCase().includes(filters.location!.toLowerCase()),
+    );
+  }
+  if (filters.q) {
+    const q = filters.q.toLowerCase();
+    users = users.filter(
+      (u) =>
+        u.name.toLowerCase().includes(q) ||
+        ((u as { login?: string }).login?.toLowerCase().includes(q) ?? false) ||
+        u.email.toLowerCase().includes(q),
+    );
+  }
+  if (filters.canTeach) {
+    users = users.filter(
+      (u) => u.skillCanTeach?.name.toLowerCase() === filters.canTeach!.toLowerCase(),
+    );
+  }
+  if (filters.wantToLearn) {
+    users = users.filter((u) =>
+      u.subcategoriesWantToLearn.some(
+        (s) => s.name.toLowerCase() === filters.wantToLearn!.toLowerCase(),
+      ),
+    );
+  }
+  if (filters.category) {
+    users = users.filter((u) => {
+      const teachCat = u.skillCanTeach?.category === filters.category;
+      const learnCat = u.subcategoriesWantToLearn.some((s) => s.category === filters.category);
+      const favCat = u.favouriteSkills.some((s) => s.category === filters.category);
+      return teachCat || learnCat || favCat;
+    });
+  }
+
+  return users.map((user) => ({
+    ...stripPassword(user),
+    isLiked: user.likedBy?.includes(currentUserId) || false,
+    canTeach: user.skillCanTeach,
+    wantsToLearn: user.subcategoriesWantToLearn,
+    location: user.location || '',
+  })) as unknown as CatalogUser[];
 };
 
 export const getNewestUsers = async (count: number): Promise<SafeUser[]> => {
-  try {
-    const params = new URLSearchParams();
-    params.append('count', count.toString());
-    params.append('currentUserId', getCurrentUserId());
+  await delay();
 
-    const url = `${API_URL}/users/newest?${params.toString()}`;
-    const response = await fetch(url);
+  const db = await getDb();
+  const currentUserId = getCurrentUserId();
 
-    if (!response.ok) {
-      throw new Error('Ошибка загрузки пользователей');
-    }
+  const users = [...db.users].sort(
+    (curr, next) =>
+      getRegistrationTime(next.dateRegistration) - getRegistrationTime(curr.dateRegistration),
+  );
 
-    return response.json();
-  } catch (error) {
-    console.error('Ошибка загрузки пользователей:', error);
-    throw error;
-  }
+  return users.slice(0, count).map((user) => ({
+    ...stripPassword(user),
+    isLiked: user.likedBy?.includes(currentUserId) || false,
+  }));
 };
 
 export const getUserById = async (id: string): Promise<SafeUser> => {
-  try {
-    const response = await fetch(`${API_URL}/users/${id}`);
+  await delay();
 
-    if (!response.ok) {
-      throw new Error('Пользователь не найден');
-    }
+  const db = await getDb();
+  const user = db.users.find((u) => u.id === id);
 
-    return response.json();
-  } catch (error) {
-    console.error(`Ошибка загрузки пользователя ${id}:`, error);
-    throw error;
+  if (!user) {
+    throw new Error('Пользователь не найден');
   }
+
+  return stripPassword(user);
 };
 
 export const updateUser = async (id: string, updates: Partial<User>): Promise<SafeUser> => {
-  try {
-    const response = await fetch(`${API_URL}/users/${id}`, {
-      method: 'PATCH',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(updates),
-    });
+  await delay(300);
 
-    if (!response.ok) {
-      throw new Error('Ошибка обновления профиля');
-    }
+  const db = await getDb();
+  const current = db.users.find((u) => u.id === id);
 
-    return response.json();
-  } catch (error) {
-    console.error(`Ошибка обновления пользователя ${id}:`, error);
-    throw error;
+  if (!current) {
+    throw new Error('Пользователь не найден');
   }
+
+  const updatedUser: User = { ...current, ...updates, id };
+  await saveUser(updatedUser);
+
+  return stripPassword(updatedUser);
 };
 
 export const getCategories = async (): Promise<Category[]> => {
-  try {
-    const response = await fetch(`${API_URL}/categories`);
+  await delay();
 
-    if (!response.ok) {
-      throw new Error('Ошибка загрузки категорий');
-    }
+  const db = await getDb();
 
-    const categories = await response.json() as Category[];
-
-    return categories.map((category) => ({
-      ...category,
-      id: String(category.id),
-      subcategories: category.subcategories.map((subcategory) => ({
-        ...subcategory,
-        id: String(subcategory.id),
-        categoryId: subcategory.categoryId ?? String(category.id),
-      })),
-    }));
-  } catch (error) {
-    console.error('Ошибка загрузки категорий:', error);
-    throw error;
-  }
+  return (db.categories || []).map((category) => ({
+    ...category,
+    id: String(category.id),
+    subcategories: (category.subcategories ?? []).map((subcategory) => ({
+      ...subcategory,
+      id: String(subcategory.id),
+      categoryId: subcategory.categoryId ?? String(category.id),
+    })),
+  }));
 };
 
-export const getSubcategories = async (categoryTitle: string): Promise<{ id: string; name: string }[]> => {
-  try {
-    const categories = await getCategories();
-    const category = categories.find(c => c.title === categoryTitle);
-    return category ? category.subcategories : [];
-  } catch (error) {
-    console.error(`Ошибка загрузки подкатегорий для ${categoryTitle}:`, error);
-    throw error;
-  }
+export const getSubcategories = async (
+  categoryTitle: string,
+): Promise<{ id: string; name: string }[]> => {
+  await delay();
+
+  const categories = await getCategories();
+  const category = categories.find((c) => c.title === categoryTitle);
+  return category ? category.subcategories : [];
 };
 
 export const getFilters = async (): Promise<UserFilters> => {
-  try {
-    const response = await fetch(`${API_URL}/filters`);
+  await delay();
 
-    if (!response.ok) {
-      throw new Error('Ошибка загрузки фильтров');
+  const db = await getDb();
+
+  const allSkillsSet = new Set<string>();
+  const canTeachSet = new Set<string>();
+  const wantToLearnSet = new Set<string>();
+  const citiesSet = new Set<string>();
+
+  db.users.forEach((user) => {
+    if (user.skillCanTeach) {
+      canTeachSet.add(user.skillCanTeach.name);
+      allSkillsSet.add(user.skillCanTeach.name);
     }
+    user.subcategoriesWantToLearn.forEach((skill) => {
+      wantToLearnSet.add(skill.name);
+      allSkillsSet.add(skill.name);
+    });
+    if (user.location) {
+      const city = user.location.split(',')[0].trim();
+      citiesSet.add(city);
+    }
+  });
 
-    return response.json();
-  } catch (error) {
-    console.error('Ошибка загрузки фильтров:', error);
-    throw error;
-  }
+  return {
+    skills: {
+      all: Array.from(allSkillsSet).sort(),
+      canTeach: Array.from(canTeachSet).sort(),
+      wantToLearn: Array.from(wantToLearnSet).sort(),
+    },
+    cities: Array.from(citiesSet).sort(),
+    genders: ['Мужской', 'Женский'],
+  } as unknown as UserFilters;
 };
 
 // ============================================================
@@ -208,23 +301,30 @@ export const getFilters = async (): Promise<UserFilters> => {
 // ============================================================
 
 export const toggleLike = async (userId: string, isLiked: boolean): Promise<void> => {
-  try {
-    const response = await fetch(`${API_URL}/users/${userId}/like`, {
-      method: isLiked ? 'POST' : 'DELETE',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        currentUserId: getCurrentUserId()
-      }),
-    });
+  await delay(200);
 
-    if (!response.ok) {
-      throw new Error('Ошибка обновления лайка');
-    }
-  } catch (error) {
-    console.error('Ошибка лайка:', error);
-    throw error;
+  const db = await getDb();
+  const user = db.users.find((u) => u.id === userId);
+
+  if (!user) {
+    throw new Error('Пользователь не найден');
+  }
+
+  const currentUserId = getCurrentUserId();
+  const likedBy = user.likedBy ?? [];
+
+  if (isLiked) {
+    await saveUser({
+      ...user,
+      likeCount: (user.likeCount || 0) + 1,
+      likedBy: likedBy.includes(currentUserId) ? likedBy : [...likedBy, currentUserId],
+    });
+  } else {
+    await saveUser({
+      ...user,
+      likeCount: Math.max(0, (user.likeCount || 0) - 1),
+      likedBy: likedBy.filter((id) => id !== currentUserId),
+    });
   }
 };
 
@@ -233,16 +333,8 @@ export const toggleLike = async (userId: string, isLiked: boolean): Promise<void
 // ============================================================
 
 export const getCities = async (): Promise<City[]> => {
-  try {
-    const response = await fetch(`${API_URL}/cities`);
+  await delay();
 
-    if (!response.ok) {
-      throw new Error('Ошибка загрузки городов');
-    }
-
-    return response.json();
-  } catch (error) {
-    console.error('Ошибка загрузки городов:', error);
-    throw error;
-  }
+  const db = await getDb();
+  return db.cities || [];
 };

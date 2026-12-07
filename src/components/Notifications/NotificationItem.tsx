@@ -27,7 +27,7 @@ export function NotificationItem({
       <div className="flex size-10 shrink-0 items-center justify-center">
         <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-100">
           <img
-            src="/assets/light-bulb-icon.svg"
+            src={`${import.meta.env.BASE_URL}assets/light-bulb-icon.svg`}
             alt="Иконка уведомления"
             className="h-6 w-6"
           />

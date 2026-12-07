@@ -100,7 +100,7 @@ const ShowAllButton: FC<{ href?: string; onClick?: () => void }> = ({
   const content = (
     <>
       Смотреть все
-      <img src="/assets/chevron-right-icon.svg" alt="" className="h-4 w-4" />
+      <img src={`${import.meta.env.BASE_URL}assets/chevron-right-icon.svg`}alt="" className="h-4 w-4" />
     </>
   )
 

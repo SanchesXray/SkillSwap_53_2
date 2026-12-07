@@ -58,7 +58,7 @@ export const WithoutCloseButton: Story = {
     <Dialog {...args}>
       <DialogTrigger render={<Button variant="outline">Открыть окно</Button>} />
       <DialogContent showCloseButton={false} className="flex flex-col items-center gap-8 py-12">
-        <img src="/assets/icons/person-icon.svg" alt="" className="size-20" />
+        <img src={`${import.meta.env.BASE_URL}assets/icons/person-icon.svg`}alt="" className="size-20" />
         <DialogHeader>
           <DialogTitle className="text-center text-h2">Ваше предложение создано</DialogTitle>
           <DialogDescription className="text-center text-body">

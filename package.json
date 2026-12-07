@@ -21,6 +21,7 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "predeploy": "npm run build",
+    "prebuild": "node scripts/copy-db.mjs",
     "deploy": "gh-pages -d dist"
   },
   "dependencies": {

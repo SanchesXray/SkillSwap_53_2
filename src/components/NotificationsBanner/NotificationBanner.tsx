@@ -13,7 +13,7 @@ export function NotificationBanner() {
           <div className="flex items-start justify-between gap-3">
             <div className="flex flex-1 gap-3">
               <img
-                src="/assets/light-bulb-icon.svg"
+                src={`${import.meta.env.BASE_URL}assets/light-bulb-icon.svg`}
                 alt="Уведомление"
                 className="mt-1 h-5 w-5 shrink-0"
               />

@@ -1,25 +1,22 @@
 import type { Category, Subcategory } from '@/shared/types'
+import { getDb, delay } from '@/api/mock/mockDb'
 
-const API_URL = 'http://localhost:3001/api'
+const BASE = import.meta.env.BASE_URL;
 
 const CATEGORY_ICONS: Record<string, string> = {
-  businessIcon: '/assets/icons/categories/business.svg',
-  languagesIcon: '/assets/icons/categories/global.svg',
-  homeIcon: '/assets/icons/categories/home.svg',
-  creativityIcon: '/assets/icons/categories/palette.svg',
-  educationIcon: '/assets/icons/categories/book.svg',
-  healthIcon: '/assets/icons/categories/lifestyle.svg',
-}
-
-type CategoryResponse = Omit<Category, 'id' | 'subcategories'> & {
-  id: number | string
-  subcategories?: Array<Omit<Subcategory, 'id' | 'categoryId'> & { id: number | string }>
+  businessIcon: `${BASE}assets/icons/categories/business.svg`,
+  languagesIcon: `${BASE}assets/icons/categories/global.svg`,
+  homeIcon: `${BASE}assets/icons/categories/home.svg`,
+  creativityIcon: `${BASE}assets/icons/categories/palette.svg`,
+  educationIcon: `${BASE}assets/icons/categories/book.svg`,
+  healthIcon: `${BASE}assets/icons/categories/lifestyle.svg`,
 }
 
 export async function fetchCategories(): Promise<Category[]> {
-  const response = await fetch(`${API_URL}/categories`)
-  if (!response.ok) throw new Error('Failed to fetch categories')
-  const categories: CategoryResponse[] = await response.json()
+  await delay()
+
+  const db = await getDb()
+  const categories = db.categories || []
 
   return categories.map((category) => ({
     ...category,

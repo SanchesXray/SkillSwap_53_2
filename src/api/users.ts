@@ -1,11 +1,11 @@
 import type { User } from '@/shared/types'
-
-const API_URL = '/db';
+import { getDb, delay } from '@/api/mock/mockDb'
 
 export async function fetchUsers(): Promise<User[]> {
-  const response = await fetch(`${API_URL}/users/raw`)
-  if (!response.ok) throw new Error('Failed to fetch users')
-  return response.json()
+  await delay()
+
+  const db = await getDb()
+  return db.users
 }
 
 export async function fetchUserById(id: string): Promise<User | undefined> {
